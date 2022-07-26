@@ -29,7 +29,7 @@ function main {
 	fi
 
 	check_region
-	install # install can be replaced with the rpm_install function from ../_common.sh
+	rpm_install SentinelAgent https://storage.googleapis.com/lfr-sentinelone-installer/SentinelAgent_linux_v22_2_1_3.rpm
 	site_token
 	serial_number
 }
@@ -49,7 +49,7 @@ function serial_number {
 }
 
 function site_token {
-	if sentinelctl version >/dev/null 2>&1
+	if [[ -n $SENTINEL_ALREADY_INSTALLED ]]
 	then
 		echo "Setting the site token when SentinelOne is already installed requires a passphrase. If you do not wish to change the site token, submit any passphrase."
 	fi
