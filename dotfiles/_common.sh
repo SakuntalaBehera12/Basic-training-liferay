@@ -74,7 +74,7 @@ function rpm_install {
 
 		if [ "${file_extension}" == "rpm" ]
 		then
-			sudo rpm -i data/${file_name}
+			sudo rpm -i --nodigest data/${file_name}
 
 			rm data/${file_name}
 		fi
