@@ -2,59 +2,127 @@
 
 source ../_common.sh
 
-function check_region {
-	if [[ ! -z $SENTINELONE_SITE_REGION ]]
+function get_country_code {
+	#
+	# https://ipregistry.co/docs/filtering
+	# https://rapidapi.com/blog/ip-geolocation-api
+	# https://www.tecmint.com/find-linux-server-geographic-location
+	#
+
+	local country_code=$(curl -s "https://ipwho.is/$(curl -s https://ipinfo.io/ip)" | jq .country_code)
+
+	#
+	# The Ipregistry key is registered to github.com/brianchandotcom for 100k free calls.
+	#
+
+	#local country_code=$(curl -s "https://api.ipregistry.co/?key=xc7twk3rnen75w1p&fields=location.country" | jq .location.country.code)
+
+	#
+	# https://stackoverflow.com/questions/9733338/shell-script-remove-first-and-last-quote-from-a-variable
+	#
+
+	country_code="${country_code%\"}"
+	country_code="${country_code#\"}"
+
+	if [ ${country_code} == "AT" ] ||
+	   [ ${country_code} == "CN" ] ||
+	   [ ${country_code} == "IN" ] ||
+	   [ ${country_code} == "JP" ] ||
+	   [ ${country_code} == "SG" ]
 	then
-		case $SENTINELONE_SITE_REGION in
-			APAC)
-				export SENTINELONE_SITE_TOKEN='eyJ1cmwiOiAiaHR0cHM6Ly9ldWNlMS0xMDUuc2VudGluZWxvbmUubmV0IiwgInNpdGVfa2V5IjogImZlNzIxNTRmMjUyZGJkZTUifQ==';;
-			EU)
-				export SENTINELONE_SITE_TOKEN='eyJ1cmwiOiAiaHR0cHM6Ly9ldWNlMS0xMDUuc2VudGluZWxvbmUubmV0IiwgInNpdGVfa2V5IjogIjJjMGZmYTIzMTVhZDVhNTAifQ==';;
-			LATAM)
-				export SENTINELONE_SITE_TOKEN='eyJ1cmwiOiAiaHR0cHM6Ly9ldWNlMS0xMDUuc2VudGluZWxvbmUubmV0IiwgInNpdGVfa2V5IjogImM3YzIyM2Q3NDUwMDY0YWYifQ==';;
-			US)
-				export SENTINELONE_SITE_TOKEN='eyJ1cmwiOiAiaHR0cHM6Ly9ldWNlMS0xMDUuc2VudGluZWxvbmUubmV0IiwgInNpdGVfa2V5IjogIjBjMmI4ZDhmZDIzZDBmZGEifQ==';;
-			*)
-				echo "Installation aborted. Your 'SENTINELONE_SITE_REGION' variable not set properly! Value: $SENTINELONE_SITE_REGION";;
-		esac
+
+		#
+		# APAC
+		#
+
+		sentinelone_site_token="eyJ1cmwiOiAiaHR0cHM6Ly9ldWNlMS0xMDUuc2VudGluZWxvbmUubmV0IiwgInNpdGVfa2V5IjogImZlNzIxNTRmMjUyZGJkZTUifQ=="
+	elif [ ${country_code} == "MA" ]
+	then
+
+		#
+		# EMEA
+		#
+
+		sentinelone_site_token="eyJ1cmwiOiAiaHR0cHM6Ly9ldWNlMS0xMDUuc2VudGluZWxvbmUubmV0IiwgInNpdGVfa2V5IjogImI4ZTUxMDkwYmMyMmIwMzkifQ=="
+	elif [ ${country_code} == "CZ" ] ||
+		 [ ${country_code} == "DE" ] ||
+		 [ ${country_code} == "ES" ] ||
+		 [ ${country_code} == "FI" ] ||
+		 [ ${country_code} == "FR" ] ||
+		 [ ${country_code} == "HR" ] ||
+		 [ ${country_code} == "HU" ] ||
+		 [ ${country_code} == "IT" ] ||
+		 [ ${country_code} == "PT" ]
+	then
+
+		#
+		# EU
+		#
+
+		sentinelone_site_token="eyJ1cmwiOiAiaHR0cHM6Ly9ldWNlMS0xMDUuc2VudGluZWxvbmUubmV0IiwgInNpdGVfa2V5IjogIjJjMGZmYTIzMTVhZDVhNTAifQ=="
+	elif [ ${country_code} == "BR" ] ||
+		 [ ${country_code} == "CL" ] ||
+		 [ ${country_code} == "MX" ]
+	then
+
+		#
+		# LATAM
+		#
+
+		sentinelone_site_token="eyJ1cmwiOiAiaHR0cHM6Ly9ldWNlMS0xMDUuc2VudGluZWxvbmUubmV0IiwgInNpdGVfa2V5IjogImM3YzIyM2Q3NDUwMDY0YWYifQ=="
+	elif [ ${country_code} == "CA" ] ||
+		 [ ${country_code} == "US" ]
+	then
+
+		#
+		# US
+		#
+
+		sentinelone_site_token="eyJ1cmwiOiAiaHR0cHM6Ly9ldWNlMS0xMDUuc2VudGluZWxvbmUubmV0IiwgInNpdGVfa2V5IjogIjBjMmI4ZDhmZDIzZDBmZGEifQ=="
 	else
-		echo "Installation aborted. Your 'SENTINELONE_SITE_REGION' variable not set!"
-	fi
-}
+		echo "Unable to determine SentinelOne site token."
 
-function main {
-	if sentinelctl version >/dev/null 2>&1
-	then
-		SENTINEL_ALREADY_INSTALLED=1
+		exit 1
 	fi
 
-	check_region
-	rpm_install SentinelAgent https://storage.googleapis.com/lfr-sentinelone-installer/SentinelAgent_linux_v22_2_1_3.rpm
-	site_token
-	serial_number
+	echo ${country_code}
 }
 
-function serial_number {
-	# set the system serial number, so that InfoSec and IT can find out in case there is an alert in the dashboard which machine is it related to
-	local serial_nunmber=$(dmidecode -s system-serial-number)
+function get_serial_number {
+	local serial_number=$(dmidecode -s system-serial-number)
 
-	if [[ -z $serial_nunmber ]]
+	if [[ -z ${serial_number} ]]
 	then
 		echo "Unable to determine the serial number."
 
-		return 1
-	else
-		sudo sentinelctl management customer_id set "$serial_nunmber"
+		exit 1
 	fi
+
+	echo ${serial_number}
 }
 
-function site_token {
-	if [[ -n $SENTINEL_ALREADY_INSTALLED ]]
+function main {
+	if [ -e /opt/sentinelone/bin/sentinelctl ]
 	then
-		echo "Setting the site token when SentinelOne is already installed requires a passphrase. If you do not wish to change the site token, submit any passphrase."
+		echo exit 0
 	fi
 
-	sudo sentinelctl management token set $SENTINELONE_SITE_TOKEN
+	local country_code=$(get_country_code)
+	local serial_number=$(get_serial_number)
+
+	rpm_install SentinelAgent https://storage.googleapis.com/lfr-sentinelone-installer/SentinelAgent_linux_v22_2_1_3.rpm
+
+	echo "me ALL=(root) /opt/sentinelone/bin/sentinelctl" > /etc/sudoers.d/sentinelctl
+
+	echo "Register SentinelOne with serial number ${serial_number}."
+
+	sentinelctl management customer_id set "${serial_number}"
+
+	echo "Register SentinelOne with token for country ${country_code}."
+
+	sentinelctl management token set ${sentinelone_site_token}
+
+	echo /opt/sentinelone/bin/sentinelctl control start
 }
 
 main
