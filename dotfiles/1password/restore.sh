@@ -27,7 +27,7 @@ function install_1password {
     else
         sudo dnf check-update -y 1password
 
-	dnf_install 1password
+        dnf_install 1password
     fi
 }
 
@@ -38,7 +38,7 @@ function install_1password_cli {
     else
         sudo dnf check-update -y 1password-cli
 
-	dnf_install 1password-cli
+        dnf_install 1password-cli
     fi
 }
 
@@ -47,3 +47,5 @@ function main {
     install_1password
     install_1password_cli
 }
+
+main
