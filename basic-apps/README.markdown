@@ -62,7 +62,7 @@
 
 ## Virtual Desktops
 
-1. Virtual desktops is like having multiple monitors. Your computer is configured with 3 virtual desktops.
+1. Your computer is configured with 3 virtual desktops. Imagine each desktop as a separate monitor.
 
 1. Go to the different desktops.
 
