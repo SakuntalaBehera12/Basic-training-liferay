@@ -60,6 +60,44 @@
 
 	1. Launch Shutdown.
 
+## Virtual Desktops
+
+1. Virtual desktops is like having multiple monitors. Your computer is configured with 3 virtual desktops.
+
+1. Go to the different desktops.
+
+	1. Type ***<Control+Alt+Right>*** to go from desktop 1 to desktop 2.
+
+	1. Type ***<Control+Alt+Right>*** to go from desktop 2 to desktop 3.
+
+	1. Type ***<Control+Alt+Right>*** to go from desktop 3 to desktop 1.
+
+	1. Type ***<Control+Alt+Left>*** to go from desktop 3 to desktop 2.
+
+	1. Type ***<Control+Alt+Left>*** to go from desktop 2 to desktop 1.
+
+	1. Type ***<Super+1>*** to go to desktop 1.
+
+	1. Type ***<Super+2>*** to go to desktop 2.
+
+	1. Type ***<Super+3>*** to go to desktop 3.
+
+1. Move applications from one desktop to another.
+
+	1. Launch Sublime. Applications are always launched on desktop 1.
+
+	1. With Sublime focused, type ***<Alt+Shift+Right>***. This will move Sublime to desktop 2.
+
+	1. Type ***<Control+Alt+Left>*** to go to desktop 1 and notice that Sublime is not there.
+
+	1. Type ***<Control+Alt+Right>*** to go to desktop 2 and notice that Sublime is there.
+
+	1. Move Sublime to desktop 3.
+
+	1. Move Sublime back to desktop 2 and desktop 1.
+
+	1. If you are super confused, don't worry. Virtual desktops is not for everyone. Go back to desktop 1 and avoid using virtual desktops if it's not your thing.
+
 ## Websites
 
 Login to the following websites. If you have any problems, contact IT and skip this section.
