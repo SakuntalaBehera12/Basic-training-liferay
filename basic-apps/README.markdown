@@ -96,7 +96,7 @@
 
 	1. Move Sublime back to desktop 2 and desktop 1.
 
-	1. If you are super confused, don't worry. Virtual desktops is not for everyone. Go back to desktop 1 and avoid using virtual desktops if it's not your thing.
+	1. If you are super confused, don't worry. Virtual desktops are not for everyone. Go back to desktop 1 and avoid using virtual desktops if it's not your thing.
 
 ## Websites
 
