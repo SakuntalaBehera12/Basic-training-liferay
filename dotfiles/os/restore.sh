@@ -660,6 +660,7 @@ function update_packages {
 		telnet \
 		tigervnc \
 		vifm \
+		vim \
 		wget \
 		worker \
 		xautolock \
