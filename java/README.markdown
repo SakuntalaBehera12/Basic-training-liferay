@@ -734,7 +734,7 @@
 	-rwxrw-r-- 1 me me 5844 Mar 21 23:51 gradlew
 	```
 
-1. Type ***la .gradle***. The ***gradlew*** script used ***gradle/wrapper/gradle-wrapper.jar*** and ***gradle/wrapper/gradle-wrapper.properties*** to downloaded Gradle into ***.gradle***.
+1. Type ***la .gradle***. The ***gradlew*** script used ***gradle/wrapper/gradle-wrapper.jar*** and ***gradle/wrapper/gradle-wrapper.properties*** to download Gradle into ***.gradle***.
 
 	```
 	drwxrwxr-x 1 me me 188 Mar 21 23:55 .
