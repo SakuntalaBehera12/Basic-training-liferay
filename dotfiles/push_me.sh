@@ -3,9 +3,18 @@
 PUSH_ME_SSH_FLAGS="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -q"
 
 function authorize_ssh {
+	if [ ! -e ~/.ssh/liferay_seeder.pub ]
+	then
+		echo "No public key exists at ~/.ssh/liferay_seeder.pub."
+
+		exit
+	fi
+
 	echo "Authorizing ${1}@${2}."
 
-	sshpass -p madeofdust ssh ${PUSH_ME_SSH_FLAGS} ${1}@${2} 'mkdir -p ~/.ssh && chmod 700 ~/.ssh && echo "TODOKEYHERE" > ~/.ssh/authorized_keys && chmod 640 ~/.ssh/authorized_keys && mkdir -p /home/me/dev/projects'
+	local id_rsa_pub_content=$(head -n 1 ~/.ssh/liferay_seeder.pub)
+
+	bash -c "sshpass -p madeofdust ssh ${PUSH_ME_SSH_FLAGS} ${1}@${2} 'mkdir -p ~/.ssh && chmod 700 ~/.ssh && echo \"${id_rsa_pub_content}\" > ~/.ssh/authorized_keys && chmod 640 ~/.ssh/authorized_keys && mkdir -p /home/me/dev/projects'"
 
 	local sshpass_exit_code=$?
 
@@ -35,17 +44,32 @@ function fix_git_configs {
 }
 
 function main {
-	for ip in ${@}
+	local flags=""
+	local ips=()
+
+	for arg in ${@}
+	do
+		if [[ ${arg} == *--* ]]
+		then
+			flags="${flags} ${arg}--"
+		else
+			ips+=(${arg})
+		fi
+	done
+
+	for ip in ${ips}
 	do
 		authorize_ssh me ${ip}
 		authorize_ssh root ${ip}
 	done
 
-	for ip in ${@}
+	for ip in ${ips}
 	do
 		echo ""
-		ssh ${PUSH_ME_SSH_FLAGS} me@${ip} echo "\$HOSTNAME"
+		ssh ${PUSH_ME_SSH_FLAGS} me@${ip} echo "Updating \$HOSTNAME at ${ip}."
 		echo ""
+
+		#rsync -av /home/brian/Downloads/WinDev2012Eval.VirtualBox.zip me@${ip}:/home/me/Downloads
 
 		sync_repository ${ip} git-tools
 		sync_repository ${ip} liferay-basic-training
@@ -53,7 +77,7 @@ function main {
 		sync_repository ${ip} liferay-portal
 		sync_repository ${ip} liferay-portal-ee
 
-		ssh ${PUSH_ME_SSH_FLAGS} root@${ip} /home/me/dev/projects/liferay-basic-training/dotfiles/restore.sh
+		ssh ${PUSH_ME_SSH_FLAGS} root@${ip} /home/me/dev/projects/liferay-basic-training/dotfiles/restore.sh ${flags}
 
 		fix_git_configs ${ip}
 
