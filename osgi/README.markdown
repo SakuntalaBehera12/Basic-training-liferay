@@ -460,7 +460,7 @@
 	}
 	```
 
-1. Type ***./gradlew classes*** to compile both ***basic-training-able-impl*** and ***basic-training-baker-web**.
+1. Type ***./gradlew classes*** to compile both ***basic-training-able-impl*** and ***basic-training-baker-web***.
 
 1. Type ***./gradlew basic-training-baker-web:classes*** to only compile ***basic-training-baker-web***. Can you guess how you can compile only ***basic-training-able-impl***? Hint, delete ***basic-training-able-impl/build/classes***.
 
