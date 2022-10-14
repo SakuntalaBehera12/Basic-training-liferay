@@ -13,11 +13,12 @@ dnf_install \
 	darktable \
 	gimp \
 	inkscape \
-	#kdenlive \
 	krita \
 	openshot \
 	scribus \
 	shotcut
+
+#dnf_install kdenlive
 
 #
 # https://www.makeuseof.com/install-figma-linux
