@@ -2,55 +2,74 @@
 
 source /home/me/dev/projects/liferay-basic-training/dotfiles/_common.sh
 
-PACKAGE_NAMES=(
-	os
-	#
-	java
-	#
-	1password
-	anydesk
-	atom
-	brave
-	chrome
-	design
-	docker
-	idea
-	firefox
-	javascript
-	#kvm
-	libreoffice
-	msteams
-	mysql
-	netbeans
-	openvpn
-	skype
-	slack
-	smartgit
-	sublime
-	virtualbox
-	vlc
-	vscode
-	zoom
-	#
-	sentinelone
-)
+function main {
+	package_names=(
+		os
+		#
+		java
+		#
+		1password
+		anydesk
+		atom
+		brave
+		chrome
+		design
+		docker
+		idea
+		firefox
+		javascript
+		#kvm
+		libreoffice
+		msteams
+		mysql
+		netbeans
+		openvpn
+		skype
+		slack
+		smartgit
+		sublime
+		virtualbox
+		vlc
+		vscode
+		zoom
+		#
+		sentinelone
+	)
 
-for PACKAGE_NAME in ${PACKAGE_NAMES[@]}
-do
+	for package_name in ${package_names[@]}
+	do
+		if [[ "${@}" == **--only-** ]]
+		then
+			if [[ "${@}" == **--only-${package_name}--** ]]
+			then
+				restore_package ${package_name}
+			fi
+		elif [[ "${@}" == **--skip-${package_name}--** ]]
+		then
+			continue
+		else
+			restore_package ${package_name}
+		fi
+	done
+
+	rm -f /home/me/.bash_history
+	rm -f /root/.bash_history
+
+	#sudo shutdown -r now
+}
+
+function restore_package {
 	echo ""
-	echo "Restoring ${PACKAGE_NAME}."
+	echo "Restoring ${1}."
 	echo ""
 
-	cd /home/me/dev/projects/liferay-basic-training/dotfiles/${PACKAGE_NAME}
+	cd /home/me/dev/projects/liferay-basic-training/dotfiles/${1}
 
 	./restore.sh
 
 	echo ""
-	echo "Restored ${PACKAGE_NAME}."
+	echo "Restored ${1}."
 	echo ""
-done
+}
 
-rm -f /home/me/.bash_history
-rm -f /root/.bash_history
-
-#sudo shutdown -r now
+main "${@}"
