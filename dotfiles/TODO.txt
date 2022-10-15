@@ -49,5 +49,7 @@ restore.sh
     backup scripts that encrypts /home using 1password
     automatic updates every day, restarts every week (max uptime < 1 week) for kernel upgrades
     automatic chrome updates
-    should not lock screen during meeting (when camera is on?)
+    screen lock improvements:
+        - should not lock screen during meeting (when camera is on?)
+        - first turn off display to give time to react, then lock
     airpods support
