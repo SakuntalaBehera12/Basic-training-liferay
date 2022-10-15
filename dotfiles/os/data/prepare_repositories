@@ -9,7 +9,7 @@ function prepare_branch {
 
 		#ant -Dmirrors.hostname= setup-libs
 
-		ant -f build-dist.xml unzip-tomcat
+		ant -Dmirrors.hostname= -f build-dist.xml unzip-tomcat
 
 		#ant -f build-test.xml setup-testable-tomcat
 
