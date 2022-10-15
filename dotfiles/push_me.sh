@@ -59,6 +59,8 @@ function main {
 
 	for ip in ${ips[@]}
 	do
+		echo ""
+
 		authorize_ssh me ${ip}
 		authorize_ssh root ${ip}
 	done
