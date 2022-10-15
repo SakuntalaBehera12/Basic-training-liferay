@@ -75,15 +75,19 @@ function main {
 
 		sync_repository ${ip} git-tools
 		sync_repository ${ip} liferay-basic-training
-		sync_repository ${ip} liferay-learn
-		sync_repository ${ip} liferay-portal
-		sync_repository ${ip} liferay-portal-ee
 
 		ssh ${PUSH_ME_SSH_FLAGS} root@${ip} /home/me/dev/projects/liferay-basic-training/dotfiles/restore.sh ${flags}
 
-		fix_git_configs ${ip}
+		if [[ ${flags} != **--skip-liferay-repos--** ]]
+		then
+			sync_repository ${ip} liferay-learn
+			sync_repository ${ip} liferay-portal
+			sync_repository ${ip} liferay-portal-ee
 
-		ssh ${PUSH_ME_SSH_FLAGS} me@${ip} /home/me/dev/projects/prepare_repositories
+			fix_git_configs ${ip}
+
+			ssh ${PUSH_ME_SSH_FLAGS} me@${ip} /home/me/dev/projects/prepare_repositories
+		fi
 	done
 }
 
