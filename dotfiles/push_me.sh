@@ -57,13 +57,13 @@ function main {
 		fi
 	done
 
-	for ip in ${ips}
+	for ip in ${ips[@]}
 	do
 		authorize_ssh me ${ip}
 		authorize_ssh root ${ip}
 	done
 
-	for ip in ${ips}
+	for ip in ${ips[@]}
 	do
 		echo ""
 		ssh ${PUSH_ME_SSH_FLAGS} me@${ip} echo "Updating \$HOSTNAME at ${ip}."
