@@ -2,24 +2,14 @@ push_me.sh
 
     1. Always update repos before seeding.
 
-    2. Move push_me.sh to liferay-basic-training/dotfiles
-        
-        Change to read from the public SSH key of the seeder.
+    2. SentinelOne thinks I'm a bug
 
-    3. Add "--skip-os" "--only-os"
-
-        TODO
-
-    4. IPs
-
-    5. SentinelOne thinks I'm a bug
-
-    6. Test laptop keyboards
+    3. Test laptop keyboards
 
         special-file/keyboard.txt
         special-file/resolution.txt
 
-    7. /home/brian -> to /home/me
+    4. /home/brian -> to /home/me
 
 restore.sh
 
@@ -30,7 +20,6 @@ restore.sh
         - when closing the lid, and there's no external monitor connected the notebook should go to sleep mode
         - when the screen is locked, the monitor should be turned off (it's black currently, but not off)
         - provide options to make the computer hibernate (useful for NUCs to save energy)
-    virtual desktops
     wifi gui
     gnome for nondevs
     xrandr hard coded .56 should read from a text file so sam can change the value
