@@ -4,7 +4,7 @@ cd $(dirname "${0}")
 
 source ../_common.sh
 
-rm -fr /opt/java/netbeans
+rm -fr /opt/netbeans
 
 download https://dlcdn.apache.org/netbeans/netbeans/15/netbeans-15-bin.zip
 
