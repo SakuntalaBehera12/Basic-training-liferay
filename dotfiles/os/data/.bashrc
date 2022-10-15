@@ -244,6 +244,13 @@ function parse_git_current_branch_with_parantheses {
 	parse_git_current_branch | sed 's/.*/(&)/'
 }
 
+function print_liferay_motd {
+	if [ -e /tmp/liferay-motd ]
+	then
+		cat /tmp/liferay-motd
+	fi
+}
+
 function switch_to_java_7 {
 	export JAVA_HOME="/opt/java/jdk7"
 
@@ -268,3 +275,5 @@ customize_prompt
 disable_history
 
 include_custom_bashrc
+
+print_liferay_motd
