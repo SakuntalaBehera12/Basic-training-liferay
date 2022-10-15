@@ -138,9 +138,12 @@ function customize_openbox {
 
 	sed -i "s@</keyboard>@${openboxRCKeyBindings}\n</keyboard>@" /home/me/.config/openbox/rc.xml
 
-	cp data/brightness_update /usr/local/bin/brightness_update
+	rm -fr /etc/sudoers.d/brightness_update
+	rm -fr /usr/local/bin/brightness_update
 
-	echo "ALL ALL=NOPASSWD: /usr/local/bin/brightness_update" > /etc/sudoers.d/brightness_update
+	cp data/update_brightness /usr/local/bin/update_brightness
+
+	echo "ALL ALL=NOPASSWD: /usr/local/bin/update_brightness" > /etc/sudoers.d/update_brightness
 
 	#
 	# Fonts
