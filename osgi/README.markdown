@@ -473,7 +473,7 @@
 	Constructing BakerPortlet
 	```
 
-	Notice that you did not have wire a bundle activator.
+	Notice that you did not have to wire a bundle activator.
 
 1. Go to http://localhost:8080. Add a ***widget page***. Add the widget ***Basic Training Baker*** to the page. It will be available under the ***Sample*** category.
 
