@@ -15,6 +15,7 @@ dnf_install \
 	inkscape \
 	krita \
 	openshot \
+	pinta \
 	scribus \
 	shotcut
 
