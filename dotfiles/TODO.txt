@@ -31,6 +31,7 @@ restore.sh
     vpn configuration
         - we should have the default configuration imported for offices, e.g. Hungary
         - authentication should come from 1Password automatically
+    signing commits using gnupg, password taken from 1P automatically
     bluetooth keyboard ctrl-caps swap automation
     virtualbox images pushed down (e.g. Windows to test windows issues)
     preconfigured printers for all offices
@@ -40,4 +41,7 @@ restore.sh
     screen lock improvements:
         - should not lock screen during meeting (when camera is on?)
         - first turn off display to give time to react, then lock
+        - fingerprint to unlock
     airpods support
+    better volume control on hotkeys
+    spotify, support of hotkeys
