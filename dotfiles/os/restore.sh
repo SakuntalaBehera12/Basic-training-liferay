@@ -228,7 +228,7 @@ function customize_pwquality {
 	restore_from_original /etc/security/pwquality.conf
 
 	echo "lcredit=-1" >> /etc/security/pwquality.conf
-	echo "minlen=12" >> /etc/security/pwquality.conf
+	echo "minlen=10" >> /etc/security/pwquality.conf
 	echo "ucredit=-1" >> /etc/security/pwquality.conf
 }
 
