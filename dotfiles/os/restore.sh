@@ -109,7 +109,7 @@ function customize_lxdm {
 	# https://upload.wikimedia.org/wikipedia/commons/7/71/Black.png
 	#
 
-	mv data/black.png /usr/share/backgrounds/default.png
+	cp data/black.png /usr/share/backgrounds/default.png
 }
 
 function customize_notifications {
