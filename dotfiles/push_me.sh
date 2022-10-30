@@ -65,6 +65,11 @@ function main {
 		authorize_ssh root ${ip}
 	done
 
+	#--only-os
+	#--os-hostname=ryzen-5900hx-rec-1
+	#--skip-liferay-repos
+	#--skip-sentinelone
+
 	for ip in ${ips[@]}
 	do
 		echo ""

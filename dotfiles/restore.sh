@@ -38,17 +38,17 @@ function main {
 
 	for package_name in ${package_names[@]}
 	do
-		if [[ "${@}" == **--only-** ]]
+		if [[ ${@} == **--only-** ]]
 		then
-			if [[ "${@}" == **--only-${package_name}--** ]]
+			if [[ ${@} == **--only-${package_name}--** ]]
 			then
-				restore_package ${package_name}
+				restore_package ${package_name} ${@}
 			fi
-		elif [[ "${@}" == **--skip-${package_name}--** ]]
+		elif [[ ${@} == **--skip-${package_name}--** ]]
 		then
 			continue
 		else
-			restore_package ${package_name}
+			restore_package ${package_name} ${@}
 		fi
 	done
 
@@ -65,11 +65,15 @@ function restore_package {
 
 	cd /home/me/dev/projects/liferay-basic-training/dotfiles/${1}
 
-	./restore.sh
+	#
+	# https://unix.stackexchange.com/questions/68322/how-can-i-remove-an-element-from-an-array-completely
+	#
+
+	./restore.sh ${@:2}
 
 	echo ""
 	echo "Restored ${1}."
 	echo ""
 }
 
-main "${@}"
+main ${@}

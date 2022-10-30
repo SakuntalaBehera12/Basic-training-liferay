@@ -35,10 +35,39 @@ function customize_git {
 }
 
 function customize_hostname {
+	local custom_hostname="liferay-$(random_letter)$(random_digit)$(random_letter)$(random_digit)$(random_letter)$(random_digit)$(random_letter)$(random_digit)"
+
+	for flag in ${@}
+	do
+		if [[ ${flag} == **-os-hostname=** ]]
+		then
+
+			#
+			# https://superuser.com/questions/434507/how-to-find-the-index-of-a-word-in-a-string-in-bash
+			#
+
+			#
+			# --os-hostname=hello--
+			#
+
+			custom_hostname=${flag/*=/}
+
+			#
+			# hello--
+			#
+
+			custom_hostname=${custom_hostname/--*/}
+
+			#
+			# hello
+			#
+		fi
+	done
+
 	if [ $(hostname) == "fedora" ] ||
 	   [ $(hostname) == "localhost.localdomain" ]
 	then
-		hostnamectl set-hostname liferay-$(random_letter)$(random_digit)$(random_letter)$(random_digit)$(random_letter)$(random_digit)$(random_letter)$(random_digit)
+		hostnamectl set-hostname ${custom_hostname}
 	fi
 }
 
