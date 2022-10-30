@@ -722,7 +722,7 @@ done
 customize_bash
 customize_cryptsetup
 customize_git
-customize_hostname
+customize_hostname ${@}
 customize_hosts
 customize_lxdm
 customize_notifications
