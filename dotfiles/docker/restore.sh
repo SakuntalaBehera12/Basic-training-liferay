@@ -4,45 +4,41 @@ cd $(dirname "${0}")
 
 source ../_common.sh
 
-#
-# https://docs.docker.com/engine/installation/linux/fedora/#install-docker-ce
-# https://fedoramagazine.org/docker-and-fedora-32
-#
-
-dnf_install docker-compose moby-engine
-
-usermod -aG docker me
-
-systemctl enable docker
-
-systemctl stop docker
-
-#
-# https://github.com/docker/for-linux/issues/665#issuecomment-533998047
-#
-
-grubby --update-kernel=ALL --args="systemd.unified_cgroup_hierarchy=0"
-
-if [ -e /var/lib/docker ]
+if [ -e /usr/bin/docker ]
 then
-	if [ ! -e /home/docker ]
-	then
-		mv /var/lib/docker /home
+	echo "Docker is already installed."
 
-		ln -s /home/docker /var/lib/docker
-	fi
-else
-	mkdir /home/docker
-
-	ln -s /home/docker /var/lib/docker
+	exit 0
 fi
 
 #
-# https://documentation.sisense.com/latest/linux/dockerlimits.htm
+# https://docs.docker.com/engine/install/fedora
 #
 
-restore_from_original /etc/sysconfig/docker
+dnf_add_repo https://download.docker.com/linux/fedora/docker-ce.repo
 
-sed -i "s/--default-ulimit nofile=1024:1024/ --default-ulimit nofile=1024000:1024000/" /etc/sysconfig/docker
+dnf_install containerd.io docker-ce docker-ce-cli docker-compose-plugin
 
-#systemctl start docker
+#
+# https://docs.docker.com/engine/security/rootless
+#
+
+if ! lsmod | grep ip_tables &> /dev/null
+then
+	modprobe ip_tables
+fi
+
+run_as_me /usr/bin/dockerd-rootless-setuptool.sh install
+
+run_as_me systemctl --user start docker
+
+run_as_me systemctl --user enable docker
+
+loginctl enable-linger me
+
+echo "vm.max_map_count=262144" > /etc/sysctl.d/docker-elasticsearch.conf
+
+echo "net.ipv4.ip_unprivileged_port_start=0" > /etc/sysctl.d/docker-rootless.conf
+echo "net.ipv4.ping_group_range=0 2147483647" >> /etc/sysctl.d/docker-rootless.conf
+
+sysctl --system

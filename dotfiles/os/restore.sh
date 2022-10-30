@@ -291,20 +291,6 @@ function customize_ssh {
 	chown me:me /home/me/.ssh/config
 }
 
-function customize_sysctl {
-
-	#
-	# https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/tuning_and_optimizing_red_hat_enterprise_linux_for_oracle_9i_and_10g_databases/sect-oracle_9i_and_10g_tuning_guide-large_memory_optimization_big_pages_and_huge_pages-configuring_huge_pages_in_red_hat_enterprise_linux_4_or_5
-	#
-
-	restore_from_original /etc/sysctl.conf
-
-	#echo "vm.nr_hugepages=8192" >> /etc/sysctl.conf
-	echo "vm.max_map_count=262144" > /etc/sysctl.d/docker-elasticsearch.conf
-
-	sysctl -p
-}
-
 function customize_systemd_udev_settle {
 
 	#
@@ -731,7 +717,6 @@ customize_pwquality
 customize_screensaver
 customize_shutdown
 customize_ssh
-customize_sysctl
 customize_systemd_udev_settle
 customize_xinput
 customize_xrandr
