@@ -33,7 +33,7 @@ conky.config = {
 conky.text = [[
 	${font Source Code Pro:size=120}${time %H:%M}${font}
 	${font Source Code Pro:size=60}${time %A}${font}
-	${font Source Code Pro:size=60}${time %B%e}${font}
+	${font Source Code Pro:size=60}${time %B %e}${font}
 
 	${color2}Los Angeles${color} ${tztime America/Los_Angeles %H:%M}
 	${color2}Chicago${color}     ${tztime America/Chicago %H:%M}
