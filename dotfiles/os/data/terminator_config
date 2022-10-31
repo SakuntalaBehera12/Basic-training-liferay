@@ -31,7 +31,7 @@
 			type = Window
 		[[[child1]]]
 			active_page = 0
-			labels = Portal, Portal EE, master-private, 7.3.x, 7.2.x, 7.1.x, 7.0.x, None, None, None, None, None, None, None, None
+			labels = Portal, Portal EE, 7.3.x, 7.2.x, 7.1.x, 7.0.x
 			last_active_term = ""
 			order = 0
 			parent = child0
@@ -51,40 +51,33 @@
 			type = Terminal
 			uuid = 37c128d2-785e-49f7-87a0-3e69e93a4d5e
 		[[[terminal4]]]
-			command = cd ~/dev/projects/liferay-portal-master-private ; bash
+			command = cd ~/dev/projects/liferay-portal-7.3.x ; bash
 			order = 2
 			parent = child1
 			profile = default
 			type = Terminal
 			uuid = 1cde3d7e-2d65-4929-9e11-25564d007c71
 		[[[terminal5]]]
-			command = cd ~/dev/projects/liferay-portal-7.3.x ; bash
+			command = cd ~/dev/projects/liferay-portal-7.2.x ; bash
 			order = 3
 			parent = child1
 			profile = default
 			type = Terminal
 			uuid = f2ef003c-479e-4db4-b264-e3f92e5d7cd7
 		[[[terminal6]]]
-			command = cd ~/dev/projects/liferay-portal-7.2.x ; bash
+			command = cd ~/dev/projects/liferay-portal-7.1.x ; bash
 			order = 4
 			parent = child1
 			profile = default
 			type = Terminal
 			uuid = ca09b0a7-a15a-45b6-ac85-1aa3933f8432
 		[[[terminal7]]]
-			command = cd ~/dev/projects/liferay-portal-7.1.x ; bash
+			command = cd ~/dev/projects/liferay-portal-7.0.x ; bash
 			order = 5
 			parent = child1
 			profile = default
 			type = Terminal
 			uuid = 55e3b5b1-8837-4490-9037-6cbc3d13c448
-		[[[terminal8]]]
-			command = cd ~/dev/projects/liferay-portal-7.0.x ; bash
-			order = 6
-			parent = child1
-			profile = default
-			type = Terminal
-			uuid = 7863bc3f-bb20-e10b-23aa-7947647eae54
 [plugins]
 [profiles]
 	[[default]]
