@@ -15,6 +15,7 @@ function main {
 		chrome
 		design
 		docker
+		etcher
 		idea
 		firefox
 		javascript
