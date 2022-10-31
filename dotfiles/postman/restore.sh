@@ -8,9 +8,9 @@ rm -fr /opt/Postman
 
 if [ ! -e data/postman-linux-x64.tar.gz ]
 then
-	mkdir -p data
+	run_as_me mkdir -p data
 
-	wget https://dl.pstmn.io/download/latest/linux64 -O data/postman-linux-x64.tar.gz
+	run_as_me wget https://dl.pstmn.io/download/latest/linux64 -O data/postman-linux-x64.tar.gz
 fi
 
 tar fxz data/postman-linux-x64.tar.gz -C /opt
