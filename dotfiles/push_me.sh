@@ -99,7 +99,7 @@ function main {
 function sync_repository {
 	echo "Syncing ${2}."
 
-	rsync -a -e "ssh ${PUSH_ME_SSH_FLAGS}" --delete --exclude *.brian.* /home/brian/dev/projects/github/${2} me@${1}:/home/me/dev/projects
+	rsync -a -e "ssh ${PUSH_ME_SSH_FLAGS}" --delete --exclude *.brian.* --exclude *.me.* /home/brian/dev/projects/github/${2} me@${1}:/home/me/dev/projects
 }
 
 main "${@}"
