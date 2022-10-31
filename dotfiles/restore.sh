@@ -24,6 +24,7 @@ function main {
 		mysql
 		netbeans
 		openvpn
+		postman
 		skype
 		slack
 		smartgit
