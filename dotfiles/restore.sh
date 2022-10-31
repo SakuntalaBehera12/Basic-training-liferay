@@ -13,6 +13,7 @@ function main {
 		atom
 		brave
 		chrome
+		clipgrab
 		design
 		docker
 		etcher
