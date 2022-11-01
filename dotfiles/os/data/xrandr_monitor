@@ -6,6 +6,29 @@ export XAUTHORITY=/home/me/.Xauthority
 function main {
 	local resolution=2150x1210
 
+	cp /home/me/.conkyrc.original /home/me/.conkyrc
+
+	if [ -e /home/me/.liferay-device.json ]
+	then
+		local monitorTextSizeValue=$(jq -r .monitorTextSize /home/me/.liferay-device.json)
+
+		if [ ${monitorTextSizeValue} == "large" ]
+		then
+			resolution=1280x720
+
+			sed -i "s/Source Code Pro:size=30/Source Code Pro:size=18/" /home/me/.conkyrc
+			sed -i "s/Source Code Pro:size=60/Source Code Pro:size=36/" /home/me/.conkyrc
+			sed -i "s/Source Code Pro:size=120/Source Code Pro:size=71/" /home/me/.conkyrc
+		elif [ ${monitorTextSizeValue} == "medium" ]
+		then
+			resolution=1920x1080
+
+			sed -i "s/Source Code Pro:size=30/Source Code Pro:size=27/" /home/me/.conkyrc
+			sed -i "s/Source Code Pro:size=60/Source Code Pro:size=54/" /home/me/.conkyrc
+			sed -i "s/Source Code Pro:size=120/Source Code Pro:size=107/" /home/me/.conkyrc
+		fi
+	fi
+
 	#
 	# Resolutions that are exactly the same ratio as 3840x2160 sometimes gives
 	# this error: BadMatch (invalid parameter attributes)
@@ -23,7 +46,7 @@ function main {
 	# https://askubuntu.com/questions/261122/how-to-reset-monitor-settings-to-default-through-terminal
 	#
 
-	#xrandr -s 0
+	xrandr -s 0
 
 	#
 	# https://superuser.com/questions/1243205/how-to-mirror-a-display-with-different-resolutions

@@ -80,6 +80,10 @@ function customize_hosts {
 	done
 }
 
+function customize_liferay_device {
+	run_as_me cp data/.liferay-device.json /home/me/.liferay-device.json
+}
+
 function customize_login {
 	restore_from_original /etc/lxdm/PreLogin
 
@@ -423,6 +427,7 @@ function install_conky {
 	#
 
 	cp data/.conkyrc /home/me/.conkyrc
+	cp data/.conkyrc /home/me/.conkyrc.original
 }
 
 function install_dnf_automatic {
@@ -710,6 +715,7 @@ customize_cryptsetup
 customize_git
 customize_hostname ${@}
 customize_hosts
+customize_liferay_device
 customize_lxdm
 customize_notifications
 customize_openbox

@@ -1,0 +1,4 @@
+{
+	"monitorTextSize": "small",
+	"monitorTextSize_comment": "Valid values are 'small', 'medium', and 'large'. Logout and log back in for it take effect."
+}
