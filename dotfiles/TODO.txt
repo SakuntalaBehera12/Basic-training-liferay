@@ -22,12 +22,9 @@ restore.sh
         - provide options to make the computer hibernate (useful for NUCs to save energy)
     wifi gui
     gnome for nondevs
-    xrandr hard coded .56 should read from a text file so sam can change the value
     external monitor management:
-        - should automatically connect / disconnect to external monitors and projectors
         - should be able to choose mirror or extend the screen
         - screen casting solution support in every office (e.g. airplay)
-        - notifications should not pop-up when mirrored
     vpn configuration
         - we should have the default configuration imported for offices, e.g. Hungary
         - authentication should come from 1Password automatically
@@ -36,12 +33,5 @@ restore.sh
     virtualbox images pushed down (e.g. Windows to test windows issues)
     preconfigured printers for all offices
     backup scripts that encrypts /home using 1password
-    automatic updates every day, restarts every week (max uptime < 1 week) for kernel upgrades
     automatic chrome updates
-    screen lock improvements:
-        - should not lock screen during meeting (when camera is on?)
-        - first turn off display to give time to react, then lock
-        - fingerprint to unlock
-    airpods support
     better volume control on hotkeys
-    spotify, support of hotkeys
