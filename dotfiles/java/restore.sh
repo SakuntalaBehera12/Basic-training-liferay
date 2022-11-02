@@ -19,6 +19,10 @@ function install_ant {
 	#rm data/apache-ant-${ANT_VERSION}-bin.zip
 
 	ln -fs /opt/java/apache-ant-${ANT_VERSION} /opt/java/ant
+
+	download http://archive.eclipse.org/eclipse/downloads/drops/R-3.6-201006080911/ecj-3.6.jar
+
+	cp data/ecj-3.6.jar /opt/java/ant/lib/ecj.jar
 }
 
 function install_java {

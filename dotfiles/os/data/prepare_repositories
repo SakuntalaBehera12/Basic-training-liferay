@@ -23,7 +23,7 @@ function prepare_work_dir {
 
 	local work_dir=${repository//-ee/}
 
-	work_dir=~/dev/projects/${work_dir}-${branch}
+	work_dir=/home/me/dev/projects/${work_dir}-${branch}
 
 	if [ ! -e ${work_dir} ] ||
 	   [ ! -e ${work_dir}/.git ]
@@ -31,17 +31,17 @@ function prepare_work_dir {
 		rm -fr ${work_dir}
 
 		echo ""
-		echo "git new-workdir ~/dev/projects/${repository} ${work_dir} ${branch}"
+		echo "git new-workdir /home/me/dev/projects/${repository} ${work_dir} ${branch}"
 		echo ""
 
-		git new-workdir ~/dev/projects/${repository} ${work_dir} ${branch}
+		git new-workdir /home/me/dev/projects/${repository} ${work_dir} ${branch}
 	fi
 
 	local repository_dir=${work_dir}
 
 	if [ ${branch} == "master" ]
 	then
-		repository_dir=~/dev/projects/${repository}
+		repository_dir=/home/me/dev/projects/${repository}
 	fi
 
 	mkdir -p ${repository_dir}
@@ -59,7 +59,7 @@ then
 	exit 1
 fi
 
-prepare_branch ~/dev/projects/liferay-portal master
+prepare_branch /home/me/dev/projects/liferay-portal master
 
 prepare_work_dir liferay-portal-ee 7.0.x
 prepare_work_dir liferay-portal-ee 7.1.x
