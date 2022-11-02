@@ -273,7 +273,7 @@ function customize_screensaver {
 	#
 
 	echo "xset -dpms" > xset_screensaver
-	echo "xset s 300" >> xset_screensaver
+	echo "xset s 600" >> xset_screensaver
 
 	chmod a+x xset_screensaver
 
