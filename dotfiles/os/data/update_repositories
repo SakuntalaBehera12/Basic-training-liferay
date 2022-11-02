@@ -1,0 +1,32 @@
+#!/bin/sh
+
+shopt -s expand_aliases
+
+source ~/.bash_profile
+
+cd $(dirname "${0}")
+
+function main {
+	for dir in "./"*
+	do
+		if [ -e ${dir}/.git/config ]
+		then
+			cd ${dir}
+
+			echo ""
+			echo "Updating ${dir}."
+			echo ""
+
+			if grep -q origin .git/config
+			then
+				git pull origin $(parse_git_current_branch)
+			fi
+
+			git pull upstream $(parse_git_current_branch)
+
+			cd ..
+		fi
+	done
+}
+
+main

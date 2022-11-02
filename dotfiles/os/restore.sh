@@ -32,6 +32,7 @@ function customize_git {
 
 	run_as_me cp data/gc_repositories /home/me/dev/projects
 	run_as_me cp data/prepare_repositories /home/me/dev/projects
+	run_as_me cp data/update_repositories /home/me/dev/projects
 }
 
 function customize_hostname {

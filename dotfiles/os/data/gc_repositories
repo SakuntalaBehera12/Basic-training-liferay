@@ -1,8 +1,8 @@
 #!/bin/sh
 
-function gc {
-	cd ~/dev/projects
+cd $(dirname "${0}")
 
+function main {
 	local repositories=()
 
 	for dir in "./"*
@@ -17,7 +17,7 @@ function gc {
 
 	for repository in ${repositories[@]}
 	do
-		cd ~/dev/projects/${repository}
+		cd ${repository}
 
 		if [ -L ~/dev/projects/${repository}/.git/info ]
 		then
@@ -28,10 +28,10 @@ function gc {
 		echo "gc'ing ~/dev/projects/${repository}"
 		echo ""
 
-		git gc && git prune
-	done
+		git gc
 
-	cd ~/dev/projects
+		cd ..
+	done
 }
 
-gc
+main
