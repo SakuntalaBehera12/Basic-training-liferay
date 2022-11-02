@@ -100,10 +100,10 @@ function customize_prompt {
 	# https://newbedev.com/remote-ssh-commands-bash-bind-warning-line-editing-not-enabled
 	#
 
-	if [ -t 1 ]
-	then
-		bind "set enable-bracketed-paste off"
-	fi
+	#if [ -t 1 ]
+	#then
+	#	bind "set enable-bracketed-paste off"
+	#fi
 }
 
 function disable_history {
