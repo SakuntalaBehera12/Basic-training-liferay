@@ -667,6 +667,7 @@ function update_packages {
 		p7zip-plugins \
 		patch \
 		pavucontrol \
+		perl-Digest-SHA \
 		python2.7 \
 		ripgrep \
 		s3cmd \
