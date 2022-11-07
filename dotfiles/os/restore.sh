@@ -664,6 +664,7 @@ function update_packages {
 		nmap \
 		notification-daemon \
 		npm \
+		nss-tools \
 		ntpstat \
 		p7zip \
 		p7zip-plugins \
