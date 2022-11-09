@@ -4,6 +4,8 @@ cd $(dirname "${0}")
 
 source ../_common.sh
 
+SCREEN_LOCK_TIMEOUT=15
+
 function customize_bash {
 	me_restore_from_original /home/me/.bashrc
 
@@ -134,7 +136,7 @@ function customize_openbox {
 	echo "#!/bin/bash" > /home/me/.config/openbox/autostart.sh
 	echo "" >> /home/me/.config/openbox/autostart.sh
 	echo "conky" >> /home/me/.config/openbox/autostart.sh
-	echo "xautolock -time 15 -locker slock &" >> /home/me/.config/openbox/autostart.sh
+	echo "xautolock -time ${SCREEN_LOCK_TIMEOUT} -locker slock &" >> /home/me/.config/openbox/autostart.sh
 	echo "xsetroot -solid black" >> /home/me/.config/openbox/autostart.sh
 
 	chmod a+x /home/me/.config/openbox/autostart.sh
@@ -274,7 +276,7 @@ function customize_screensaver {
 	#
 
 	echo "xset -dpms" > xset_screensaver
-	echo "xset s 900" >> xset_screensaver
+	echo "xset s $((60 * (SCREEN_LOCK_TIMEOUT - 1)))" >> xset_screensaver
 
 	chmod a+x xset_screensaver
 
