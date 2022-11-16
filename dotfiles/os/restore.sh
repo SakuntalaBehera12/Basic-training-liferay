@@ -81,6 +81,12 @@ function customize_hosts {
 	do
 		echo "127.0.0.1 test-virtual-host-${i}.com" >> /etc/hosts
 	done
+
+	echo "#" >> /etc/hosts
+	echo "# Edit this file with the command: sudoedit /etc/hosts" >> /etc/hosts
+	echo "#" >> /etc/hosts
+
+	echo "me ALL= sudoedit /etc/hosts" > /etc/sudoers.d/edit_etc_hosts
 }
 
 function customize_liferay_device {
