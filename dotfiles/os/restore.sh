@@ -84,7 +84,7 @@ function customize_hosts {
 }
 
 function customize_liferay_device {
-	run_as_me cp data/.liferay-device.json /home/me/.liferay-device.json
+	run_as_me cp data/.liferay-device.json /home/me
 }
 
 function customize_login {
@@ -177,7 +177,7 @@ function customize_openbox {
 	rm -fr /etc/sudoers.d/brightness_update
 	rm -fr /usr/local/bin/brightness_update
 
-	cp data/update_brightness /usr/local/bin/update_brightness
+	cp data/update_brightness /usr/local/bin
 
 	echo "ALL ALL=NOPASSWD: /usr/local/bin/update_brightness" > /etc/sudoers.d/update_brightness
 
@@ -429,7 +429,7 @@ function install_conky {
 	# https://unix.stackexchange.com/questions/89571/how-to-get-volume-level-from-the-command-line
 	#
 
-	cp data/.conkyrc /home/me/.conkyrc
+	cp data/.conkyrc /home/me
 	cp data/.conkyrc /home/me/.conkyrc.original
 }
 
