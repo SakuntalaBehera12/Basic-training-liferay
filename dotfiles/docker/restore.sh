@@ -25,6 +25,8 @@ dnf_install containerd.io docker-ce docker-ce-cli docker-compose-plugin
 
 if ! lsmod | grep ip_tables &> /dev/null
 then
+	echo "Load iptables".
+
 	modprobe ip_tables
 fi
 
