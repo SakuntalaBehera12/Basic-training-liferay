@@ -30,6 +30,10 @@ then
 	modprobe ip_tables
 fi
 
+#
+# https://github.com/docker/docs/issues/14491
+#
+
 run_as_me_with_ssh /usr/bin/dockerd-rootless-setuptool.sh install
 
 run_as_me_with_ssh systemctl --user start docker
