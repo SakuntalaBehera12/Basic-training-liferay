@@ -98,3 +98,7 @@ function rpm_install {
 function run_as_me {
 	sudo -g me -u me "$@"
 }
+
+function run_as_me_with_ssh {
+	sshpass -p madeofdust ssh  -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -q me@localhost $@
+}
