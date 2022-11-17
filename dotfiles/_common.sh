@@ -96,5 +96,5 @@ function rpm_install {
 }
 
 function run_as_me {
-	runuser -u me -- $@
+	sudo -g me -u me "$@"
 }
