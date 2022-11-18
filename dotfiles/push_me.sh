@@ -43,6 +43,13 @@ function fix_git_configs {
 	ssh ${PUSH_ME_SSH_FLAGS} me@${1} sed -i s@/home/brian@/home/me@g /home/me/dev/projects/liferay-portal-ee/.git/config
 }
 
+function is_brian {
+	if [[ ! $(whoami) == "brian" ]]
+	then
+		exit 1
+	fi
+}
+
 function main {
 	local flags=""
 	local ips=()
@@ -89,7 +96,10 @@ function main {
 			sync_repository ${ip} liferay-portal
 			sync_repository ${ip} liferay-portal-ee
 
-			fix_git_configs ${ip}
+			if is_brian
+			then
+				fix_git_configs ${ip}
+			fi
 
 			ssh ${PUSH_ME_SSH_FLAGS} me@${ip} /home/me/dev/projects/prepare_repositories
 		fi
@@ -97,9 +107,16 @@ function main {
 }
 
 function sync_repository {
+	local projects_dir="/home/me/dev/projects"
+
 	echo "Syncing ${2}."
 
-	rsync -a -e "ssh ${PUSH_ME_SSH_FLAGS}" --delete --exclude *.brian.* --exclude *.me.* /home/brian/dev/projects/github/${2} me@${1}:/home/me/dev/projects
+	if is_brian
+	then
+		projects_dir="/home/brian/dev/projects/github"
+	fi
+
+	rsync -a -e "ssh ${PUSH_ME_SSH_FLAGS}" --delete --exclude *.brian.* --exclude *.me.* ${projects_dir}/${2} me@${1}:/home/me/dev/projects
 }
 
 main "${@}"
