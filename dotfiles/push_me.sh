@@ -46,7 +46,7 @@ function fix_git_configs {
 function is_brian {
 	if [[ ! $(whoami) == "brian" ]]
 	then
-		exit 1
+		return 1
 	fi
 }
 
