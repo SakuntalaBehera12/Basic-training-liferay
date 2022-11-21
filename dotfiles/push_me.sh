@@ -82,6 +82,12 @@ function main {
 	#--os-hostname=ryzen-5900hx-rec-1
 	#--skip-liferay-repos
 	#--skip-sentinelone
+	#--skip-update-repos
+
+	if [[ ${flags} != **--skip-update-repos--** ]]
+	then
+		/home/me/dev/projects/update_repositories
+	fi
 
 	for ip in ${ips[@]}
 	do
