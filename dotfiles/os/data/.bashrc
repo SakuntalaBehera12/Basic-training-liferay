@@ -59,9 +59,9 @@ function customize_aliases {
 	alias dpsqlserver="docker run --name galatians-psql --rm -d -e POSTGRES_PASSWORD=test -p 5432:5432 postgres:13"
 
 	alias g="git"
-	alias gi="gpr info"
 	alias gfpr="git_fetch_pr ${1}"
 	alias gg="git_grep"
+	alias gi="gpr info"
 	alias gpr="~/dev/projects/git-tools/git-pull-request/git-pull-request.sh"
 
 	alias java7="switch_to_java_7"
