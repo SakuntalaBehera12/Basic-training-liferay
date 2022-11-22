@@ -60,6 +60,7 @@ function customize_aliases {
 
 	alias g="git"
 	alias gi="gpr info"
+	alias gfpr="git_fetch_pr ${1}"
 	alias gg="git_grep"
 	alias gpr="~/dev/projects/git-tools/git-pull-request/git-pull-request.sh"
 
@@ -143,6 +144,18 @@ function execute_gradlew {
 		../../../../../../../../../gradlew ${@}
 	else
 		echo "Unable to find locate Gradle wrapper."
+	fi
+}
+
+function git_fetch_pr {
+	if [[ "${1}" != */github\.com/* ]] ||
+	   [[ "${1}" != */pull/* ]]
+	then
+		echo "URL ${1} does not point to a GitHub pull request."
+	else
+		IFS='/' read -r -a github_pr_parts <<< "${1}"
+
+		git fetch --no-tags git@github.com:${github_pr_parts[3]}/${github_pr_parts[4]}.git pull/${github_pr_parts[6]}/head:pr-${github_pr_parts[6]}
 	fi
 }
 
