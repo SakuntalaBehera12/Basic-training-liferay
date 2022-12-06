@@ -36,6 +36,12 @@ function authorize_ssh {
 }
 
 function fix_git_configs {
+
+	#
+	# TODO Remove this method when is_brian is removed because all seeders are
+	# "me" and do not have a work directory for liferay-portal
+	#
+
 	ssh ${PUSH_ME_SSH_FLAGS} me@${1} "sed -i '/work-dir = \/home\/brian\/dev\/work\/github\/liferay-portal/d' /home/me/dev/projects/liferay-portal/.git/config"
 	ssh ${PUSH_ME_SSH_FLAGS} me@${1} "sed -i '/work-dir = \/home\/me\/dev\/work\/github\/liferay-portal/d' /home/me/dev/projects/liferay-portal/.git/config"
 
@@ -96,10 +102,7 @@ function main {
 			sync_repository ${ip} liferay-portal
 			sync_repository ${ip} liferay-portal-ee
 
-			if is_brian
-			then
-				fix_git_configs ${ip}
-			fi
+			fix_git_configs ${ip}
 
 			ssh ${PUSH_ME_SSH_FLAGS} me@${ip} /home/me/dev/projects/prepare_repositories
 		fi
