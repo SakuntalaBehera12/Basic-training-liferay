@@ -21,6 +21,8 @@ function main {
 	echo "Type=Application" >> /usr/share/applications/etcher.desktop
 
 	cp data/etcher.svg /usr/share/applications
+
+	echo "me ALL= /usr/local/bin/balenaEtcher-${etcher_version}-x64.AppImage" > /etc/sudoers.d/balena_etcher
 }
 
 main
