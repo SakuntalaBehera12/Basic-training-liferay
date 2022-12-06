@@ -107,9 +107,9 @@ function main {
 }
 
 function sync_repository {
-	local projects_dir="/home/me/dev/projects"
-
 	echo "Syncing ${2}."
+
+	local projects_dir="/home/me/dev/projects"
 
 	if is_brian
 	then
