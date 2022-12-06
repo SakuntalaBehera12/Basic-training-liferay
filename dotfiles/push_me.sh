@@ -86,7 +86,10 @@ function main {
 
 	if [[ ${flags} == **--update-repos--** ]]
 	then
-		/home/me/dev/projects/update_repositories
+		if ! is_brian
+		then
+			/home/me/dev/projects/update_repositories
+		fi
 	fi
 
 	for ip in ${ips[@]}
