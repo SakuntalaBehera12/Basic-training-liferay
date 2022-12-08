@@ -6,6 +6,17 @@ source ../_common.sh
 
 SCREEN_LOCK_TIMEOUT=15
 
+function check_fedora_version {
+	local supported_fedora_version="37"
+
+	if [ $(rpm -E %fedora) != ${supported_fedora_version} ]
+	then
+		echo "The operating system is not Fedora ${supported_fedora_version}."
+
+		exit 0
+	fi
+}
+
 function customize_bash {
 	me_restore_from_original /home/me/.bashrc
 
@@ -107,6 +118,17 @@ function customize_login {
 }
 
 function customize_lxdm {
+
+	#
+	# http://allanmcrae.com/2011/08/simple-arch-linux-theme-for-lxdm/
+	#
+
+	#download http://allanmcrae.com/files/lxdm-theme.tar.gz
+
+	#mkdir /usr/share/lxdm/themes/simple
+
+	#tar fxz data/lxdm-theme.tar.gz -C /usr/share/lxdm/themes/simple
+
 	restore_from_original /etc/lxdm/lxdm.conf
 
 	sed -i "s@# session=/usr/bin/startlxde@session=/usr/bin/openbox-session@" /etc/lxdm/lxdm.conf
@@ -114,7 +136,7 @@ function customize_lxdm {
 	sed -i "s@disable=0@disable=1@" /etc/lxdm/lxdm.conf
 	sed -i "s@gtk_theme=Clearlooks@gtk_theme=Adwaita-dark@" /etc/lxdm/lxdm.conf
 	sed -i "s@lang=1@lang=0@" /etc/lxdm/lxdm.conf
-	sed -i "s@theme=Industrial@theme=@" /etc/lxdm/lxdm.conf
+	#sed -i "s@theme=Industrial@theme=simple@" /etc/lxdm/lxdm.conf
 
 	restore_from_original /usr/share/backgrounds/default.png
 
@@ -122,13 +144,43 @@ function customize_lxdm {
 	# https://upload.wikimedia.org/wikipedia/commons/7/71/Black.png
 	#
 
-	cp data/black.png /usr/share/backgrounds/default.png
+	#cp data/black.png /usr/share/backgrounds/default.png
 }
 
 function customize_notifications {
 	echo "[D-BUS Service]" > /usr/share/dbus-1/services/org.freedesktop.Notifications.service
 	echo "Exec=/usr/libexec/notification-daemon" >> /usr/share/dbus-1/services/org.freedesktop.Notifications.service
 	echo "Name=org.freedesktop.Notifications" >> /usr/share/dbus-1/services/org.freedesktop.Notifications.service
+}
+
+function customize_nvidia {
+
+	#
+	# Disable the Nouveau driver on laptops with Nvidia video cards. During
+	# the first reboot after installing Fedora, go to the boot loader menu,
+	# select the kernel, and press the "e" key. Find the line with "rhgh quiet"
+	# and append it with "rd.driver.blacklist=nouveau".
+	#
+	# The following commands permanently disables the Nouveau driver on every
+	# bootup.
+	#
+
+	if [ ! -e /etc/modprobe.d/nouveau-blacklist.conf ]
+	then
+		echo "blacklist nouveau" > /etc/modprobe.d/nouveau-blacklist.conf
+
+		restore_from_original /etc/default/grub
+
+		sed -i "s/rhgb quiet/rhgb quiet rd.driver.blacklist=nouveau/" /etc/default/grub
+
+		grub2-mkconfig -o /boot/efi/EFI/fedora/grub.cfg
+	fi
+
+	#
+	# https://rpmfusion.org/Howto/NVIDIA
+	#
+
+	#dnf_install akmod-nvidia
 }
 
 function customize_openbox {
@@ -706,6 +758,8 @@ function update_packages {
 	sudo dnf update -qy
 }
 
+check_fedora_version
+
 install_rpm_fusion
 
 #
@@ -730,6 +784,7 @@ customize_hosts
 customize_liferay_device
 customize_lxdm
 customize_notifications
+customize_nvidia
 customize_openbox
 customize_pwquality
 customize_screensaver
