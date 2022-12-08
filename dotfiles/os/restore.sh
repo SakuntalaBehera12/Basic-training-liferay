@@ -115,6 +115,7 @@ function customize_login {
 	echo "/bin/bash /usr/local/bin/xinput_logitech_mouse" >> /etc/lxdm/PostLogin
 	echo "/bin/bash /usr/local/bin/xinput_touchpad" >> /etc/lxdm/PostLogin
 	echo "/bin/bash /usr/local/bin/xset_screensaver" >> /etc/lxdm/PostLogin
+	echo "/bin/bash -c \"(sleep 120 ; /usr/bin/sudo /usr/local/bin/update_time_zone) &\"" >> /etc/lxdm/PostLogin
 }
 
 function customize_lxdm {
@@ -368,6 +369,27 @@ function customize_systemd_udev_settle {
 	systemctl mask systemd-udev-settle
 }
 
+function customize_time_zone {
+
+	#
+	# https://linuxize.com/post/how-to-set-or-change-timezone-in-linux
+	#
+
+	echo "me ALL= /bin/timedatectl" > /etc/sudoers.d/timedatectl
+
+	chmod 775 data/update_time_zone
+
+	cp data/update_time_zone /usr/local/bin
+
+	echo "ALL ALL=NOPASSWD: /usr/local/bin/update_time_zone" > /etc/sudoers.d/update_time_zone
+
+	#
+	# https://access.redhat.com/solutions/3034801
+	#
+
+	timedatectl set-local-rtc 0
+}
+
 function customize_xinput {
 	chmod 775 data/xinput_logitech_mouse
 
@@ -386,15 +408,13 @@ function customize_xinput {
 	#	localectl --no-convert set-x11-keymap br
 	#fi
 
-	echo "ALL ALL=NOPASSWD: /bin/localectl" > /etc/sudoers.d/localectl
+	echo "me ALL= /bin/localectl" > /etc/sudoers.d/localectl
 }
 
 function customize_xrandr {
 	chmod 775 data/xrandr_monitor
 
 	cp data/xrandr_monitor /usr/local/bin
-
-	chmod u+x /usr/local/bin/xrandr_monitor
 
 	echo "ALL ALL=NOPASSWD: /usr/local/bin/xrandr_monitor" > /etc/sudoers.d/xrandr_monitor
 
@@ -791,6 +811,7 @@ customize_screensaver
 customize_shutdown
 customize_ssh
 customize_systemd_udev_settle
+customize_time_zone
 customize_xinput
 customize_xrandr
 customize_vi

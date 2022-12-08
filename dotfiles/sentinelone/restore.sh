@@ -11,7 +11,7 @@ function get_country_code {
 	# https://www.tecmint.com/find-linux-server-geographic-location
 	#
 
-	local country_code=$(curl -s "https://ipwho.is/$(curl -s https://ipinfo.io/ip)" | jq .country_code)
+	local country_code=$(curl -s https://ipinfo.io/json | jq .country)
 
 	#
 	# The Ipregistry key is registered to github.com/brianchandotcom for 100k free calls.

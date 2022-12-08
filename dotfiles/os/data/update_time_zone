@@ -1,0 +1,22 @@
+#!/bin/bash
+
+function main {
+	local time_zone=$(curl -s https://ipinfo.io/json | jq .timezone)
+
+	time_zone="${time_zone%\"}"
+	time_zone="${time_zone#\"}"
+
+	if [ -e /usr/share/zoneinfo/${time_zone} ]
+	then
+
+		#
+		# https://linuxize.com/post/how-to-set-or-change-timezone-in-linux
+		#
+
+		timedatectl set-timezone ${time_zone}
+	else
+		echo "Ignoring unknown time zone: ${time_zone}."
+	fi
+}
+
+main
