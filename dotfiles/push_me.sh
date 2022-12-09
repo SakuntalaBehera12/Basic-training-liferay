@@ -98,8 +98,6 @@ function main {
 		ssh ${PUSH_ME_SSH_FLAGS} me@${ip} echo "Updating \$HOSTNAME at ${ip}."
 		echo ""
 
-		#rsync -av /home/brian/Downloads/WinDev2012Eval.VirtualBox.zip me@${ip}:/home/me/Downloads
-
 		sync_repository ${ip} git-tools
 		sync_repository ${ip} liferay-basic-training
 
@@ -115,6 +113,13 @@ function main {
 
 			ssh ${PUSH_ME_SSH_FLAGS} me@${ip} /home/me/dev/projects/prepare_repositories
 		fi
+
+		#
+		# Sync my personal dotfiles repository (not to be confused with the
+		# dotfiles directory inside the liferay-basic-training repository)
+		#
+
+		sync_repository ${ip} dotfiles
 	done
 }
 
@@ -128,7 +133,10 @@ function sync_repository {
 		projects_dir="/home/brian/dev/projects/github"
 	fi
 
-	rsync -a -e "ssh ${PUSH_ME_SSH_FLAGS}" --delete --exclude *.brian.* --exclude *.me.* ${projects_dir}/${2} me@${1}:/home/me/dev/projects
+	if [ -e ${projects_dir}/${2} ]
+	then
+		rsync -a -e "ssh ${PUSH_ME_SSH_FLAGS}" --delete --exclude *.brian.* --exclude *.me.* ${projects_dir}/${2} me@${1}:/home/me/dev/projects
+	fi
 }
 
 main "${@}"
