@@ -2,6 +2,8 @@
 
 PUSH_ME_SSH_FLAGS="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -q"
 
+declare -A ROOT_PASSWORDS
+
 function authorize_ssh {
 	if [ ! -e ~/.ssh/liferay_seeder.pub ]
 	then
@@ -27,11 +29,13 @@ function authorize_ssh {
 
 	if [ ${1} == "root" ]
 	then
-		local random_password=$(echo ${RANDOM} | md5sum | head -c 30)
+		local root_password=$(echo ${RANDOM} | md5sum | head -c 30)
 
-		#echo ${random_password}
+		ROOT_PASSWORDS[{$2}]=${root_password}
 
-		bash -c "sshpass -p madeofdust ssh ${PUSH_ME_SSH_FLAGS} ${1}@${2} 'echo \"root:${random_password}\" | chpasswd'"
+		#echo ${root_password}
+
+		bash -c "sshpass -p madeofdust ssh ${PUSH_ME_SSH_FLAGS} ${1}@${2} 'echo \"root:${root_password}\" | chpasswd'"
 	fi
 }
 
@@ -101,7 +105,13 @@ function main {
 		sync_repository ${ip} git-tools
 		sync_repository ${ip} liferay-basic-training
 
+		local root_password=${ROOT_PASSWORDS[{$ip}]}
+
+		ssh ${PUSH_ME_SSH_FLAGS} me@${ip} "sed -i 's@madeofdust@${root_password}@g' /home/me/dev/projects/liferay-basic-training/dotfiles/_common.sh"
+
 		ssh ${PUSH_ME_SSH_FLAGS} root@${ip} /home/me/dev/projects/liferay-basic-training/dotfiles/restore.sh ${flags}
+
+		ssh ${PUSH_ME_SSH_FLAGS} me@${ip} "cd /home/me/dev/projects/liferay-basic-training/dotfiles && git checkout -q _common.sh"
 
 		if [[ ${flags} != **--skip-liferay-repos--** ]]
 		then

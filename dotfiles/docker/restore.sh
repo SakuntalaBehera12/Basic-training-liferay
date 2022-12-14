@@ -31,6 +31,12 @@ then
 fi
 
 #
+# https://docs.fedoraproject.org/en-US/fedora/latest/system-administrators-guide/kernel-module-driver-configuration/Working_with_Kernel_Modules
+#
+
+echo "ip_tables" > /etc/modules-load.d/ip_tables.conf
+
+#
 # https://github.com/docker/docs/issues/14491
 #
 
