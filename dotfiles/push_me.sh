@@ -129,7 +129,7 @@ function main {
 		# dotfiles directory inside the liferay-basic-training repository)
 		#
 
-		sync_repository ${ip} dotfiles
+		#sync_repository ${ip} dotfiles
 	done
 }
 
