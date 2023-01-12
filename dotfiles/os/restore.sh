@@ -353,6 +353,8 @@ function customize_shutdown {
 }
 
 function customize_ssh {
+	run_as_me mkdir -p /home/me/.ssh
+
 	run_as_me echo "Host *" > /home/me/.ssh/config
 	run_as_me echo -e "\tIdentityAgent /home/me/.1password/agent.sock" >> /home/me/.ssh/config
 
