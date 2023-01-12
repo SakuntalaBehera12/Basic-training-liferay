@@ -40,6 +40,8 @@ echo "ip_tables" > /etc/modules-load.d/ip_tables.conf
 # https://github.com/docker/docs/issues/14491
 #
 
+systemctl start sshd
+
 run_as_me_with_ssh /usr/bin/dockerd-rootless-setuptool.sh install
 
 run_as_me_with_ssh systemctl --user start docker
