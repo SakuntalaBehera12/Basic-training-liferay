@@ -21,7 +21,7 @@ function main {
 		firefox
 		flameshot
 		javascript
-		#kvm
+		kvm
 		libreoffice
 		msteams
 		mysql
