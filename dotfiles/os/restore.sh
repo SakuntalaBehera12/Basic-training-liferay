@@ -755,6 +755,7 @@ function update_packages {
 		s3cmd \
 		screen \
 		simplescreenrecorder \
+		speedtest-cli \
 		sshpass \
 		strawberry \
 		subversion \
