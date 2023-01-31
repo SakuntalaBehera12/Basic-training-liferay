@@ -19,6 +19,7 @@ function main {
 		etcher
 		idea
 		firefox
+		flameshot
 		javascript
 		#kvm
 		libreoffice
