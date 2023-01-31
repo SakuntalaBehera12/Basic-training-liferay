@@ -5,11 +5,11 @@ source ../_common.sh
 function main {
 	rm -fr /usr/local/bin/balenaEtcher-*
 
-	local etcher_version=1.7.9
+	local etcher_version=1.14.3
 
-	download https://github.com/balena-io/etcher/releases/download/v${etcher_version}/balena-etcher-electron-${etcher_version}-linux-x64.zip
+	download https://github.com/balena-io/etcher/releases/download/v${etcher_version}/balenaEtcher-${etcher_version}-x64.AppImage
 
-	unzip data/balena-etcher-electron-${etcher_version}-linux-x64.zip -d /usr/local/bin
+	cp data/balenaEtcher-${etcher_version}-x64.AppImage -d /usr/local/bin
 
 	chmod a+x /usr/local/bin/balenaEtcher-${etcher_version}-x64.AppImage
 
