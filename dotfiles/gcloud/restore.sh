@@ -4,8 +4,14 @@
 # https://cloud.google.com/sdk/docs/install#installation_instructions
 #
 
-download https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-416.0.0-linux-x86_64.tar.gz
+sudo tee -a /etc/yum.repos.d/google-cloud-sdk.repo << EOM
+[google-cloud-cli]
+name=Google Cloud CLI
+baseurl=https://packages.cloud.google.com/yum/repos/cloud-sdk-el8-x86_64
+enabled=1
+gpgcheck=1
+repo_gpgcheck=0
+gpgkey=https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+EOM
 
-tar -xf google-cloud-cli-416.0.0-linux-x86.tar.gz
-
-./google-cloud-sdk/install.sh && ./google-cloud-sdk/bin/gcloud init
+dnf_install google-cloud-cli
