@@ -123,13 +123,6 @@ function main {
 
 			ssh ${PUSH_ME_SSH_FLAGS} me@${ip} /home/me/dev/projects/prepare_repositories
 		fi
-
-		#
-		# Sync my personal dotfiles repository (not to be confused with the
-		# dotfiles directory inside the liferay-basic-training repository)
-		#
-
-		#sync_repository ${ip} dotfiles
 	done
 }
 
