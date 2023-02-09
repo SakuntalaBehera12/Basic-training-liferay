@@ -44,9 +44,7 @@
 
 1. Take a screenshot.
 
-	1. Type ***<Control+Alt+S>*** to take a screen shot.
-
-	1. Your file will be saved to a file like ***/home/me/Desktop/screenshot-1610537598.png***.
+	1. Launch Flameshot.
 
 1. Logout.
 
