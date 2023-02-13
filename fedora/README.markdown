@@ -443,13 +443,13 @@
 		1. Find the line:
 
 			```
-			export PATH="${ANT_HOME}/bin:${JAVA_HOME}/bin:${NPM_CONFIG_PREFIX}/bin:${PATH}"
+			export PATH="${ANT_HOME}/bin:${JAVA_HOME}/bin:${NPM_CONFIG_PREFIX}/bin:/opt/java/maven/bin:~/jpm/bin:${PATH}"
 			```
 
 		1. Change it to:
 
 			```
-			export PATH="${ANT_HOME}/bin:${JAVA_HOME}/bin:${NPM_CONFIG_PREFIX}/bin:~/test:${PATH}"
+			export PATH="${ANT_HOME}/bin:${JAVA_HOME}/bin:${NPM_CONFIG_PREFIX}/bin:/opt/java/maven/bin:~/jpm/bin:~/test:${PATH}"
 			```
 
 		1. Open a new Terminator tab. Show that your executable file in ***~/test*** works.
