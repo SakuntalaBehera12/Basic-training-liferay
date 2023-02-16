@@ -64,6 +64,7 @@ function customize_aliases {
 	alias gi="gpr info"
 	alias gpr="~/dev/projects/git-tools/git-pull-request/git-pull-request.sh"
 
+	alias java6="switch_to_java_6"
 	alias java7="switch_to_java_7"
 	alias java8="switch_to_java_8"
 	alias java11="switch_to_java_11"
@@ -264,6 +265,12 @@ function print_liferay_motd {
 	then
 		cat /tmp/liferay-motd
 	fi
+}
+
+function switch_to_java_6 {
+	export JAVA_HOME="/opt/java/jdk6"
+
+	export PATH="${JAVA_HOME}/bin:${PATH}"
 }
 
 function switch_to_java_7 {

@@ -735,7 +735,6 @@ function update_packages {
 		gparted \
 		htop \
 		jq \
-		libnsl \
 		livecd-tools \
 		lshw \
 		maim \

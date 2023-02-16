@@ -41,6 +41,24 @@ function install_java {
 	ln -fs /opt/java/jdk${3} /opt/java/jdk${4}
 }
 
+function install_java_6 {
+	echo "Installing JDK 6."
+
+	rm -fr /opt/java/jdk1.6.0_45
+
+	download https://files.liferay.com/mirrors/download.oracle.com/otn-pub/java/jdk/6u45-b06/jdk-6u45-linux-x64.bin
+
+	chmod u+x data/jdk-6u45-linux-x64.bin
+
+	./data/jdk-6u45-linux-x64.bin
+
+	mv jdk1.6.0_45 /opt/java
+
+	ln -fs /opt/java/jdk1.6.0_45 /opt/java/jdk6
+
+	dnf_install libnsl
+}
+
 function install_java_11 {
 	echo "Installing JDK 11."
 
@@ -73,5 +91,6 @@ function install_maven {
 install_ant
 install_java 7u80 b15 1.7.0_80 7
 install_java 8u221 b11 1.8.0_221 8
+install_java_6
 install_java_11
 install_maven
