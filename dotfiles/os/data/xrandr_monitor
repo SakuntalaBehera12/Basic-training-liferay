@@ -6,6 +6,8 @@ export XAUTHORITY=/home/me/.Xauthority
 function main {
 	local resolution=2150x1210
 
+	chattr -i /home/me/.conkyrc
+
 	cp /home/me/.conkyrc.original /home/me/.conkyrc
 
 	if [ -e /home/me/.liferay-device.json ]
@@ -28,6 +30,8 @@ function main {
 			sed -i "s/Source Code Pro:size=120/Source Code Pro:size=107/" /home/me/.conkyrc
 		fi
 	fi
+
+	chattr +i /home/me/.conkyrc
 
 	#
 	# Resolutions that are exactly the same ratio as 3840x2160 sometimes gives

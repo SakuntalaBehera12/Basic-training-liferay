@@ -200,6 +200,8 @@ function customize_openbox {
 
 	chmod a+x /home/me/.config/openbox/autostart.sh
 
+	chattr +i /home/me/.config/openbox/autostart.sh
+
 	#
 	# Desktops
 	#
@@ -307,6 +309,8 @@ function customize_openbox {
 	local openboxRCWindowDecorations=$(cat data/openbox_rc_window_decorations.xml | tr '\n' ';' | sed 's/;/\\n/g')
 
 	sed -i "s@</openbox_config>@${openboxRCWindowDecorations}\n</openbox_config>@" /home/me/.config/openbox/rc.xml
+
+	chattr +i /home/me/.config/openbox/rc.xml
 
 	#
 	# Disable LXPanel
@@ -509,7 +513,12 @@ function install_conky {
 	#
 
 	cp data/.conkyrc /home/me
+
+	chattr +i /home/me/.conkyrc
+
 	cp data/.conkyrc /home/me/.conkyrc.original
+
+	chattr +i /home/me/.conkyrc.original
 }
 
 function install_dnf_automatic {
@@ -665,6 +674,8 @@ function swap_caps_and_control {
 	echo "keysym Caps_Lock = Control_L" >> /home/me/.Xmodmap
 	echo "add Lock = Caps_Lock" >> /home/me/.Xmodmap
 	echo "add Control = Control_L" >> /home/me/.Xmodmap
+
+	chattr +i /home/me/.Xmodmap
 
 	#xmodmap /home/me/.Xmodmap
 
