@@ -353,7 +353,13 @@ function customize_shutdown {
 }
 
 function customize_ssh {
+	systemctl start sshd.service
+
+	systemctl enable sshd.service
+
 	run_as_me mkdir -p /home/me/.ssh
+
+	chmod 700 /home/me/.ssh
 
 	run_as_me echo "Host *" > /home/me/.ssh/config
 	run_as_me echo -e "\tIdentityAgent /home/me/.1password/agent.sock" >> /home/me/.ssh/config
