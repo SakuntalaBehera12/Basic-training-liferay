@@ -353,9 +353,9 @@ function customize_shutdown {
 }
 
 function customize_ssh {
-	systemctl start sshd.service
-
 	systemctl enable sshd.service
+
+	systemctl start sshd.service
 
 	run_as_me mkdir -p /home/me/.ssh
 
@@ -508,6 +508,14 @@ function install_bluetooth {
 	systemctl enable bluetooth.service
 
 	systemctl start bluetooth.service
+}
+
+function install_chrony {
+	dnf_install chrony
+
+	systemctl enable chronyd.service
+
+	systemctl start chronyd.service
 }
 
 function install_conky {
@@ -839,6 +847,7 @@ disable_firewall
 disable_selinux
 install_autokey
 install_bluetooth
+install_chrony
 install_conky
 install_dnf_automatic
 install_exfat
