@@ -6,11 +6,11 @@
 
 1. Install Gradle.
 
-	1. Type ***wget https://github.com/liferay/liferay-learn/raw/master/docs/_template/java/gradlew && chmod u+x gradlew && mkdir -p gradle/wrapper && wget https://github.com/liferay/liferay-learn/raw/master/docs/_template/java/gradle/wrapper/gradle-wrapper.jar -P gradle/wrapper && wget https://github.com/liferay/liferay-learn/raw/master/docs/_template/java/gradle/wrapper/gradle-wrapper.properties -P gradle/wrapper***.
+	1. Type ***wget https://raw.githubusercontent.com/liferay/liferay-portal/master/workspaces/sample-workspace/gradlew && chmod u+x gradlew && mkdir -p gradle/wrapper && wget https://raw.githubusercontent.com/liferay/liferay-portal/master/workspaces/sample-workspace/gradle/wrapper/gradle-wrapper.jar -P gradle/wrapper && wget https://raw.githubusercontent.com/liferay/liferay-portal/master/workspaces/sample-workspace/gradle/wrapper/gradle-wrapper.properties -P gradle/wrapper***.
 
 1. Configure Gradle for your project.
 
-	1. Type ***wget https://github.com/liferay/liferay-learn/raw/master/docs/_template/java/settings.gradle***.
+	1. Type ***wget https://raw.githubusercontent.com/liferay/liferay-portal/master/workspaces/sample-workspace/settings.gradle***.
 
 	1. Type ***more settings.gradle***.
 
