@@ -46,6 +46,4 @@
 
 1. [Blade](blade)
 
-1. [IDE](ide)
-
 1. [Problem Based Learning](problem-based-learning)
