@@ -1,1 +1,3 @@
 # Blade
+
+1. Blade is a Command Line Interface (CLI) built in Java that can be used to make Liferay development fast and easy. Visit its [install instructions](https://learn.liferay.com/dxp/latest/en/building-applications/tooling/blade-cli/installing-and-updating-blade-cli.html) and check the tool's [main commands](https://learn.liferay.com/dxp/latest/en/building-applications/tooling/blade-cli/generating-projects-with-blade-cli.html).
