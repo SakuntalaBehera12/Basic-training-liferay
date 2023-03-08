@@ -104,6 +104,13 @@ function customize_liferay_device {
 	run_as_me cp data/.liferay-device.json /home/me
 }
 
+function customize_limits {
+	restore_from_original /etc/security/limits.conf
+
+	echo "me hard nofile 100000" >> /etc/security/limits.conf
+	echo "me soft nofile 100000" >> /etc/security/limits.conf
+}
+
 function customize_login {
 	restore_from_original /etc/lxdm/PreLogin
 
@@ -367,6 +374,12 @@ function customize_ssh {
 	chmod 600 /home/me/.ssh/config
 
 	chown me:me /home/me/.ssh/config
+}
+
+function customize_sysctl {
+	restore_from_original /etc/sysctl.conf
+
+	echo "fs.inotify.max_user_watches=524288" >> /etc/sysctl.conf
 }
 
 function customize_systemd_udev_settle {
@@ -830,6 +843,7 @@ customize_git
 customize_hostname ${@}
 customize_hosts
 customize_liferay_device
+customize_limits
 customize_lxdm
 customize_notifications
 customize_nvidia
@@ -838,6 +852,7 @@ customize_pwquality
 customize_screensaver
 customize_shutdown
 customize_ssh
+customize_sysctl
 customize_systemd_udev_settle
 customize_time_zone
 customize_xinput
