@@ -36,6 +36,7 @@ function main {
 		virtualbox
 		vlc
 		vscode
+		yq
 		zoom
 		#
 		sentinelone
