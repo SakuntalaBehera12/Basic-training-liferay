@@ -201,6 +201,7 @@ function customize_openbox {
 
 	echo "#!/bin/bash" > /home/me/.config/openbox/autostart.sh
 	echo "" >> /home/me/.config/openbox/autostart.sh
+	echo "/usr/libexec/polkit-gnome-authentication-agent-1 &" >> /home/me/.config/openbox/autostart.sh
 	echo "conky" >> /home/me/.config/openbox/autostart.sh
 	echo "xautolock -time ${SCREEN_LOCK_TIMEOUT} -locker slock &" >> /home/me/.config/openbox/autostart.sh
 	echo "xsetroot -solid black" >> /home/me/.config/openbox/autostart.sh
@@ -790,6 +791,7 @@ function update_packages {
 		patch \
 		pavucontrol \
 		perl-Digest-SHA \
+		polkit-gnome \
 		python2.7 \
 		ripgrep \
 		s3cmd \
