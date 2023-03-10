@@ -80,7 +80,7 @@ function customize_path {
 	export ANT_HOME="/opt/java/ant"
 	export ANT_OPTS="-Xmx6144m"
 
-	export DOCKER_HOST=unix:///run/user/1000/docker.sock
+	export DOCKER_HOST=unix:///run/user/$(id -u me)/docker.sock
 
 	export GRADLE_OPTS=${ANT_OPTS}
 
