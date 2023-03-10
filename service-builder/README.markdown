@@ -747,7 +747,7 @@
 
 1. Type ***g ls-files \*\*service.xml | wc -l***
 
-1. Type ***osub `g ls-files \*\*service.xml`*** to open up every service.xml file. Scan through them.
+1. Type ***osub \`g ls-files \*\*service.xml\`*** to open up every service.xml file. Scan through them.
 
 ## Mastering Service Builder
 
