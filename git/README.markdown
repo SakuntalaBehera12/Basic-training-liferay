@@ -28,6 +28,8 @@
 
 	1. Configure a GitHub personal access token.
 
+		1. Go to ***/home/me/dev/projects/liferay-portal***.
+
 		1. Open a new tab in Terminator and type ***gi***. Notice that GitHub asked you for a password. Close that tab.
 
 		1. Login to GitHub. Go to ***Settings***. Go to ***Developer settings***. Go to ***Personal access tokens***.
@@ -63,6 +65,10 @@
 			```
 
 		1. Open a new tab in Terminator and type ***gi***. Notice that GitHub did not ask you for a password.
+
+		1. Go up one directory to ***/home/me/dev/projects***.
+
+		1. Type ***gi***. Why does the command fail?
 
 		1. Which program is executed when you type ***gi***? How is that program made available?
 
