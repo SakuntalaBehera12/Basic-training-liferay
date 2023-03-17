@@ -491,7 +491,7 @@
 
 	1. Type ***la /usr/bin/mysql*** to locate the installed MySQL client on your local machine.
 
-	1. Type ***mysql -h127.0.0.1 -uroot -p***. This command works. Why does this work? As a clue, type ***d ps*** to list all the running Docker containers.
+	1. Type ***mysql -h127.0.0.1 -uroot -p***. This command worked. Why did this work? As a clue, type ***d ps*** to list all the running Docker containers.
 
 ## PostgreSQL
 

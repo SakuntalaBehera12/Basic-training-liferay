@@ -66,7 +66,7 @@
 
 		1. Go up one directory to ***/home/me/dev/projects***.
 
-		1. Type ***gi***. Why does the command fail?
+		1. Type ***gi***. Why did the command fail?
 
 		1. Which program is executed when you type ***gi***? How is that program made available?
 
@@ -139,7 +139,7 @@
 
 	1. Go up one directory to ***/home/me/dev/projects***.
 
-	1. Type ***g st***. Why does the command fail?
+	1. Type ***g st***. Why did the command fail?
 
 1. Create a repository.
 
