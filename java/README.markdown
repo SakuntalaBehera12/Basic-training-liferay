@@ -662,13 +662,13 @@
 
 1. Type ***mkdir my-gradle-project && cd my-gradle-project***.
 
-1. Type ***wget https://raw.githubusercontent.com/liferay/liferay-portal/master/workspaces/sample-workspace/gradlew && chmod u+x gradlew*** to download the ***gradlew*** script.
+1. Type ***wget https://raw.githubusercontent.com/liferay/liferay-portal/master/workspaces/liferay-sample-workspace/gradlew && chmod u+x gradlew*** to download the ***gradlew*** script.
 
 1. Type ***mkdir -p gradle/wrapper***.
 
-1. Type ***wget https://raw.githubusercontent.com/liferay/liferay-portal/master/workspaces/sample-workspace/gradle/wrapper/gradle-wrapper.jar -P gradle/wrapper***.
+1. Type ***wget https://raw.githubusercontent.com/liferay/liferay-portal/master/workspaces/liferay-sample-workspace/gradle/wrapper/gradle-wrapper.jar -P gradle/wrapper***.
 
-1. Type ***wget https://raw.githubusercontent.com/liferay/liferay-portal/master/workspaces/sample-workspace/gradle/wrapper/gradle-wrapper.properties -P gradle/wrapper***.
+1. Type ***wget https://raw.githubusercontent.com/liferay/liferay-portal/master/workspaces/liferay-sample-workspace/gradle/wrapper/gradle-wrapper.properties -P gradle/wrapper***.
 
 1. Type ***la***. You should see the following.
 
