@@ -464,6 +464,18 @@ function customize_vi {
 	echo "set tabstop=4" >> /etc/virc
 }
 
+function customize_wifi {
+
+	#
+	# https://discussion.fedoraproject.org/t/tip-lower-wifi-latency-by-disabling-wifi-power-management
+	# https://gist.github.com/jcberthon/ea8cfe278998968ba7c5a95344bc8b55
+	# https://linustechtips.com/topic/1428381-kubuntu-keep-log-me-off-my-wifi
+	#
+
+	echo "[connection]" > /etc/NetworkManager/conf.d/wifi-powersave-off.conf
+	echo "wifi.powersave=2" >> /etc/NetworkManager/conf.d/wifi-powersave-off.conf
+}
+
 function disable_firewall {
 
 	#
@@ -860,6 +872,7 @@ customize_time_zone
 customize_xinput
 customize_xrandr
 customize_vi
+customize_wifi
 disable_firewall
 disable_selinux
 install_autokey
