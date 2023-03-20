@@ -20,6 +20,13 @@ function main {
 			if grep -q origin .git/config
 			then
 				git pull origin $(parse_git_current_branch)
+
+				if [ ${dir} == "./liferay-portal-ee" ]
+				then
+					git fetch origin 7.0.x:7.0.x
+					git fetch origin 7.1.x:7.1.x
+					git fetch origin 7.2.x:7.2.x
+				fi
 			fi
 
 			git pull upstream $(parse_git_current_branch)
