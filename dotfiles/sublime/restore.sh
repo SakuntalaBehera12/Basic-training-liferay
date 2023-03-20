@@ -11,9 +11,9 @@ source ../_common.sh
 rm -fr /home/me/.config/sublime-text
 rm -fr /opt/sublime_text
 
-download https://download.sublimetext.com/sublime_text_build_4126_x64.tar.xz
+download https://download.sublimetext.com/sublime_text_build_4143_x64.tar.xz
 
-tar fx data/sublime_text_build_4126_x64.tar.xz -C /opt
+tar fx data/sublime_text_build_4143_x64.tar.xz -C /opt
 
 #
 # Add desktop shortcut.
