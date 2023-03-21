@@ -817,6 +817,7 @@ function update_packages {
 		sysstat \
 		telnet \
 		tigervnc \
+		tini \
 		vifm \
 		vim \
 		wget \
