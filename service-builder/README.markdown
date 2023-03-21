@@ -679,7 +679,7 @@
 	Writing src/main/resources/service.properties
 	```
 
-1. Open up ***H7G5FolderService.java*** and notice that it now code for ***addMyCustomH7G5Folder***.
+1. Open up ***H7G5FolderService.java*** and notice how it has code for ***addMyCustomH7G5Folder*** now.
 
 1. Go to http://localhost:8080/api/jsonws. Under ***Context Name***, look for ***ohqiwtsfhl***. The long namespace was specified in the following block in service.xml.
 
