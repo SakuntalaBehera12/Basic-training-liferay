@@ -10,7 +10,6 @@ function main {
 		#
 		1password
 		anydesk
-		atom
 		brave
 		chrome
 		clipgrab
