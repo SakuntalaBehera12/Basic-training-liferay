@@ -23,7 +23,7 @@ function main {
 		kvm
 		libreoffice
 		msteams
-		mysql
+		#mysql
 		netbeans
 		openvpn
 		postman
