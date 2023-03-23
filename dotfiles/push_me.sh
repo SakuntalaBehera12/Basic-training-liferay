@@ -3,18 +3,24 @@
 PUSH_ME_SSH_FLAGS="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -q"
 
 function authorize_ssh {
-	if [ ! -e ~/.ssh/liferay_seeder.pub ]
+	if [ ! -e ~/.ssh/liferay_seeder.authorized_keys ] &&
+	   [ -e ~/.ssh/liferay_seeder.pub ]
 	then
-		echo "No public key exists at ~/.ssh/liferay_seeder.pub."
+		mv ~/.ssh/liferay_seeder.pub ~/.ssh/liferay_seeder.authorized_keys
+	fi
+
+	if [ ! -e ~/.ssh/liferay_seeder.authorized_keys ]
+	then
+		echo "No authorized keys exists at ~/.ssh/liferay_seeder.authorized_keys."
 
 		exit
 	fi
 
 	echo "Authorizing ${1}@${2}."
 
-	local id_rsa_pub_content=$(cat ~/.ssh/liferay_seeder.pub)
+	local authorized_keys_content=$(cat ~/.ssh/liferay_seeder.authorized_keys)
 
-	bash -c "sshpass -p madeofdust ssh ${PUSH_ME_SSH_FLAGS} ${1}@${2} 'mkdir -p ~/.ssh && chmod 700 ~/.ssh && echo \"${id_rsa_pub_content}\" > ~/.ssh/authorized_keys && chmod 640 ~/.ssh/authorized_keys && mkdir -p /home/me/dev/projects'"
+	bash -c "sshpass -p madeofdust ssh ${PUSH_ME_SSH_FLAGS} ${1}@${2} 'mkdir -p ~/.ssh && chmod 700 ~/.ssh && echo \"${authorized_keys_content}\" > ~/.ssh/authorized_keys && chmod 640 ~/.ssh/authorized_keys && mkdir -p /home/me/dev/projects'"
 
 	local sshpass_exit_code=$?
 
