@@ -12,7 +12,7 @@ function authorize_ssh {
 
 	echo "Authorizing ${1}@${2}."
 
-	local id_rsa_pub_content=$(head -n 1 ~/.ssh/liferay_seeder.pub)
+	local id_rsa_pub_content=$(cat ~/.ssh/liferay_seeder.pub)
 
 	bash -c "sshpass -p madeofdust ssh ${PUSH_ME_SSH_FLAGS} ${1}@${2} 'mkdir -p ~/.ssh && chmod 700 ~/.ssh && echo \"${id_rsa_pub_content}\" > ~/.ssh/authorized_keys && chmod 640 ~/.ssh/authorized_keys && mkdir -p /home/me/dev/projects'"
 
