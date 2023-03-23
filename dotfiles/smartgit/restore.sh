@@ -22,8 +22,6 @@ echo "Icon=/opt/smartgit/bin/smartgit-64.png" >> /usr/share/applications/smartgi
 echo "Name=SmartGit" >> /usr/share/applications/smartgit.desktop
 echo "Terminal=false" >> /usr/share/applications/smartgit.desktop
 echo "Type=Application" >> /usr/share/applications/smartgit.desktop
-echo "" >> /usr/share/applications/smartgit.desktop
-echo "Categories=Development" >> /usr/share/applications/smartgit.desktop
 
 rm -fr /home/me/.config/smartgit
 
