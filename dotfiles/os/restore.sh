@@ -215,7 +215,7 @@ function customize_openbox {
 	echo "" >> /home/me/.config/openbox/autostart.sh
 	echo "/usr/libexec/polkit-gnome-authentication-agent-1 &" >> /home/me/.config/openbox/autostart.sh
 	echo "conky" >> /home/me/.config/openbox/autostart.sh
-	echo "xautolock -time ${SCREEN_LOCK_TIMEOUT} -locker slock &" >> /home/me/.config/openbox/autostart.sh
+	echo "xautolock -time ${SCREEN_LOCK_TIMEOUT} -locker xsecurelock &" >> /home/me/.config/openbox/autostart.sh
 	echo "xsetroot -solid black" >> /home/me/.config/openbox/autostart.sh
 
 	chmod a+x /home/me/.config/openbox/autostart.sh
@@ -644,19 +644,6 @@ function install_rpm_fusion {
 	rpm_install rpmfusion-nonfree-release http://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 }
 
-function install_slock {
-	dnf_install slock
-
-	#
-	# https://archived.forum.manjaro.org/t/writing-systemd-service-units/60350/40
-	# https://forum.archlabslinux.com/t/how-to-lock-and-suspend-when-lid-closed/2065/30
-	#
-
-	cp data/slock.service /etc/systemd/system
-
-	systemctl enable slock.service
-	#systemctl start slock.service
-}
 
 function install_terminator {
 	dnf_install terminator
@@ -707,6 +694,20 @@ function install_ulauncher {
 	run_as_me mkdir -p /home/me/.config/ulauncher
 
 	cp data/ulauncher/settings.json /home/me/.config/ulauncher
+}
+
+function install_xsecurelock {
+	dnf_install xsecurelock
+
+	#
+	# https://archived.forum.manjaro.org/t/writing-systemd-service-units/60350/40
+	# https://forum.archlabslinux.com/t/how-to-lock-and-suspend-when-lid-closed/2065/30
+	#
+
+	cp data/xsecurelock.service /etc/systemd/system
+
+	systemctl enable xsecurelock.service
+	#systemctl start slock.service
 }
 
 function random_digit {
@@ -917,10 +918,10 @@ install_conky
 install_dnf_automatic
 install_exfat
 install_fonts
-install_slock
 install_terminator
 install_thunar
 install_ulauncher
+install_xsecurelock
 remove_unused_icons
 swap_caps_and_control
 

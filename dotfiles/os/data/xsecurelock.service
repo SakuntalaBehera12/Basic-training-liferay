@@ -3,7 +3,7 @@ WantedBy=suspend.target
 
 [Service]
 Environment=DISPLAY=:0
-ExecStart=/usr/bin/slock
+ExecStart=/bin/xsecurelock
 ExecStartPost=/bin/sudo /usr/local/bin/swap_caps_and_control
 ExecStartPre=/bin/sudo /usr/local/bin/swap_caps_and_control
 Type=forking
