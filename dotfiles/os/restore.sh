@@ -31,6 +31,12 @@ function customize_cryptsetup {
 	echo "ALL ALL=NOPASSWD: /sbin/cryptsetup" > /etc/sudoers.d/cryptsetup
 }
 
+function customize_dnf {
+	restore_from_original /etc/dnf/dnf.conf
+
+	echo "exclude=mysql-community-server" >> /etc/dnf/dnf.conf
+}
+
 function customize_git {
 	run_as_me cp data/.gitconfig /home/me
 
@@ -854,6 +860,7 @@ done
 
 customize_bash
 customize_cryptsetup
+customize_dnf
 customize_git
 customize_hostname ${@}
 customize_hosts

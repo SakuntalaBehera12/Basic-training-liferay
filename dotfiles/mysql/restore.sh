@@ -4,9 +4,9 @@ cd $(dirname "${0}")
 
 source ../_common.sh
 
-restore_from_original /etc/dnf/dnf.conf
-
-echo "exclude=mysql-community-server" >> /etc/dnf/dnf.conf
+#
+# See os/restore.sh#customize_dnf where mysql-community-server is excluded.
+#
 
 rpm_install mysql80-community-release https://dev.mysql.com/get/mysql80-community-release-fc$(rpm -E %fedora)-1.noarch.rpm
 
