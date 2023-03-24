@@ -707,7 +707,7 @@ function install_xsecurelock {
 	cp data/xsecurelock.service /etc/systemd/system
 
 	systemctl enable xsecurelock.service
-	#systemctl start slock.service
+	#systemctl start xsecurelock.service
 }
 
 function random_digit {
