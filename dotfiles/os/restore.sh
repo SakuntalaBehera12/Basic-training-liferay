@@ -205,6 +205,11 @@ function customize_openbox {
 
 	run_as_me mkdir -p /home/me/.config/openbox
 
+	if [ -e /home/me/.config/openbox/autostart.sh ]
+	then
+		chattr -i /home/me/.config/openbox/autostart.sh
+	fi
+
 	echo "#!/bin/bash" > /home/me/.config/openbox/autostart.sh
 	echo "" >> /home/me/.config/openbox/autostart.sh
 	echo "/usr/libexec/polkit-gnome-authentication-agent-1 &" >> /home/me/.config/openbox/autostart.sh
@@ -219,6 +224,11 @@ function customize_openbox {
 	#
 	# Desktops
 	#
+
+	if [ -e /home/me/.config/openbox/rc.xml ]
+	then
+		chattr -i /home/me/.config/openbox/rc.xml
+	fi
 
 	cp -f /etc/xdg/openbox/rc.xml /home/me/.config/openbox/rc.xml
 
@@ -560,9 +570,19 @@ function install_conky {
 	# https://unix.stackexchange.com/questions/89571/how-to-get-volume-level-from-the-command-line
 	#
 
+	if [ -e /home/me/.conkyrc ]
+	then
+		chattr -i /home/me/.conkyrc
+	fi
+
 	cp data/.conkyrc /home/me
 
 	chattr +i /home/me/.conkyrc
+
+	if [ -e /home/me/.conkyrc.original ]
+	then
+		chattr -i /home/me/.conkyrc.original
+	fi
 
 	cp data/.conkyrc /home/me/.conkyrc.original
 
@@ -715,6 +735,11 @@ function swap_caps_and_control {
 	#
 	# http://sapiengames.com/2014/04/08/swap-control-capslock-keys-linux-openbox
 	#
+
+	if [ -e /home/me/.Xmodmap ]
+	then
+		chattr -i /home/me/.Xmodmap
+	fi
 
 	echo "remove Lock = Caps_Lock" > /home/me/.Xmodmap
 	echo "remove Control = Control_L" >> /home/me/.Xmodmap
