@@ -22,7 +22,6 @@ function main {
 		javascript
 		kvm
 		libreoffice
-		msteams
 		mysql
 		netbeans
 		openvpn
