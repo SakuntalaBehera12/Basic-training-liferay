@@ -4,7 +4,7 @@ cd $(dirname "${0}")
 
 source ../_common.sh
 
-dnf_add_repo https://download.virtualbox.org/virtualbox/rpm/fedora/virtualbox.repo
+#dnf_add_repo https://download.virtualbox.org/virtualbox/rpm/fedora/virtualbox.repo
 
 dnf remove -qy VirtualBox-*
 
