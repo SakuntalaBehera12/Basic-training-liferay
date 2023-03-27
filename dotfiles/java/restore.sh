@@ -50,7 +50,7 @@ function install_java_6 {
 
 	chmod u+x data/jdk-6u45-linux-x64.bin
 
-	./data/jdk-6u45-linux-x64.bin
+	./data/jdk-6u45-linux-x64.bin > /dev/null
 
 	mv jdk1.6.0_45 /opt/java
 
