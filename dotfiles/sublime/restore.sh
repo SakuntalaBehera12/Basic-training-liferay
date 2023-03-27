@@ -35,17 +35,14 @@ run_as_me cp data/License.sublime_license /home/me/.config/sublime-text/Local
 # Install Pretty JSON.
 #
 
-run_as_me git clone https://github.com/dzhibas/SublimePrettyJson.git "Pretty JSON"
-
-cd "Pretty JSON"
-
-run_as_me git checkout st3
-
-cd ..
+if [ ! -e "data/Pretty JSON" ]
+then
+	run_as_me git clone --branch st4 --depth 1 git@github.com:dzhibas/SublimePrettyJson.git "data/Pretty JSON"
+fi
 
 run_as_me mkdir -p /home/me/.config/sublime-text/Packages
 
-run_as_me mv "Pretty JSON" /home/me/.config/sublime-text/Packages
+run_as_me cp -fr "data/Pretty JSON" /home/me/.config/sublime-text/Packages
 
 #
 # Copy settings.
