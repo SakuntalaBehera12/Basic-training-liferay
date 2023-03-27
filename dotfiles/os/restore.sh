@@ -824,6 +824,7 @@ function update_packages {
 		telnet \
 		tigervnc \
 		tini \
+		tmate \
 		vifm \
 		vim \
 		wget \
