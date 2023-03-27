@@ -23,12 +23,7 @@ function main {
 
 				if [ ${dir} == "./liferay-portal-ee" ]
 				then
-					git fetch origin ee-6.1.x:ee-6.1.x
-					git fetch origin ee-6.2.x:ee-6.2.x
-					git fetch origin 7.0.x:7.0.x
-					git fetch origin 7.1.x:7.1.x
-					git fetch origin 7.2.x:7.2.x
-					git fetch origin 7.3.x:7.3.x
+					git fetch origin ee-6.1.x:ee-6.1.x ee-6.2.x:ee-6.2.x 7.0.x:7.0.x 7.1.x:7.1.x 7.2.x:7.2.x 7.3.x:7.3.x
 				fi
 			fi
 
