@@ -739,16 +739,10 @@
 	```
 	drwxrwxr-x 1 me me 188 Mar 21 23:55 .
 	drwxrwxr-x 1 me me  40 Mar 21 23:51 ..
-	drwxrwxr-x 1 me me 126 Mar 21 23:55 6.6.1
+	drwxrwxr-x 1 me me 126 Mar 21 23:55 6.9.2
 	drwxrwxr-x 1 me me  78 Mar 21 23:55 buildOutputCleanup
-	drwxrwxr-x 1 me me  82 Mar 21 23:55 caches
 	drwxrwxr-x 1 me me  28 Mar 21 23:55 checksums
-	drwxrwxr-x 1 me me  26 Mar 21 23:55 configuration-cache
-	drwxrwxr-x 1 me me  10 Mar 21 23:50 daemon
-	drwxrwxr-x 1 me me 138 Mar 21 23:55 native
-	drwxrwxr-x 1 me me  10 Mar 21 23:55 notifications
 	drwxrwxr-x 1 me me  26 Mar 21 23:55 vcs-1
-	drwxrwxr-x 1 me me  10 Mar 21 23:55 wrapper
 	```
 
 1. Type ***mkdir -p src/main/java/com/acme/able***.
