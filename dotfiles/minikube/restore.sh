@@ -1,5 +1,9 @@
 #!/bin/bash
 
+cd $(dirname "${0}")
+
+source ../_common.sh
+
 #
 # https://minikube.sigs.k8s.io/docs/start/#what-youll-need
 #
