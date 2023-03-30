@@ -291,6 +291,10 @@ function switch_to_java_11 {
 	export PATH="${JAVA_HOME}/bin:${PATH}"
 }
 
+function export_k3d_config {
+	export LINUX_WITH_BTRFS=true
+}
+
 customize_aliases
 customize_path
 customize_prompt
@@ -299,3 +303,5 @@ disable_history
 include_custom_bashrc
 
 print_liferay_motd
+
+export_k3d_config
