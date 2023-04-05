@@ -101,7 +101,7 @@ Read about [REST and RPC](https://stackoverflow.com/questions/26830431/web-servi
 
 1. Type ***./gradlew headless-r3b2-impl:classes***.
 
-1. Delete FooResourceImpl.java and GooResourceImpl.java.
+1. Delete ***FooResourceImpl.java*** and ***GooResourceImpl.java***.
 
 1. Type ***./gradlew headless-r3b2-impl:classes***. Notice the compile errors.
 
