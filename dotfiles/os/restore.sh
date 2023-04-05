@@ -188,7 +188,7 @@ function customize_nvidia {
 
 		sed -i "s/rhgb quiet/rhgb quiet rd.driver.blacklist=nouveau/" /etc/default/grub
 
-		grub2-mkconfig -o /boot/efi/EFI/fedora/grub.cfg
+		grub2-mkconfig -o /boot/grub2/grub.cfg
 	fi
 
 	#
