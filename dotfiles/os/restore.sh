@@ -644,7 +644,6 @@ function install_rpm_fusion {
 	rpm_install rpmfusion-nonfree-release http://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 }
 
-
 function install_terminator {
 	dnf_install terminator
 
