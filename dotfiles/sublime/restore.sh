@@ -37,7 +37,7 @@ run_as_me cp data/License.sublime_license /home/me/.config/sublime-text/Local
 
 if [ ! -e "data/Pretty JSON" ]
 then
-	run_as_me git clone --branch st4 --depth 1 git@github.com:dzhibas/SublimePrettyJson.git "data/Pretty JSON"
+	run_as_me git clone --branch st4 --depth 1 https://github.com/dzhibas/SublimePrettyJson.git "data/Pretty JSON"
 fi
 
 run_as_me mkdir -p /home/me/.config/sublime-text/Packages
