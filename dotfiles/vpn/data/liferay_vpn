@@ -1,0 +1,115 @@
+#!/bin/bash
+
+function check_usage {
+	signed_in=$(op whoami 2>/dev/null)
+
+	if [ ! -n "${signed_in}" ]
+	then
+		echo "Sign in to your 1password account with 'eval \$(op signin)' command before running this script."
+
+		exit 1
+	fi
+
+	ONOFF=${1}
+	LOCATION=${2^^}
+	GROUP=${3}
+
+	if [ ! -n "${1}" ]
+	then
+		echo "Usage: ${0} on/off location group"
+		echo ""
+		echo "Available configurations:"
+		echo "	${0} on BUD"
+		echo "	${0} on LAX # default: employee group"
+		echo "	${0} on LAX dmz"
+
+		exit 2
+	fi
+
+	mkdir -p /home/me/.liferay_vpn
+}
+
+function connect {
+	if [[ "${LOCATION}" == "BUD" ]]
+	then
+		if [[ "${ONOFF}" == "on" ]]
+		then
+			eval $(op signin)
+
+			rm -f /home/me/.liferay_vpn/BUD.ovpn
+
+			op document get "Office - BUD Employee VPN" --vault "Liferay Employees" --output /home/me/.liferay_vpn/BUD.ovpn
+
+			(
+				echo "${VPN_USERNAME}"
+				echo "${VPN_PASSWORD}"
+			) | sudo openvpn3 session-start --config /home/me/.liferay_vpn/BUD.ovpn
+		else
+			sudo openvpn3 session-manage --disconnect --config /home/me/.liferay_vpn/BUD.ovpn
+		fi
+	elif [[ "${LOCATION}" == "LAX" ]]
+	then
+		if [[ "${ONOFF}" == "on" ]]
+		then
+			local group_id
+			local group_secret
+
+			eval $(op signin)
+
+			if [[ "${GROUP}" == "dmz" ]]
+			then
+				group_secret=$(op item get "DMZ VPN" --vault "Office - LA VPN DMZ" --fields label=password)
+			else
+				GROUP=employee
+
+				group_secret=$(op item get "Office - LA Employee VPN" --vault "Liferay Employees" --fields label="shared secret")
+			fi
+
+			(
+				echo "group-${GROUP}"
+				echo "${group_secret}"
+				echo "${VPN_USERNAME}" | sed -e s/@liferay.com//
+				echo "${VPN_PASSWORD}"
+			) | sudo vpnc /home/me/.liferay_vpn/LAX.conf
+		else
+			sudo vpnc-disconnect
+		fi
+	else
+		echo "${LOCATION} VPN is not supported by this script."
+
+		exit 2
+	fi
+}
+
+function get_user_credentials {
+	VPN_USERNAME=$(op item get "${ONEPASS_ITEM_NAME}" --vault "Private" --fields label=username)
+
+	VPN_PASSWORD=$(op item get "${ONEPASS_ITEM_NAME}" --vault "Private" --fields label=password)
+}
+
+function main {
+	check_usage "${@}"
+
+	read_1pass_item_name
+
+	get_user_credentials
+
+	connect
+}
+
+function read_1pass_item_name {
+    if [ -e /home/me/.liferay_vpn/onepass_item_name ]
+    then
+        ONEPASS_ITEM_NAME=$(cat /home/me/.liferay_vpn/onepass_item_name)
+
+        return
+    fi
+
+    echo -n "Please enter the name of the 1Password item which contains your Liferay Okta login credentials: "
+
+    read ONEPASS_ITEM_NAME
+
+    echo "${ONEPASS_ITEM_NAME}" > /home/me/.liferay_vpn/onepass_item_name
+}
+
+main "${@}"
