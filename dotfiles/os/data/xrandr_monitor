@@ -74,7 +74,7 @@ function main {
 
 	local resolutions=()
 
-	for resolution in $(xrandr | grep '+ ' | awk '{print $1}')
+	for resolution in $(xrandr | grep ' connected' -A 1  | grep -v connected | grep -v '\--' | awk '{print $1}')
 	do
 		resolutions+=(${resolution})
 	done
