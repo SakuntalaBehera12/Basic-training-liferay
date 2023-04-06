@@ -3,8 +3,14 @@
 export DISPLAY=:0
 export XAUTHORITY=/home/me/.Xauthority
 
+function execute_xrandr {
+	echo xrandr --output ${1} --auto --pos 0x0 --scale-from ${2}
+	xrandr --output ${1} --auto --pos 0x0 --scale-from ${2}
+}
+
 function main {
-	local resolution=2150x1210
+	local readable_16_by_9_resolution=2150x1210
+	local readable_16_by_10_resolution=2150x1344
 
 	chattr -i /home/me/.conkyrc
 
@@ -16,14 +22,16 @@ function main {
 
 		if [ ${monitorTextSizeValue} == "large" ]
 		then
-			resolution=1280x720
+			readable_16_by_9_resolution=1280x720
+			readable_16_by_10_resolution=1280x800
 
 			sed -i "s/Source Code Pro:size=30/Source Code Pro:size=18/" /home/me/.conkyrc
 			sed -i "s/Source Code Pro:size=60/Source Code Pro:size=36/" /home/me/.conkyrc
 			sed -i "s/Source Code Pro:size=120/Source Code Pro:size=71/" /home/me/.conkyrc
 		elif [ ${monitorTextSizeValue} == "medium" ]
 		then
-			resolution=1920x1080
+			readable_16_by_9_resolution=1920x1080
+			readable_16_by_10_resolution=1920x1200
 
 			sed -i "s/Source Code Pro:size=30/Source Code Pro:size=27/" /home/me/.conkyrc
 			sed -i "s/Source Code Pro:size=60/Source Code Pro:size=54/" /home/me/.conkyrc
@@ -40,11 +48,11 @@ function main {
 	# See https://askubuntu.com/questions/235507/xconfig-xrandr-badmatch
 	#
 
-	#local resolution=2160x1215
-	#local resolution=2176x1224
-	#local resolution=2192x1233
-	#local resolution=2208x1242
-	#local resolution=2224x1251
+	#local readable_16_by_9_resolution=2160x1215
+	#local readable_16_by_9_resolution=2176x1224
+	#local readable_16_by_9_resolution=2192x1233
+	#local readable_16_by_9_resolution=2208x1242
+	#local readable_16_by_9_resolution=2224x1251
 
 	#
 	# https://askubuntu.com/questions/261122/how-to-reset-monitor-settings-to-default-through-terminal
@@ -53,13 +61,107 @@ function main {
 	xrandr -s 0
 
 	#
+	# https://askubuntu.com/questions/584688/how-can-i-get-the-monitor-resolution-using-the-command-line
 	# https://superuser.com/questions/1243205/how-to-mirror-a-display-with-different-resolutions
 	#
 
+	local displays=()
+
 	for display in $(xrandr | awk '/ connected/{print $1}')
 	do
-		xrandr --output ${display} --auto --pos 0x0 --scale-from ${resolution}
+		displays+=(${display})
 	done
+
+	local resolutions=()
+
+	for resolution in $(xrandr | grep '+ ' | awk '{print $1}')
+	do
+		resolutions+=(${resolution})
+	done
+
+	local executed_xrandr=true
+	local laptop_display="eDP-1"
+
+	if [ ${#displays[@]} -eq 1 ]
+	then
+		if [ ${resolutions[0]} == "1920x1080" ] ||
+		   [ ${resolutions[0]} == "1920x1200" ]
+		then
+			execute_xrandr ${displays[0]} ${resolutions[0]}
+		elif [ ${resolutions[0]} == "3840x2160" ]
+		then
+			execute_xrandr ${displays[0]} ${readable_16_by_9_resolution}
+		elif [ ${resolutions[0]} == "3840x2400" ]
+		then
+			execute_xrandr ${displays[0]} ${readable_16_by_10_resolution}
+		else
+			executed_xrandr=false
+		fi
+	elif [ ${#displays[@]} -eq 2 ]
+	then
+		local laptop_resolution
+
+		for i in ${!displays[@]}
+		do
+			if [ ${displays[i]} == ${laptop_display} ]
+			then
+				laptop_resolution=${resolutions[i]}
+			fi
+		done
+
+		if [ -z ${laptop_resolution+x} ]
+		then
+			executed_xrandr=false
+		else
+			local monitor_display
+			local monitor_resolution
+
+			for i in ${!displays[@]}
+			do
+				if [ ${displays[i]} != ${laptop_display} ]
+				then
+					monitor_display=${displays[i]}
+					monitor_resolution=${resolutions[i]}
+				fi
+			done
+
+			if [ ${monitor_resolution} == "3840x2160" ]
+			then
+				execute_xrandr ${laptop_display} ${readable_16_by_9_resolution}
+				execute_xrandr ${monitor_display} ${readable_16_by_9_resolution}
+			elif [ ${monitor_resolution} == "3840x2400" ]
+			then
+				execute_xrandr ${laptop_display} ${readable_16_by_10_resolution}
+				execute_xrandr ${monitor_display} ${readable_16_by_10_resolution}
+			elif ([ ${laptop_resolution} == "1920x1080" ] ||
+				  [ ${laptop_resolution} == "1920x1200" ]) &&
+				 ([ ${monitor_resolution} == "1920x1080" ] ||
+				  [ ${monitor_resolution} == "1920x1200" ])
+			then
+				execute_xrandr ${laptop_display} ${laptop_resolution}
+				execute_xrandr ${monitor_display} ${monitor_resolution}
+			elif ([ ${laptop_resolution} == "3840x2160" ] ||
+				  [ ${laptop_resolution} == "3840x2400" ]) &&
+				 ([ ${monitor_resolution} == "1920x1080" ] ||
+				  [ ${monitor_resolution} == "1920x1200" ])
+			then
+				execute_xrandr ${laptop_display} ${monitor_resolution}
+				execute_xrandr ${monitor_display} ${monitor_resolution}
+			else
+				executed_xrandr=false
+			fi
+		fi
+	else
+		executed_xrandr=false
+	fi
+
+	if [ ! executed_xrandr ]
+	then
+		for i in ${!displays[@]}
+		do
+			execute_xrandr ${displays[i]} ${solutions[i]}
+		done
+	fi
 }
 
 main
