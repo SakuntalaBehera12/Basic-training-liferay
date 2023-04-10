@@ -696,6 +696,15 @@ function install_ulauncher {
 }
 
 function install_xsecurelock {
+	if [ -e /etc/systemd/system/slock.service ]
+	then
+		systemctl stop slock.service
+
+		systemctl disable slock.service
+
+		rm /etc/systemd/system/slock.service
+	fi
+
 	dnf_install xsecurelock
 
 	#
