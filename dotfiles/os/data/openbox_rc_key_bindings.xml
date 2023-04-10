@@ -63,6 +63,16 @@ https://github.com/naelstrof/maim
 </keybind>
 
 <!--
+https://medium.com/daniels-tech-world/how-to-add-custom-keybindings-in-openbox-29a97088abae
+-->
+
+<keybind key="Print">
+	<action name="Execute">
+		<command>flameshot gui</command>
+	</action>
+</keybind>
+
+<!--
 https://wiki.manjaro.org/index.php?title=Openbox:_Control_Speaker_Volume_Using_the_Keyboard_(ALSA)
 -->
 
