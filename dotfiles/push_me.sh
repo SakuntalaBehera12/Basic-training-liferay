@@ -94,11 +94,11 @@ function main {
 	then
 		if ! is_brian
 		then
-			cp os/data/update_repositories /home/me/dev/projects
+			cp /home/me/dev/projects/liferay-basic-training/dotfiles/os/data/update_repositories /home/me/dev/projects
 
 			/home/me/dev/projects/update_repositories
 
-			cp os/data/gc_repositories /home/me/dev/projects
+			cp /home/me/dev/projects/liferay-basic-training/dotfiles/os/data/gc_repositories /home/me/dev/projects
 
 			/home/me/dev/projects/gc_repositories
 		fi
