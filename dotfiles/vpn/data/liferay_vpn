@@ -54,7 +54,7 @@ function connect {
 				echo "${VPN_PASSWORD}"
 			) | sudo openvpn3 session-start --config /home/me/.liferay_vpn/BUD.ovpn
 		else
-			sudo openvpn3 session-manage --disconnect --config /home/me/.liferay_vpn/BUD.ovpn
+			sudo openvpn3 session-manage --config /home/me/.liferay_vpn/BUD.ovpn --disconnect
 		fi
 	elif [[ "${LIFERAY_VPN_LOCATION}" == "LAX" ]]
 	then
