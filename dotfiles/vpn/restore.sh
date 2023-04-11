@@ -9,7 +9,7 @@ function install_liferay_vpn {
 
 	run_as_me mkdir -p /home/me/.liferay-device/vpn
 
-	run_as_me cp data/LAX.conf /home/me/.liferay-device/vpn/LAX.conf
+	run_as_me cp data/LAX.conf /home/me/.liferay-device/vpn
 }
 
 function install_openvpn {
