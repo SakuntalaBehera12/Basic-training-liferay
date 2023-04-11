@@ -45,16 +45,16 @@ function connect {
 		then
 			eval $(op signin)
 
-			rm -f /home/me/.liferay_vpn/BUD.ovpn
+			rm -f /home/me/.liferay-device/vpn/BUD.ovpn
 
-			op document get "Office - BUD Employee VPN" --vault "Liferay Employees" --output /home/me/.liferay_vpn/BUD.ovpn
+			op document get "Office - BUD Employee VPN" --vault "Liferay Employees" --output /home/me/.liferay-device/vpn/BUD.ovpn
 
 			(
 				echo "${VPN_USERNAME}"
 				echo "${VPN_PASSWORD}"
-			) | sudo openvpn3 session-start --config /home/me/.liferay_vpn/BUD.ovpn
+			) | sudo openvpn3 session-start --config /home/me/.liferay-device/vpn/BUD.ovpn
 		else
-			sudo openvpn3 session-manage --config /home/me/.liferay_vpn/BUD.ovpn --disconnect
+			sudo openvpn3 session-manage --config /home/me/.liferay-device/vpn/BUD.ovpn --disconnect
 		fi
 	elif [[ "${LIFERAY_VPN_LOCATION}" == "LAX" ]]
 	then
@@ -79,7 +79,7 @@ function connect {
 				echo "${group_secret}"
 				echo "${VPN_USERNAME}" | sed -e s/@liferay.com//
 				echo "${VPN_PASSWORD}"
-			) | sudo vpnc /home/me/.liferay_vpn/LAX.conf
+			) | sudo vpnc /home/me/.liferay-device/vpn/LAX.conf
 		else
 			sudo vpnc-disconnect
 		fi
@@ -107,9 +107,9 @@ function main {
 }
 
 function read_1pass_item_name {
-    if [ -e /home/me/.liferay_vpn/onepass_item_name ]
+    if [ -e /home/me/.liferay-device/vpn/onepass_item_name ]
     then
-        ONEPASS_ITEM_NAME=$(cat /home/me/.liferay_vpn/onepass_item_name)
+        ONEPASS_ITEM_NAME=$(cat /home/me/.liferay-device/vpn/onepass_item_name)
 
         return
     fi
@@ -118,7 +118,7 @@ function read_1pass_item_name {
 
     read ONEPASS_ITEM_NAME
 
-    echo "${ONEPASS_ITEM_NAME}" > /home/me/.liferay_vpn/onepass_item_name
+    echo "${ONEPASS_ITEM_NAME}" > /home/me/.liferay-device/vpn/onepass_item_name
 }
 
 main "${@}"
