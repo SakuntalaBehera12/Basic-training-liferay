@@ -16,9 +16,9 @@ function main {
 
 	cp /home/me/.conkyrc.original /home/me/.conkyrc
 
-	if [ -e /home/me/.liferay-device.json ]
+	if [ -e /home/me/.liferay-device/config.json ]
 	then
-		local monitorTextSizeValue=$(jq -r .monitorTextSize /home/me/.liferay-device.json)
+		local monitorTextSizeValue=$(jq -r .monitorTextSize /home/me/.liferay-device/config.json)
 
 		if [ ${monitorTextSizeValue} == "large" ]
 		then

@@ -107,7 +107,17 @@ function customize_hosts {
 }
 
 function customize_liferay_device {
-	run_as_me cp data/.liferay-device.json /home/me
+	run_as_me mkdir -p /home/me/.liferay-device
+
+	if [ -e /home/me/.liferay-device.json ]
+	then
+		mv /home/me/.liferay-device.json /home/me/.liferay-device/config.json
+	fi
+
+	if [ ! -e /home/me/.liferay-device/config.json ]
+	then
+		run_as_me cp data/.liferay-device/config.json /home/me/.liferay-device
+	fi
 }
 
 function customize_limits {
