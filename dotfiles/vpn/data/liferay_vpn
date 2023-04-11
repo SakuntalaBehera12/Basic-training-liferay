@@ -20,13 +20,11 @@ function check_usage {
 		echo ""
 		echo "Available configurations:"
 		echo "	${0} on BUD"
-		echo "	${0} on LAX # default: employee group"
 		echo "	${0} on LAX dmz"
+		echo "	${0} on LAX employee"
 
 		exit 2
 	fi
-
-	mkdir -p /home/me/.liferay_vpn
 }
 
 function connect {
