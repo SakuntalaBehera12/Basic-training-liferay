@@ -50,8 +50,8 @@ function connect {
 			op document get "Office - BUD Employee VPN" --output /home/me/.liferay-device/vpn/BUD.ovpn --vault "Liferay Employees"
 
 			(
-				echo "${VPN_USERNAME}"
-				echo "${VPN_PASSWORD}"
+				echo "${LIFERAY_VPN_USERNAME}"
+				echo "${LIFERAY_VPN_PASSWORD}"
 			) | sudo openvpn3 session-start --config /home/me/.liferay-device/vpn/BUD.ovpn
 		else
 			sudo openvpn3 session-manage --config /home/me/.liferay-device/vpn/BUD.ovpn --disconnect
@@ -77,8 +77,8 @@ function connect {
 			(
 				echo "group-${LIFERAY_VPN_GROUP}"
 				echo "${group_secret}"
-				echo "${VPN_USERNAME}" | sed -e s/@liferay.com//
-				echo "${VPN_PASSWORD}"
+				echo "${LIFERAY_VPN_USERNAME}" | sed -e s/@liferay.com//
+				echo "${LIFERAY_VPN_PASSWORD}"
 			) | sudo vpnc /home/me/.liferay-device/vpn/LAX.conf
 		else
 			sudo vpnc-disconnect
@@ -91,8 +91,8 @@ function connect {
 }
 
 function get_user_credentials {
-	VPN_PASSWORD=$(op item get "${ONEPASS_ITEM_NAME}" --vault "Private" --fields label=password)
-	VPN_USERNAME=$(op item get "${ONEPASS_ITEM_NAME}" --vault "Private" --fields label=username)
+	LIFERAY_VPN_PASSWORD=$(op item get "${ONEPASS_ITEM_NAME}" --vault "Private" --fields label=password)
+	LIFERAY_VPN_USERNAME=$(op item get "${ONEPASS_ITEM_NAME}" --vault "Private" --fields label=username)
 }
 
 function main {
