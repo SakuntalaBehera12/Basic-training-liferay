@@ -91,33 +91,33 @@ function connect {
 }
 
 function get_user_credentials {
-	LIFERAY_VPN_PASSWORD=$(op item get "${ONEPASS_ITEM_NAME}" --fields label=password --vault "Private")
-	LIFERAY_VPN_USERNAME=$(op item get "${ONEPASS_ITEM_NAME}" --fields label=username --vault "Private")
+	LIFERAY_VPN_PASSWORD=$(op item get "${LIFERAY_VPN_ONEPASSWORD_ITEM_NAME}" --fields label=password --vault "Private")
+	LIFERAY_VPN_USERNAME=$(op item get "${LIFERAY_VPN_ONEPASSWORD_ITEM_NAME}" --fields label=username --vault "Private")
 }
 
 function main {
 	check_usage "${@}"
 
-	read_1pass_item_name
+	read_1password_item_name
 
 	get_user_credentials
 
 	connect
 }
 
-function read_1pass_item_name {
-    if [ -e /home/me/.liferay-device/vpn/onepass_item_name ]
+function read_1password_item_name {
+    if [ -e /home/me/.liferay-device/vpn/1password_item_name ]
     then
-        ONEPASS_ITEM_NAME=$(cat /home/me/.liferay-device/vpn/onepass_item_name)
+        LIFERAY_VPN_ONEPASSWORD_ITEM_NAME=$(cat /home/me/.liferay-device/vpn/1password_item_name)
 
         return
     fi
 
     echo -n "Please enter the name of the 1Password item which contains your Liferay Okta login credentials: "
 
-    read ONEPASS_ITEM_NAME
+    read LIFERAY_VPN_ONEPASSWORD_ITEM_NAME
 
-    echo "${ONEPASS_ITEM_NAME}" > /home/me/.liferay-device/vpn/onepass_item_name
+    echo "${LIFERAY_VPN_ONEPASSWORD_ITEM_NAME}" > /home/me/.liferay-device/vpn/1password_item_name
 }
 
 main "${@}"
