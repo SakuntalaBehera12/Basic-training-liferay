@@ -1,9 +1,7 @@
 #!/bin/bash
 
 function check_usage {
-	signed_in=$(op whoami 2>/dev/null)
-
-	if [ ! -n "${signed_in}" ]
+	if [ ! -n "$(op whoami 2>/dev/null)" ]
 	then
 		echo "Sign in to your 1password account with 'eval \$(op signin)' command before running this script."
 
