@@ -1,15 +1,6 @@
 #!/bin/bash
 
 function check_usage {
-	if [ ! -n "$(op whoami 2>/dev/null)" ]
-	then
-		echo "You must first sign into 1Password CLI with the shell command:"
-		echo ""
-		echo "    eval \$(op signin)"
-
-		exit 1
-	fi
-
 	LIFERAY_VPN_ON_OFF=${1}
 	LIFERAY_VPN_LOCATION=${2^^}
 	LIFERAY_VPN_GROUP=${3}
@@ -41,44 +32,48 @@ function check_usage {
 function connect {
 	if [[ "${LIFERAY_VPN_LOCATION}" == "BUD" ]]
 	then
-		if [[ "${LIFERAY_VPN_ON_OFF}" == "on" ]]
-		then
-			rm -f /home/me/.liferay-device/vpn/BUD.ovpn
+		rm -f /home/me/.liferay-device/vpn/BUD.ovpn
 
-			op document get "Office - BUD Employee VPN" --output /home/me/.liferay-device/vpn/BUD.ovpn --vault "Liferay Employees"
+		op document get "Office - BUD Employee VPN" --output /home/me/.liferay-device/vpn/BUD.ovpn --vault "Liferay Employees"
 
-			(
-				echo "${LIFERAY_VPN_USERNAME}"
-				echo "${LIFERAY_VPN_PASSWORD}"
-			) | sudo openvpn3 session-start --config /home/me/.liferay-device/vpn/BUD.ovpn
-		else
-			sudo openvpn3 session-manage --config /home/me/.liferay-device/vpn/BUD.ovpn --disconnect
-		fi
+		(
+			echo "${LIFERAY_VPN_USERNAME}"
+			echo "${LIFERAY_VPN_PASSWORD}"
+		) | sudo openvpn3 session-start --config /home/me/.liferay-device/vpn/BUD.ovpn
 	elif [[ "${LIFERAY_VPN_LOCATION}" == "LAX" ]]
 	then
-		if [[ "${LIFERAY_VPN_ON_OFF}" == "on" ]]
+		local group_id
+		local group_secret
+
+		if [[ "${LIFERAY_VPN_GROUP}" == "dmz" ]]
 		then
-			local group_id
-			local group_secret
-
-			if [[ "${LIFERAY_VPN_GROUP}" == "dmz" ]]
-			then
-				group_secret=$(op item get "DMZ VPN" --fields label=password --vault "Office - LA VPN DMZ")
-			else
-				LIFERAY_VPN_GROUP=employee
-
-				group_secret=$(op item get "Office - LA Employee VPN" --fields label="shared secret" --vault "Liferay Employees")
-			fi
-
-			(
-				echo "group-${LIFERAY_VPN_GROUP}"
-				echo "${group_secret}"
-				echo "${LIFERAY_VPN_USERNAME}" | sed -e s/@liferay.com//
-				echo "${LIFERAY_VPN_PASSWORD}"
-			) | sudo vpnc /home/me/.liferay-device/vpn/LAX
+			group_secret=$(op item get "DMZ VPN" --fields label=password --vault "Office - LA VPN DMZ")
 		else
-			sudo vpnc-disconnect
+			LIFERAY_VPN_GROUP=employee
+
+			group_secret=$(op item get "Office - LA Employee VPN" --fields label="shared secret" --vault "Liferay Employees")
 		fi
+
+		(
+			echo "group-${LIFERAY_VPN_GROUP}"
+			echo "${group_secret}"
+			echo "${LIFERAY_VPN_USERNAME}" | sed -e s/@liferay.com//
+			echo "${LIFERAY_VPN_PASSWORD}"
+		) | sudo vpnc /home/me/.liferay-device/vpn/LAX
+	else
+		echo "${LIFERAY_VPN_LOCATION} VPN is not supported."
+
+		exit 2
+	fi
+}
+
+function disconnect {
+	if [[ "${LIFERAY_VPN_LOCATION}" == "BUD" ]]
+	then
+		sudo openvpn3 session-manage --config /home/me/.liferay-device/vpn/BUD.ovpn --disconnect
+	elif [[ "${LIFERAY_VPN_LOCATION}" == "LAX" ]]
+	then
+		sudo vpnc-disconnect
 	else
 		echo "${LIFERAY_VPN_LOCATION} VPN is not supported."
 
@@ -94,14 +89,28 @@ function get_user_credentials {
 function main {
 	check_usage "${@}"
 
-	read_1password_okta_login_item_name
+	if [[ "${LIFERAY_VPN_ON_OFF}" == "on" ]]
+	then
+		read_1password_okta_login_item_name
 
-	get_user_credentials
+		get_user_credentials
 
-	connect
+		connect
+	else
+		disconnect
+	fi
 }
 
 function read_1password_okta_login_item_name {
+	if [ ! -n "$(op whoami 2>/dev/null)" ]
+	then
+		echo "You must first sign into 1Password CLI with the shell command:"
+		echo ""
+		echo "    eval \$(op signin)"
+
+		exit 1
+	fi
+
 	if [ -e /home/me/.liferay-device/vpn/1password_okta_login_item_name ]
 	then
 		LIFERAY_VPN_ONEPASSWORD_OKTA_LOGIN_ITEM_NAME=$(cat /home/me/.liferay-device/vpn/1password_okta_login_item_name)
