@@ -873,7 +873,7 @@ function update_packages {
 		xset \
 		xsetroot
 
-	dnf update -qy
+	dnf -qy update
 }
 
 check_fedora_version

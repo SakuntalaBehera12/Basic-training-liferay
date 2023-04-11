@@ -19,7 +19,7 @@ function dnf_erase {
 
 		if rpm -q ${rpm_name} &> /dev/null
 		then
-			dnf erase -qy ${@}
+			dnf -qy erase ${@}
 
 			return 0
 		fi
@@ -31,7 +31,7 @@ function dnf_install {
 	do
 		if ! rpm -q ${rpm_name} &> /dev/null
 		then
-			dnf install -qy ${@}
+			dnf -qy install ${@}
 
 			return 0
 		fi

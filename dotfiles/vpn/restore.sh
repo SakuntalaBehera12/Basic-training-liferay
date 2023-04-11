@@ -10,7 +10,7 @@ function install_liferay_vpn {
 }
 
 function install_openvpn {
-	dnf copr enable dsommers/openvpn3 -y
+	dnf -y copr enable dsommers/openvpn3
 
 	dnf_install openvpn openvpn3-client
 

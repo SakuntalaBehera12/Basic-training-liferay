@@ -6,9 +6,9 @@ source ../_common.sh
 
 #dnf_add_repo https://download.virtualbox.org/virtualbox/rpm/fedora/virtualbox.repo
 
-dnf remove -qy VirtualBox-*
+dnf -qy remove VirtualBox-*
 
-dnf install -qy "kernel-devel-uname-r == $(uname -r)"
+dnf -qy install "kernel-devel-uname-r == $(uname -r)"
 
 dnf_install VirtualBox akmod-VirtualBox
 
