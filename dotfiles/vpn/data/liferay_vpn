@@ -43,8 +43,6 @@ function connect {
 	then
 		if [[ "${LIFERAY_VPN_ON_OFF}" == "on" ]]
 		then
-			eval $(op signin)
-
 			rm -f /home/me/.liferay-device/vpn/BUD.ovpn
 
 			op document get "Office - BUD Employee VPN" --output /home/me/.liferay-device/vpn/BUD.ovpn --vault "Liferay Employees"
@@ -63,8 +61,6 @@ function connect {
 			local group_id
 			local group_secret
 
-			eval $(op signin)
-
 			if [[ "${LIFERAY_VPN_GROUP}" == "dmz" ]]
 			then
 				group_secret=$(op item get "DMZ VPN" --fields label=password --vault "Office - LA VPN DMZ")
@@ -79,7 +75,7 @@ function connect {
 				echo "${group_secret}"
 				echo "${LIFERAY_VPN_USERNAME}" | sed -e s/@liferay.com//
 				echo "${LIFERAY_VPN_PASSWORD}"
-			) | sudo vpnc /home/me/.liferay-device/vpn/LAX.conf
+			) | sudo vpnc /home/me/.liferay-device/vpn/LAX
 		else
 			sudo vpnc-disconnect
 		fi

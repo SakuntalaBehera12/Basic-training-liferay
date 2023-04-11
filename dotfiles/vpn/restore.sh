@@ -17,12 +17,13 @@ function install_openvpn {
 
 	dnf_install openvpn openvpn3-client
 
-	echo "me ALL= /usr/sbin/openvpn" > /etc/sudoers.d/openvpn
+	echo "ALL ALL=NOPASSWD: /usr/bin/openvpn3" > /etc/sudoers.d/openvpn
+	echo "ALL ALL=NOPASSWD: /usr/sbin/openvpn" >> /etc/sudoers.d/openvpn
 }
 
 function install_vpnc {
-	echo "me ALL= /usr/sbin/vpnc" > /etc/sudoers.d/vpnc
-	echo "me ALL= /usr/sbin/vpnc-disconnect" > /etc/sudoers.d/vpnc-disconnect
+	echo "ALL ALL=NOPASSWD: /usr/sbin/vpnc" > /etc/sudoers.d/vpnc
+	echo "ALL ALL=NOPASSWD: /usr/sbin/vpnc-disconnect" > /etc/sudoers.d/vpnc-disconnect
 }
 
 function main {
