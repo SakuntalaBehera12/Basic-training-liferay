@@ -3,7 +3,7 @@
 function check_usage {
 	if [ ! -n "$(op whoami 2>/dev/null)" ]
 	then
-		echo "You must first sign into 1Password with the command:"
+		echo "You must first sign into 1Password CLI with the shell command:"
 		echo ""
 		echo "    eval \$(op signin)"
 

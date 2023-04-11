@@ -9,7 +9,7 @@ function test_luks_passphrase {
 		notify-send -t 0 -u critical "Security Compliance" "Change the default hard drive encryption password with Terminator. Your computer will automatically reboot in 10 minutes until it boots up cleanly without a security issue."
 
 		echo "" >> /tmp/liferay-motd
-		echo "Change the default hard drive encryption password with the command:" >> /tmp/liferay-motd
+		echo "Change the default hard drive encryption password with the shell command:" >> /tmp/liferay-motd
 		echo "" >> /tmp/liferay-motd
 		echo "    sudo cryptsetup luksChangeKey ${default_luks_device}" >> /tmp/liferay-motd
 
@@ -25,7 +25,7 @@ function test_user_password {
 		notify-send -t 0 -u critical "Security Compliance" "Change the default user password with Terminator. Your computer will automatically reboot in 10 minutes until it boots up cleanly without a security issue."
 
 		echo "" >> /tmp/liferay-motd
-		echo "Change the default user password with the command:" >> /tmp/liferay-motd
+		echo "Change the default user password with the shell command:" >> /tmp/liferay-motd
 		echo "" >> /tmp/liferay-motd
 		echo "    passwd" >> /tmp/liferay-motd
 
