@@ -16,12 +16,23 @@ function check_usage {
 
 	if [ ! -n "${1}" ]
 	then
-		echo "Usage: ${0} on/off location group"
+		echo "Usage: ${0} <on/off> <airport-code> <vpn-group>"
 		echo ""
-		echo "Available configurations:"
-		echo "	${0} on BUD"
-		echo "	${0} on LAX dmz"
-		echo "	${0} on LAX employee"
+		echo "To connect to Budapest:"
+		echo ""
+		echo "    ${0} on BUD"
+		echo ""
+		echo "To disconnect from Budapest:"
+		echo ""
+		echo "    ${0} off BUD"
+		echo ""
+		echo "To connect to Diamond Bar's \"DMZ\" group:"
+		echo ""
+		echo "    ${0} on LAX dmz"
+		echo ""
+		echo "To connect to Diamond Bar's \"employee\" group:"
+		echo ""
+		echo "    ${0} on LAX employee"
 
 		exit 2
 	fi
