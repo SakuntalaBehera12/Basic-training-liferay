@@ -17,6 +17,8 @@ function install_openvpn {
 }
 
 function install_vpnc {
+	run_as_me mkdir -p /home/me/.liferay-device/vpn
+
 	run_as_me cp data/LAX.conf /home/me/.liferay-device/vpn/LAX.conf
 
 	echo "me ALL= /usr/sbin/vpnc" > /etc/sudoers.d/vpnc
@@ -24,8 +26,6 @@ function install_vpnc {
 }
 
 function main {
-	run_as_me mkdir -p /home/me/.liferay-device/vpn
-
 	install_liferay_vpn
 	install_openvpn
 	install_vpnc
