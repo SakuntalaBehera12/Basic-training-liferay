@@ -3,7 +3,9 @@
 function check_usage {
 	if [ ! -n "$(op whoami 2>/dev/null)" ]
 	then
-		echo "Sign in to your 1Password account with 'eval \$(op signin)' command before running this script."
+		echo "You must first sign into 1Password with the command:"
+		echo ""
+		echo "    eval \$(op signin)"
 
 		exit 1
 	fi
