@@ -80,7 +80,7 @@ function connect {
 			sudo vpnc-disconnect
 		fi
 	else
-		echo "${LIFERAY_VPN_LOCATION} VPN is not supported by this script."
+		echo "${LIFERAY_VPN_LOCATION} VPN is not supported."
 
 		exit 2
 	fi
