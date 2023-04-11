@@ -91,9 +91,8 @@ function connect {
 }
 
 function get_user_credentials {
-	VPN_USERNAME=$(op item get "${ONEPASS_ITEM_NAME}" --vault "Private" --fields label=username)
-
 	VPN_PASSWORD=$(op item get "${ONEPASS_ITEM_NAME}" --vault "Private" --fields label=password)
+	VPN_USERNAME=$(op item get "${ONEPASS_ITEM_NAME}" --vault "Private" --fields label=username)
 }
 
 function main {
