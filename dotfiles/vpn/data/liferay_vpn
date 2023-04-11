@@ -91,8 +91,8 @@ function connect {
 }
 
 function get_user_credentials {
-	LIFERAY_VPN_PASSWORD=$(op item get "${ONEPASS_ITEM_NAME}" --vault "Private" --fields label=password)
-	LIFERAY_VPN_USERNAME=$(op item get "${ONEPASS_ITEM_NAME}" --vault "Private" --fields label=username)
+	LIFERAY_VPN_PASSWORD=$(op item get "${ONEPASS_ITEM_NAME}" --fields label=password --vault "Private")
+	LIFERAY_VPN_USERNAME=$(op item get "${ONEPASS_ITEM_NAME}" --fields label=username --vault "Private")
 }
 
 function main {
