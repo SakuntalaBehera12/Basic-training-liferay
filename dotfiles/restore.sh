@@ -24,7 +24,6 @@ function main {
 		libreoffice
 		mysql
 		netbeans
-		openvpn
 		postman
 		skype
 		slack
@@ -33,6 +32,7 @@ function main {
 		sublime
 		virtualbox
 		vlc
+		vpn
 		vscode
 		yq
 		zoom
