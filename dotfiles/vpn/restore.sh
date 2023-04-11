@@ -24,8 +24,12 @@ function install_vpnc {
 	echo "me ALL= /usr/sbin/vpnc-disconnect" > /etc/sudoers.d/vpnc-disconnect
 }
 
-run_as_me mkdir -p /home/me/.liferay_vpn/
+function main {
+	run_as_me mkdir -p /home/me/.liferay_vpn/
 
-install_liferay_vpn
-install_openvpn
-install_vpnc
+	install_liferay_vpn
+	install_openvpn
+	install_vpnc
+}
+
+main
