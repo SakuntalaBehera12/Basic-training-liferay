@@ -47,7 +47,7 @@ function connect {
 
 			rm -f /home/me/.liferay-device/vpn/BUD.ovpn
 
-			op document get "Office - BUD Employee VPN" --vault "Liferay Employees" --output /home/me/.liferay-device/vpn/BUD.ovpn
+			op document get "Office - BUD Employee VPN" --output /home/me/.liferay-device/vpn/BUD.ovpn --vault "Liferay Employees"
 
 			(
 				echo "${VPN_USERNAME}"
