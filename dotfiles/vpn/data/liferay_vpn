@@ -10,9 +10,9 @@ function check_usage {
 		exit 1
 	fi
 
-	ONOFF=${1}
-	LOCATION=${2^^}
-	GROUP=${3}
+	LIFERAY_VPN_ON_OFF=${1}
+	LIFERAY_VPN_LOCATION=${2^^}
+	LIFERAY_VPN_GROUP=${3}
 
 	if [ ! -n "${1}" ]
 	then
@@ -30,9 +30,9 @@ function check_usage {
 }
 
 function connect {
-	if [[ "${LOCATION}" == "BUD" ]]
+	if [[ "${LIFERAY_VPN_LOCATION}" == "BUD" ]]
 	then
-		if [[ "${ONOFF}" == "on" ]]
+		if [[ "${LIFERAY_VPN_ON_OFF}" == "on" ]]
 		then
 			eval $(op signin)
 
@@ -47,26 +47,26 @@ function connect {
 		else
 			sudo openvpn3 session-manage --disconnect --config /home/me/.liferay_vpn/BUD.ovpn
 		fi
-	elif [[ "${LOCATION}" == "LAX" ]]
+	elif [[ "${LIFERAY_VPN_LOCATION}" == "LAX" ]]
 	then
-		if [[ "${ONOFF}" == "on" ]]
+		if [[ "${LIFERAY_VPN_ON_OFF}" == "on" ]]
 		then
 			local group_id
 			local group_secret
 
 			eval $(op signin)
 
-			if [[ "${GROUP}" == "dmz" ]]
+			if [[ "${LIFERAY_VPN_GROUP}" == "dmz" ]]
 			then
 				group_secret=$(op item get "DMZ VPN" --vault "Office - LA VPN DMZ" --fields label=password)
 			else
-				GROUP=employee
+				LIFERAY_VPN_GROUP=employee
 
 				group_secret=$(op item get "Office - LA Employee VPN" --vault "Liferay Employees" --fields label="shared secret")
 			fi
 
 			(
-				echo "group-${GROUP}"
+				echo "group-${LIFERAY_VPN_GROUP}"
 				echo "${group_secret}"
 				echo "${VPN_USERNAME}" | sed -e s/@liferay.com//
 				echo "${VPN_PASSWORD}"
@@ -75,7 +75,7 @@ function connect {
 			sudo vpnc-disconnect
 		fi
 	else
-		echo "${LOCATION} VPN is not supported by this script."
+		echo "${LIFERAY_VPN_LOCATION} VPN is not supported by this script."
 
 		exit 2
 	fi
