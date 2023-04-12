@@ -24,6 +24,11 @@ function check_usage {
 		echo "To connect to Diamond Bar's \"employee\" group:"
 		echo ""
 		echo "    ${0} on LAX employee"
+		echo ""
+		echo "To disconnect from Diamond Bar:"
+		echo ""
+		echo "    ${0} off LAX"
+		echo ""
 
 		exit 2
 	fi
