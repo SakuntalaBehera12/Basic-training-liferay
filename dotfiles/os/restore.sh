@@ -856,6 +856,7 @@ function update_packages {
 		perl-Digest-SHA \
 		polkit-gnome \
 		python2.7 \
+		ranger \
 		ripgrep \
 		s3cmd \
 		screen \
