@@ -16,27 +16,24 @@ function main {
 
 	cp /home/me/.conkyrc.original /home/me/.conkyrc
 
-	if [ -e /home/me/.liferay-device/config.json ]
+	local monitorTextSizeValue=$(jq -r .monitorTextSize /home/me/.liferay-device/config.json)
+
+	if [ ${monitorTextSizeValue} == "large" ]
 	then
-		local monitorTextSizeValue=$(jq -r .monitorTextSize /home/me/.liferay-device/config.json)
+		readable_16_by_9_resolution=1280x720
+		readable_16_by_10_resolution=1280x800
 
-		if [ ${monitorTextSizeValue} == "large" ]
-		then
-			readable_16_by_9_resolution=1280x720
-			readable_16_by_10_resolution=1280x800
+		sed -i "s/Source Code Pro:size=30/Source Code Pro:size=18/" /home/me/.conkyrc
+		sed -i "s/Source Code Pro:size=60/Source Code Pro:size=36/" /home/me/.conkyrc
+		sed -i "s/Source Code Pro:size=120/Source Code Pro:size=71/" /home/me/.conkyrc
+	elif [ ${monitorTextSizeValue} == "medium" ]
+	then
+		readable_16_by_9_resolution=1920x1080
+		readable_16_by_10_resolution=1920x1200
 
-			sed -i "s/Source Code Pro:size=30/Source Code Pro:size=18/" /home/me/.conkyrc
-			sed -i "s/Source Code Pro:size=60/Source Code Pro:size=36/" /home/me/.conkyrc
-			sed -i "s/Source Code Pro:size=120/Source Code Pro:size=71/" /home/me/.conkyrc
-		elif [ ${monitorTextSizeValue} == "medium" ]
-		then
-			readable_16_by_9_resolution=1920x1080
-			readable_16_by_10_resolution=1920x1200
-
-			sed -i "s/Source Code Pro:size=30/Source Code Pro:size=27/" /home/me/.conkyrc
-			sed -i "s/Source Code Pro:size=60/Source Code Pro:size=54/" /home/me/.conkyrc
-			sed -i "s/Source Code Pro:size=120/Source Code Pro:size=107/" /home/me/.conkyrc
-		fi
+		sed -i "s/Source Code Pro:size=30/Source Code Pro:size=27/" /home/me/.conkyrc
+		sed -i "s/Source Code Pro:size=60/Source Code Pro:size=54/" /home/me/.conkyrc
+		sed -i "s/Source Code Pro:size=120/Source Code Pro:size=107/" /home/me/.conkyrc
 	fi
 
 	chattr +i /home/me/.conkyrc
