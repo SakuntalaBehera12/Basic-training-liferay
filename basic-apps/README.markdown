@@ -46,7 +46,7 @@
 
 	1. Launch Flameshot.
 
-	1. Type ***<PrtSc>***.
+	1. Type ***\<PrtSc\>***.
 
 1. Logout.
 
