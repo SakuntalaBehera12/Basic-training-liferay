@@ -825,6 +825,7 @@ function update_packages {
 		WoeUSB \
 		acpi \
 		bat \
+		colordiff \
 		exa \
 		fd-find \
 		ftp \
@@ -839,6 +840,7 @@ function update_packages {
 		gparted \
 		htop \
 		jq \
+		kdialog \
 		livecd-tools \
 		lshw \
 		maim \
