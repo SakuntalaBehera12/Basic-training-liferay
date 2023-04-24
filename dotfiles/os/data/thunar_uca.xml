@@ -15,7 +15,7 @@
 		<icon></icon>
 		<name>Search</name>
 		<unique-id>1490223935917182-4</unique-id>
-		<command>gnome-search-tool --path=%f</command>
+		<command>mate-search-tool --path=%f</command>
 		<description></description>
 		<patterns>*</patterns>
 		<directories/>

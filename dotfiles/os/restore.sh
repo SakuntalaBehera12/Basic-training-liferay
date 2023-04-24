@@ -680,7 +680,12 @@ function install_terminator {
 }
 
 function install_thunar {
-	dnf_install gnome-search-tool nautilus Thunar
+
+	#
+	# https://askubuntu.com/questions/1033093/why-has-gnome-search-tool-gone
+	#
+
+	dnf_install mate-search-tool nautilus Thunar
 
 	rm -f /usr/share/applications/Thunar-bulk-rename.desktop
 	rm -f /usr/share/applications/Thunar-folder-handler.desktop
