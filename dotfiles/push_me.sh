@@ -85,7 +85,7 @@ function main {
 	done
 
 	#--only-os
-	#--os-hostname=ryzen-5900hx-rec-1
+	#--os-hostname=ryzen-6900hx-rec-1
 	#--skip-liferay-repos
 	#--skip-sentinelone
 	#--update-repos
