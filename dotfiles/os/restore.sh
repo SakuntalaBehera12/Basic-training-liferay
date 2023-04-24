@@ -649,6 +649,19 @@ function install_fonts {
 	#fc-cache -f
 }
 
+function install_pdftk {
+
+	#
+	# https://superuser.com/questions/54041/how-to-merge-pdfs-using-imagemagick-resolution-problem
+	#
+
+	#
+	# Usage: pdftk pdf1.pdf pdf2.pdf cat output temp.pdf
+	#
+
+	dnf_install pdftk
+}
+
 function install_rpm_fusion {
 	rpm_install rpmfusion-free-release http://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
 	rpm_install rpmfusion-nonfree-release http://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
@@ -939,6 +952,7 @@ install_conky
 install_dnf_automatic
 install_exfat
 install_fonts
+install_pdftk
 install_terminator
 install_thunar
 install_ulauncher
