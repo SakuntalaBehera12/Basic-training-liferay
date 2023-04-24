@@ -10,10 +10,8 @@ source ../_common.sh
 #
 
 dnf_install \
-	darktable \
 	gimp \
 	inkscape \
-	krita \
 	openshot \
 	pinta \
 	scribus \
