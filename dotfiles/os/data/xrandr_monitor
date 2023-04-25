@@ -76,15 +76,22 @@ function main {
 		resolutions+=(${resolution})
 	done
 
+	if [ "${monitorTextSizeValue}" == "original" ]
+	then
+		for i in ${!displays[@]}
+		do
+			execute_xrandr ${displays[i]} ${resolutions[i]}
+		done
+
+		exit 0
+	fi
+
 	local executed_xrandr=true
 	local laptop_display="eDP-1"
 
 	if [ ${#displays[@]} -eq 1 ]
 	then
-		if [ "${monitorTextSizeValue}" == "original" ]
-		then
-			execute_xrandr ${displays[0]} ${resolutions[0]}
-		elif [ ${resolutions[0]} == "1920x1080" ] ||
+		if [ ${resolutions[0]} == "1920x1080" ] ||
 		   [ ${resolutions[0]} == "1920x1200" ]
 		then
 			execute_xrandr ${displays[0]} ${resolutions[0]}
@@ -159,7 +166,7 @@ function main {
 	then
 		for i in ${!displays[@]}
 		do
-			execute_xrandr ${displays[i]} ${solutions[i]}
+			execute_xrandr ${displays[i]} ${resolutions[i]}
 		done
 	fi
 }
