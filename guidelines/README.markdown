@@ -24,7 +24,7 @@ Liferay Basic Training was originally designed to be practiced in cohorts of 24 
 
 ## For the Trainees
 
-1. Do not just read the instructions. Do what the instructions say. There are actionable items spread throughout the training that makes it very easy to see who practiced the training vs. who only read the training. Reading is not learning. Learning requires doing.
+1. Do not just read the instructions. Do what the instructions say. There are actionable items spread throughout the training that make it very easy to see who practiced the training vs. who only read the training. Reading is not learning. Learning requires doing.
 
 1. Meet your neighbor. Many of the exercises cannot be done alone.
 
