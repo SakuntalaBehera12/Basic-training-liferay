@@ -10,7 +10,7 @@ function install_google_cloud_cli {
 	# https://cloud.google.com/sdk/docs/install#installation_instructions
 	#
 
-	tee /etc/yum.repos.d/google-cloud-sdk.repo <<EOF
+	cat <<EOF > /etc/yum.repos.d/google-cloud-sdk.repo
 [google-cloud-cli]
 baseurl=https://packages.cloud.google.com/yum/repos/cloud-sdk-el8-x86_64
 enabled=1
@@ -32,7 +32,7 @@ function install_k3d {
 }
 
 function install_kubectl {
-	tee /etc/yum.repos.d/kubernetes.repo <<EOF
+	cat <<EOF > /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
 baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-\$basearch
 enabled=1
@@ -77,11 +77,11 @@ function install_telepresence {
 
 function main {
 	install_google_cloud_cli
-	install_k3d
-	install_kubectl
-	install_minikube
-	install_teleport
-	install_telepresence
+	#install_k3d
+	#install_kubectl
+	#install_minikube
+	#install_teleport
+	#install_telepresence
 }
 
 main

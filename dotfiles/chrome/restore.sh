@@ -10,7 +10,7 @@ function install_chrome_stable {
 	# https://www.if-not-true-then-false.com/2010/install-google-chrome-with-yum-on-fedora-red-hat-rhel
 	#
 
-	tee /etc/yum.repos.d/google-chrome.repo <<EOF
+	cat <<EOF > /etc/yum.repos.d/google-chrome.repo
 [google-chrome]
 baseurl=http://dl.google.com/linux/chrome/rpm/stable/\$basearch
 enabled=1

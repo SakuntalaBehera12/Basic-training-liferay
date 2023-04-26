@@ -4,7 +4,7 @@ cd $(dirname "${0}")
 
 source ../_common.sh
 
-tee /etc/yum.repos.d/vscode.repo <<EOF
+cat <<EOF > /etc/yum.repos.d/vscode.repo
 [code]
 baseurl=https://packages.microsoft.com/yumrepos/vscode
 enabled=1

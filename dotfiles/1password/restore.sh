@@ -10,7 +10,7 @@ function main {
 	# https://support.1password.com/install-linux/#centos-fedora-or-red-hat-enterprise-linux
 	#
 
-	tee /etc/yum.repos.d/1password.repo <<EOF
+	cat <<EOF > /etc/yum.repos.d/1password.repo
 [1password]
 baseurl=https://downloads.1password.com/linux/rpm/stable/\$basearch
 enabled=1

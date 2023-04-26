@@ -8,7 +8,7 @@ source ../_common.sh
 # https://computingforgeeks.com/how-to-install-anydesk-on-fedora-linux
 #
 
-#tee /etc/yum.repos.d/AnyDesk-Fedora.repo <<EOF
+#cat <<EOF > /etc/yum.repos.d/AnyDesk-Fedora.repo
 #[anydesk]
 #baseurl=http://rpm.anydesk.com/fedora/x86_64/
 #gpgcheck=0
