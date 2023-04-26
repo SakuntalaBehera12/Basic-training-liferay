@@ -13,6 +13,7 @@ function main {
 		brave
 		chrome
 		clipgrab
+		cloud
 		design
 		docker
 		etcher
