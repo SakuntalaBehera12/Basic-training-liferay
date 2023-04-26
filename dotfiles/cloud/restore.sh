@@ -24,6 +24,7 @@ EOF
 }
 
 function install_k3d {
+
 	#
 	# https://k3d.io/v5.4.9/#install-specific-release
 	#
@@ -50,7 +51,7 @@ function install_minikube {
 	# https://minikube.sigs.k8s.io/docs/start/#what-youll-need
 	#
 
-	rpm_install minikube https://storage.googleapis.com/minikube/releases/latest/minikube-latest.x86_64.rpm	
+	rpm_install minikube https://storage.googleapis.com/minikube/releases/latest/minikube-latest.x86_64.rpm
 }
 
 function install_teleport {
@@ -59,7 +60,8 @@ function install_teleport {
 	# https://goteleport.com/download
 	#
 
-	download https://goteleport.com/static/install.sh | bash ./install.sh -s 11.3.2
+	#curl -Ls https://goteleport.com/static/install.sh | bash -s 12.2.4
+	rpm_install teleport https://get.gravitational.com/teleport-12.2.4-1.x86_64.rpm
 }
 
 function install_telepresence {
@@ -68,20 +70,20 @@ function install_telepresence {
 	# https://www.telepresence.io/docs/latest/quick-start
 	#
 
-	curl -fL https://app.getambassador.io/download/tel2/linux/amd64/latest/telepresence
+	download https://app.getambassador.io/download/tel2/linux/amd64/latest/telepresence
 
-	cp telepresence /usr/local/bin
+	chmod a+x data/telepresence
 
-	chmod a+x /usr/local/bin/telepresence
+	cp data/telepresence /usr/local/bin
 }
 
 function main {
 	install_google_cloud_cli
-	#install_k3d
-	#install_kubectl
-	#install_minikube
-	#install_teleport
-	#install_telepresence
+	install_k3d
+	install_kubectl
+	install_minikube
+	install_teleport
+	install_telepresence
 }
 
 main
