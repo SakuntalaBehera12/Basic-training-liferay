@@ -10,13 +10,15 @@ function main {
 	# https://support.1password.com/install-linux/#centos-fedora-or-red-hat-enterprise-linux
 	#
 
-	echo "[1password]" > /etc/yum.repos.d/1password.repo
-	echo "baseurl=https://downloads.1password.com/linux/rpm/stable/\$basearch" >> /etc/yum.repos.d/1password.repo
-	echo "enabled=1" >> /etc/yum.repos.d/1password.repo
-	echo "gpgcheck=1" >> /etc/yum.repos.d/1password.repo
-	echo "gpgkey=https://downloads.1password.com/linux/keys/1password.asc" >> /etc/yum.repos.d/1password.repo
-	echo "name=1Password Stable Channel" >> /etc/yum.repos.d/1password.repo
-	echo "repo_gpgcheck=1" >> /etc/yum.repos.d/1password.repo
+	tee /etc/yum.repos.d/1password.repo <<EOF
+[1password]
+baseurl=https://downloads.1password.com/linux/rpm/stable/\$basearch
+enabled=1
+gpgcheck=1
+gpgkey=https://downloads.1password.com/linux/keys/1password.asc
+name=1Password Stable Channel
+repo_gpgcheck=1
+EOF
 
 	rpm --import https://downloads.1password.com/linux/keys/1password.asc
 
