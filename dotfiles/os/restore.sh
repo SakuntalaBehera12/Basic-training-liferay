@@ -888,6 +888,7 @@ function update_packages {
 		syncthing \
 		sysstat \
 		telnet \
+		the_silver_searcher \
 		tigervnc \
 		tini \
 		tmate \
