@@ -14,6 +14,7 @@ function main {
 		chrome
 		clipgrab
 		cloud
+		dbeaver
 		design
 		docker
 		etcher
