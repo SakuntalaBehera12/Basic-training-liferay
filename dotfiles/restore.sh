@@ -30,7 +30,6 @@ function main {
 		skype
 		slack
 		smartgit
-		squirrelsql
 		sublime
 		virtualbox
 		vlc
