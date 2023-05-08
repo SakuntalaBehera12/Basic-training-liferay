@@ -254,7 +254,7 @@ Read about [REST and RPC](https://stackoverflow.com/questions/26830431/web-servi
 
 		FooResource.Builder fooResourceBuilder = _fooResourceFactory.create();
 
-		FooResource fooResource = fooResourcedBuilder.user(
+		FooResource fooResource = fooResourceBuilder.user(
 			themeDisplay.getUser()
 		).build();
 		```
