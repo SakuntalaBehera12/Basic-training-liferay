@@ -273,7 +273,7 @@ Read about [REST and RPC](https://stackoverflow.com/questions/26830431/web-servi
 
 	1. Do the same for document library folders and documents.
 
-	1. Send a pull request to ***brianchandotcom*** of your modified Test.java file.
+	1. Send a pull request to ***brianchandotcom*** of your modified R3B2Portlet.java file.
 
 ## GraphQL
 
