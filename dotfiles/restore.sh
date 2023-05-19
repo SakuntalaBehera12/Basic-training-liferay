@@ -25,7 +25,7 @@ function main {
 		javascript
 		kvm
 		libreoffice
-		lutris
+		#lutris
 		mysql
 		netbeans
 		postman
