@@ -151,7 +151,6 @@ Read about [REST and RPC](https://stackoverflow.com/questions/26830431/web-servi
 		-rw-rw-r-- 1 me me   40 Mar 30 14:39 gradle.properties
 		-rwxrwxr-x 1 me me 5766 Mar 30 14:39 gradlew
 		-rw-rw-r-- 1 me me  301 Mar 30 14:39 settings.gradle
-		-rw-rw-r-- 1 me me  219 Mar 30 14:39 source-formatter-suppressions.xml
 		```
 
 	1. Type ***la headless-r3b2-client/build/libs***.
