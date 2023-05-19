@@ -17,6 +17,7 @@ function main {
 		dbeaver
 		design
 		docker
+		eclipse
 		etcher
 		idea
 		firefox

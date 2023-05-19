@@ -1,0 +1,15 @@
+/home/brian/dev/projects/github/com-liferay-osb-asah-private/osb-asah-cerebro-backend
+/home/brian/dev/projects/github/com-liferay-osb-asah-private/osb-asah-cerebro-curator
+/home/brian/dev/projects/github/com-liferay-osb-asah-private/osb-asah-cerebro-demo
+/home/brian/dev/projects/github/com-liferay-osb-asah-private/osb-asah-cerebro-extractor
+/home/brian/dev/projects/github/com-liferay-osb-asah-private/osb-asah-cerebro-publisher
+/home/brian/dev/projects/github/com-liferay-osb-asah-private/osb-asah-common
+/home/brian/dev/projects/github/com-liferay-osb-asah-private/osb-asah-dxp-extractor
+/home/brian/dev/projects/github/com-liferay-osb-asah-private/osb-asah-faro-backend
+/home/brian/dev/projects/github/com-liferay-osb-asah-private/osb-asah-faro-curator
+/home/brian/dev/projects/github/com-liferay-osb-asah-private/osb-asah-hubspot-extractor
+/home/brian/dev/projects/github/com-liferay-osb-asah-private/osb-asah-salesforce-extractor
+/home/brian/dev/projects/github/com-liferay-osb-asah-private/osb-asah-workspace-backend
+/home/brian/dev/projects/github/liferay-portal/modules/core/petra/petra-lang
+/home/brian/dev/projects/github/liferay-portal/modules/core/petra/petra-string
+/home/brian/dev/projects/github/liferay-portal
