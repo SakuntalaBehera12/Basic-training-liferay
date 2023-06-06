@@ -812,6 +812,8 @@ function swap_caps_and_control {
 	# https://www.thegeekdiary.com/how-to-run-a-script-when-usb-devices-is-attached-or-removed-using-udev
 	#
 
+	rm -f /etc/udev/rules.d/swapcapsandcontrol*.rules
+
 	echo "ACTION==\"bind\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\", SUBSYSTEM==\"usb\"" > /etc/udev/rules.d/swapcapsandcontrol.rules
 
 	udevadm control --reload
