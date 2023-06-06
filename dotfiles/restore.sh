@@ -15,7 +15,7 @@ function main {
 		clipgrab
 		cloud
 		dbeaver
-		design
+		#design
 		docker
 		eclipse
 		etcher

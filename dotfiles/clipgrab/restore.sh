@@ -13,7 +13,7 @@ function main {
 
 	chmod a+x /usr/local/bin/ClipGrab-${clip_grab_version}-x86_64.AppImage
 
-	dnf_install ffmpeg qtwebkit
+	#dnf_install ffmpeg qtwebkit
 
 	echo "[Desktop Entry]" > /usr/share/applications/clipgrab.desktop
 	echo "Exec=/usr/local/bin/ClipGrab-${clip_grab_version}-x86_64.AppImage" >> /usr/share/applications/clipgrab.desktop
