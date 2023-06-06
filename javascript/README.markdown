@@ -14,6 +14,8 @@
 
 	1. For now, only attempt to make REST calls using Basic Auth. You can ignore making calls using OAuth2.
 
+1. Repeat the curl commands, but this time, using Postman. Launch Postman to use Postman.
+
 1. Repeat the curl commands, but this time, using HTML/JavaScript. There is no need to use Node for this. Create a HTML page and use the JavaScript [fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) api to replicate the curl commmands.
 
 	1. In order to call Liferay REST services from your HTML page, you will need to enable [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS). You can enable CORS in Liferay by navigating to the Control Panel > System Settings > Security Tools > Portal Cross-Origin Resource Sharing (CORS).

@@ -131,6 +131,8 @@ Read about [REST and RPC](https://stackoverflow.com/questions/26830431/web-servi
 
 	1. Use curl to access every endpoint related to foos and goos.
 
+	1. Use Postman to access every endpoint related to foos and goos.
+
 ## Client Resource
 
 1. Use the client JAR to access Headless R3B2 1.0.
