@@ -172,3 +172,5 @@ function main {
 }
 
 main
+
+/usr/local/bin/swap_caps_and_control

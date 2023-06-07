@@ -471,7 +471,9 @@ function customize_xrandr {
 
 	echo "ALL ALL=NOPASSWD: /usr/local/bin/xrandr_monitor" > /etc/sudoers.d/xrandr_monitor
 
-	echo "ACTION==\"change\", RUN+=\"/bin/sudo /usr/local/bin/xrandr_monitor\", SUBSYSTEM==\"drm\"" > /etc/udev/rules.d/xrandrmonitor.rules
+	rm -f /etc/udev/rules.d/*xrandrmonitor*.rules
+
+	echo "ACTION==\"change\", RUN+=\"/bin/sudo /usr/local/bin/xrandr_monitor\", SUBSYSTEM==\"drm\"" > /etc/udev/rules.d/99-xrandrmonitor.rules
 
 	udevadm control --reload
 
@@ -795,10 +797,13 @@ function swap_caps_and_control {
 
 	#
 	# https://askubuntu.com/questions/29603/how-do-i-clear-xmodmap-settings
+	# https://unix.stackexchange.com/questions/616584/why-is-this-udev-rule-not-triggering
 	# https://unix.stackexchange.com/questions/98849/how-can-i-write-a-idempotent-xmodmap
 	#
 
-	echo "export DISPLAY=:0" > /usr/local/bin/swap_caps_and_control
+	echo "#!/bin/bash" > /usr/local/bin/swap_caps_and_control
+	echo "" >> /usr/local/bin/swap_caps_and_control
+	echo "export DISPLAY=:0" >> /usr/local/bin/swap_caps_and_control
 	echo "export XAUTHORITY=/home/me/.Xauthority" >> /usr/local/bin/swap_caps_and_control
 	echo "" >> /usr/local/bin/swap_caps_and_control
 	echo "/usr/bin/setxkbmap && /usr/bin/xmodmap /home/me/.Xmodmap" >> /usr/local/bin/swap_caps_and_control
@@ -812,11 +817,17 @@ function swap_caps_and_control {
 	# https://www.thegeekdiary.com/how-to-run-a-script-when-usb-devices-is-attached-or-removed-using-udev
 	#
 
-	rm -f /etc/udev/rules.d/swapcapsandcontrol*.rules
+	rm -f /etc/udev/rules.d/*swapcapsandcontrol*.rules
 
-	echo "ACTION==\"bind\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\", SUBSYSTEM==\"usb\"" > /etc/udev/rules.d/swapcapsandcontrol.rules
+	echo "ACTION==\"bind\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\", SUBSYSTEM==\"usb\"" > /etc/udev/rules.d/99-swapcapsandcontrol.rules
 
 	udevadm control --reload
+
+	#
+	# https://unix.stackexchange.com/questions/39370/how-to-reload-udev-rules-without-reboot
+	#
+
+	#udevadm control --reload-rules && udevadm trigger
 }
 
 function update_packages {
