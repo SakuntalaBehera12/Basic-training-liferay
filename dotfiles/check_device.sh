@@ -4,7 +4,7 @@ function test_luks_passphrase {
 	local default_luks_passphrase="madeofdust"
 	local default_luks_device="$(lsblk -lo PATH,FSTYPE | grep crypto_LUKS | awk '{print $1}')"
 
-	if printf "${default_luks_passphrase}" | sudo cryptsetup luksOpen --test-passphrase ${default_luks_device}
+	if printf "${default_luks_passphrase}" | sudo cryptsetup luksOpen --disable-external-tokens --test-passphrase ${default_luks_device}
 	then
 		notify-send -t 0 -u critical "Security Compliance" "Change the default hard drive encryption password with Terminator. Your computer will automatically reboot in 10 minutes until it boots up cleanly without a security issue."
 

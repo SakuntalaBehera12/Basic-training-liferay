@@ -190,6 +190,8 @@ function customize_nvidia {
 	# bootup.
 	#
 
+	lsmod | grep nvidia >/dev/null || return
+
 	if [ ! -e /etc/modprobe.d/nouveau-blacklist.conf ]
 	then
 		echo "blacklist nouveau" > /etc/modprobe.d/nouveau-blacklist.conf
