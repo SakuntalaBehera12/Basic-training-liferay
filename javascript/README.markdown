@@ -22,7 +22,7 @@
 
 	1. Add new configuration entry. Make sure it includes a URL pattern ***/o/headless-delivery/\**** since the REST services we are calling are included in this path. Save your configuration.
 
-	1. Accessing Liferay REST services will require authentication. You can provide this to your REST call by adding a header with the key ***Authorization*** and the value ***'Basic ' + btoa('test@liferay.com:test')***. Read about [btoa](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/btoa) for more information.
+	1. Accessing Liferay REST services will require authentication. You can provide this to your REST call by adding a header with the key ***Authorization*** and the value ***'Basic' + btoa('test@liferay.com:test')***. Read about [btoa](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/btoa) for more information.
 
 1. Send a pull request to ***brianchandotcom***, replacing the PLACEHOLDER text below with the JavaScript commands.
 
