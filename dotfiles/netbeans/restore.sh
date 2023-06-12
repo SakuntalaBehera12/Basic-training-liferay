@@ -6,9 +6,9 @@ source ../_common.sh
 
 rm -fr /opt/netbeans
 
-download https://dlcdn.apache.org/netbeans/netbeans/17/netbeans-17-bin.zip
+download https://dlcdn.apache.org/netbeans/netbeans/18/netbeans-18-bin.zip
 
-unzip -q data/netbeans-17-bin.zip -d /opt
+unzip -q data/netbeans-18-bin.zip -d /opt
 
 echo "[Desktop Entry]" > /usr/share/applications/netbeans.desktop
 echo "Exec=\"/opt/netbeans/bin/netbeans\" %f" >> /usr/share/applications/netbeans.desktop
