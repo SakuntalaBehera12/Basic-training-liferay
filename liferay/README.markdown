@@ -2,7 +2,7 @@
 
 ## Running Liferay from Docker
 
-1. Type ***d run -it -p 8080:8080 liferay/portal:7.4.3.76-ga76***.
+1. Type ***d run -it -p 8080:8080 liferay/portal:7.4.3.80-ga80***.
 
 1. Go to http://localhost:8080 after Liferay has started.
 
