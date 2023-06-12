@@ -10,11 +10,11 @@ source ../_common.sh
 
 rm -fr /opt/java/idea*
 
-download https://download-cdn.jetbrains.com/idea/ideaIC-2022.3.2.tar.gz
+download https://download-cdn.jetbrains.com/idea/ideaIC-2023.1.2.tar.gz
 
-tar fxz data/ideaIC-2022.3.2.tar.gz -C /opt
+tar fxz data/ideaIC-2023.1.2.tar.gz -C /opt
 
-ln -fs /opt/idea-IC-223.8617.56 /opt/idea
+ln -fs /opt/idea-IC-231.9011.34 /opt/idea
 
 echo "[Desktop Entry]" > /usr/share/applications/idea.desktop
 echo "Exec=\"/opt/idea/bin/idea.sh\" %f" >> /usr/share/applications/idea.desktop
