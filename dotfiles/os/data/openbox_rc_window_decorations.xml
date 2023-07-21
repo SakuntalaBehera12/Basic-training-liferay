@@ -1,7 +1,7 @@
 <applications>
 	<application class="*">
 		<decor>no</decor>
-		<desktop>1</desktop>
+		<desktop>current</desktop>
 		<focus>yes</focus>
 		<iconic>no</iconic>
 		<layer>normal</layer>
