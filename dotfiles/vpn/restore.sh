@@ -21,6 +21,15 @@ function install_openvpn {
 	echo "ALL ALL=NOPASSWD: /usr/sbin/openvpn" >> /etc/sudoers.d/openvpn
 }
 
+function install_perimeter_81 {
+
+	#
+	# https://support.perimeter81.com/docs/downloading-the-agent
+	#
+
+	rpm_install perimeter81 https://static.perimeter81.com/agents/linux/Perimeter81_8.0.4.735-fedora.rpm
+}
+
 function install_vpnc {
 	echo "ALL ALL=NOPASSWD: /usr/sbin/vpnc" > /etc/sudoers.d/vpnc
 	echo "ALL ALL=NOPASSWD: /usr/sbin/vpnc-disconnect" > /etc/sudoers.d/vpnc-disconnect
@@ -29,6 +38,7 @@ function install_vpnc {
 function main {
 	install_liferay_vpn
 	install_openvpn
+	install_perimeter_81
 	install_vpnc
 }
 
