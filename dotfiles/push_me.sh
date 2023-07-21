@@ -145,12 +145,154 @@ function sync_repository {
 
 	if [ ! -e ${projects_dir}/${2} ]
 	then
+		echo ""
 		echo "Repository does not exist at ${projects_dir}/${2}."
 
 		exit
 	fi
 
 	rsync -a -e "ssh ${PUSH_ME_SSH_FLAGS}" --delete --exclude *.brian.* --exclude *.me.* ${projects_dir}/${2} me@${1}:/home/me/dev/projects
+
+	write_git_config ${2}
+
+	scp ${PUSH_ME_SSH_FLAGS} /tmp/liferay_basic_training_dotfiles_push_me_git_config me@${1}:/home/me/dev/projects/${2}/.git/config
+
+	rm /tmp/liferay_basic_training_dotfiles_push_me_git_config
+}
+
+function write_git_config {
+	if [ ${1} == "liferay-portal" ]
+	then
+		write_git_config_liferay_portal ${1}
+	elif [ ${1} == "liferay-portal-ee" ]
+	then
+		write_git_config_liferay_portal_ee ${1}
+	else
+		write_git_config_default ${1}
+	fi
+
+	truncate -s -1 /tmp/liferay_basic_training_dotfiles_push_me_git_config
+}
+
+function write_git_config_default {
+	cat <<EOF > /tmp/liferay_basic_training_dotfiles_push_me_git_config
+[branch "master"]
+	merge = refs/heads/master
+	remote = origin
+[remote "origin"]
+	fetch = +refs/heads/*:refs/remotes/origin/*
+	url = git@github.com:brianchandotcom/${1}.git
+[remote "upstream"]
+	fetch = +refs/heads/*:refs/remotes/upstream/*
+	url = git@github.com:liferay/${1}.git
+EOF
+}
+
+function write_git_config_liferay_portal {
+	cat <<EOF > /tmp/liferay_basic_training_dotfiles_push_me_git_config
+[branch "6.1.x"]
+	merge = refs/heads/6.1.x
+	remote = origin
+[branch "6.2.x"]
+	merge = refs/heads/6.2.x
+	remote = origin
+[branch "7.0.x"]
+	merge = refs/heads/7.0.x
+	remote = origin
+[branch "7.1.x"]
+	merge = refs/heads/7.1.x
+	remote = origin
+[branch "7.2.x"]
+	merge = refs/heads/7.2.x
+	remote = origin
+[branch "7.3.x"]
+	merge = refs/heads/7.3.x
+	remote = origin
+[branch "master"]
+	merge = refs/heads/master
+	remote = origin
+[git-pull-request]
+[remote "origin"]
+	fetch = +refs/heads/*:refs/remotes/origin/*
+	url = git@github.com:brianchandotcom/liferay-portal.git
+[remote "upstream"]
+	fetch = +refs/heads/*:refs/remotes/upstream/*
+	url = git@github.com:liferay/liferay-portal.git
+EOF
+}
+
+function write_git_config_liferay_portal_ee {
+	cat <<EOF > /tmp/liferay_basic_training_dotfiles_push_me_git_config
+[branch "6.1.x"]
+	merge = refs/heads/6.1.x
+	remote = origin
+[branch "6.2.x"]
+	merge = refs/heads/6.2.x
+	remote = origin
+[branch "7.0.x"]
+	merge = refs/heads/7.0.x
+	remote = origin
+[branch "7.1.x"]
+	merge = refs/heads/7.1.x
+	remote = origin
+[branch "7.2.x"]
+	merge = refs/heads/7.2.x
+	remote = origin
+[branch "7.3.x"]
+	merge = refs/heads/7.3.x
+	remote = origin
+[branch "ee-6.0.x"]
+	merge = refs/heads/ee-6.0.x
+	remote = origin
+[branch "ee-6.1.30"]
+	merge = refs/heads/ee-6.1.30
+	remote = origin
+[branch "ee-6.1.x"]
+	merge = refs/heads/ee-6.1.x
+	remote = origin
+[branch "ee-6.2.10"]
+	merge = refs/heads/ee-6.2.10
+	remote = origin
+[branch "ee-6.2.x"]
+	merge = refs/heads/ee-6.2.x
+	remote = origin
+[branch "master"]
+	merge = refs/heads/master
+	remote = origin
+[branch "master-private"]
+	merge = refs/heads/master-private
+	remote = origin
+[git-pull-request "/home/me/dev/projects/liferay-portal-6.1.x"]
+	update-branch = 6.1.x
+[git-pull-request "/home/me/dev/projects/liferay-portal-6.2.x"]
+	update-branch = 6.2.x
+[git-pull-request "/home/me/dev/projects/liferay-portal-7.0.x"]
+	update-branch = 7.0.x
+[git-pull-request "/home/me/dev/projects/liferay-portal-7.1.x"]
+	update-branch = 7.1.x
+[git-pull-request "/home/me/dev/projects/liferay-portal-7.2.x"]
+	update-branch = 7.2.x
+[git-pull-request "/home/me/dev/projects/liferay-portal-7.3.x"]
+	update-branch = 7.3.x
+[git-pull-request "/home/me/dev/projects/liferay-portal-ee-6.0.x"]
+	update-branch = ee-6.0.x
+[git-pull-request "/home/me/dev/projects/liferay-portal-ee-6.1.30"]
+	update-branch = ee-6.1.30
+[git-pull-request "/home/me/dev/projects/liferay-portal-ee-6.1.x"]
+	update-branch = ee-6.1.x
+[git-pull-request "/home/me/dev/projects/liferay-portal-ee-6.2.10"]
+	update-branch = ee-6.2.10
+[git-pull-request "/home/me/dev/projects/liferay-portal-ee-6.2.x"]
+	update-branch = ee-6.2.x
+[git-pull-request "/home/me/dev/projects/liferay-portal-master-private"]
+	update-branch = master-private
+[remote "origin"]
+	fetch = +refs/heads/*:refs/remotes/origin/*
+	url = git@github.com:brianchandotcom/liferay-portal-ee.git
+[remote "upstream"]
+	fetch = +refs/heads/*:refs/remotes/upstream/*
+	url = git@github.com:liferay/liferay-portal-ee.git
+EOF
 }
 
 main "${@}"
