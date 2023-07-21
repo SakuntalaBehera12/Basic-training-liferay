@@ -23,6 +23,7 @@ function main {
 		firefox
 		flameshot
 		javascript
+		jmeter
 		kvm
 		lazygit
 		libreoffice

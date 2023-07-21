@@ -6,5 +6,6 @@
 **.run
 **.tar.gz
 **.tar.xz
+**.tgz
 **.zip
 .gradle
