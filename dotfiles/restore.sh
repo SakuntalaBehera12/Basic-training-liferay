@@ -24,6 +24,7 @@ function main {
 		flameshot
 		javascript
 		kvm
+		lazygit
 		libreoffice
 		#lutris
 		mysql
