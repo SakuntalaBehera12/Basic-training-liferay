@@ -653,6 +653,10 @@ function install_fonts {
 	#fc-cache -f
 }
 
+function install_ibus_libpinyin {
+	dnf_install ibus-libpinyin	
+}
+
 function install_pdftk {
 
 	#
@@ -973,6 +977,7 @@ install_conky
 install_dnf_automatic
 install_exfat
 install_fonts
+install_ibus_libpinyin
 install_pdftk
 install_terminator
 install_thunar
