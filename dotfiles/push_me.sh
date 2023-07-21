@@ -117,7 +117,9 @@ function main {
 
 		if [[ ${flags} != **--skip-liferay-repos--** ]]
 		then
+			sync_repository ${ip} liferay-docker
 			sync_repository ${ip} liferay-learn
+			sync_repository ${ip} liferay-lxc
 			sync_repository ${ip} liferay-portal
 			sync_repository ${ip} liferay-portal-ee
 
