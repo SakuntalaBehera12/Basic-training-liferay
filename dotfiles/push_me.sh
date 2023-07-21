@@ -113,8 +113,6 @@ function main {
 		sync_repository ${ip} git-tools
 		sync_repository ${ip} liferay-basic-training
 
-		ssh ${PUSH_ME_SSH_FLAGS} root@${ip} /home/me/dev/projects/liferay-basic-training/dotfiles/restore.sh ${flags}
-
 		if [[ ${flags} != **--skip-liferay-repos--** ]]
 		then
 			sync_repository ${ip} liferay-docker
@@ -122,7 +120,12 @@ function main {
 			sync_repository ${ip} liferay-lxc
 			sync_repository ${ip} liferay-portal
 			sync_repository ${ip} liferay-portal-ee
+		fi
 
+		ssh ${PUSH_ME_SSH_FLAGS} root@${ip} /home/me/dev/projects/liferay-basic-training/dotfiles/restore.sh ${flags}
+
+		if [[ ${flags} != **--skip-liferay-repos--** ]]
+		then
 			fix_git_configs ${ip}
 
 			ssh ${PUSH_ME_SSH_FLAGS} me@${ip} /home/me/dev/projects/prepare_repositories
@@ -140,10 +143,14 @@ function sync_repository {
 		projects_dir="/home/brian/dev/projects/github"
 	fi
 
-	if [ -e ${projects_dir}/${2} ]
+	if [ ! -e ${projects_dir}/${2} ]
 	then
-		rsync -a -e "ssh ${PUSH_ME_SSH_FLAGS}" --delete --exclude *.brian.* --exclude *.me.* ${projects_dir}/${2} me@${1}:/home/me/dev/projects
+		echo "Repository does not exist at ${projects_dir}/${2}."
+
+		exit
 	fi
+
+	rsync -a -e "ssh ${PUSH_ME_SSH_FLAGS}" --delete --exclude *.brian.* --exclude *.me.* ${projects_dir}/${2} me@${1}:/home/me/dev/projects
 }
 
 main "${@}"
