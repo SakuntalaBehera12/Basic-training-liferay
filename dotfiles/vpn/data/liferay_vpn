@@ -29,22 +29,27 @@ function check_usage {
 		echo ""
 		echo "    ${0} off LAX"
 		echo ""
+		echo "Supported offices are:"
+		echo ""
+		echo "    BUD, LAX, and NRT"
+		echo ""
 
 		exit 2
 	fi
 }
 
 function connect {
-	if [[ "${LIFERAY_VPN_LOCATION}" == "BUD" ]]
+	if [[ "${LIFERAY_VPN_LOCATION}" == "BUD" ]] ||
+	   [[ "${LIFERAY_VPN_LOCATION}" == "NRT" ]]
 	then
-		rm -f /home/me/.liferay-device/vpn/BUD.ovpn
+		rm -f /home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn
 
-		op document get "Office - BUD Employee VPN" --output /home/me/.liferay-device/vpn/BUD.ovpn --vault "Liferay Employees"
+		op document get "Office - ${LIFERAY_VPN_LOCATION} Employee VPN" --output /home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn --vault "Liferay Employees"
 
 		(
 			echo "${LIFERAY_VPN_USERNAME}"
 			echo "${LIFERAY_VPN_PASSWORD}"
-		) | sudo openvpn3 session-start --config /home/me/.liferay-device/vpn/BUD.ovpn
+		) | sudo openvpn3 session-start --config /home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn
 	elif [[ "${LIFERAY_VPN_LOCATION}" == "LAX" ]]
 	then
 		local group_id
@@ -73,9 +78,10 @@ function connect {
 }
 
 function disconnect {
-	if [[ "${LIFERAY_VPN_LOCATION}" == "BUD" ]]
+	if [[ "${LIFERAY_VPN_LOCATION}" == "BUD" ]] ||
+	   [[ "${LIFERAY_VPN_LOCATION}" == "NRT" ]]
 	then
-		sudo openvpn3 session-manage --config /home/me/.liferay-device/vpn/BUD.ovpn --disconnect
+		sudo openvpn3 session-manage --config /home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn --disconnect
 	elif [[ "${LIFERAY_VPN_LOCATION}" == "LAX" ]]
 	then
 		sudo vpnc-disconnect
