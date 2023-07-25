@@ -547,7 +547,11 @@ function install_autokey {
 
 	mkdir -p /home/me/.config/autostart
 
+	chattr -i /home/me/.config/autostart
+
 	mv /home/me/.config/autokey/autokey.desktop /home/me/.config/autostart
+
+	chattr +i /home/me/.config/autostart
 
 	cp data/start_minimized.py /usr/local/bin
 
@@ -724,7 +728,9 @@ function install_thunar {
 function install_ulauncher {
 	dnf_install ulauncher
 
-	run_as_me mkdir -p /home/me/.config/autostart
+	mkdir -p /home/me/.config/autostart
+
+	chattr -i /home/me/.config/autostart
 
 	cp data/ulauncher/ulauncher.desktop /home/me/.config/autostart
 
@@ -733,6 +739,8 @@ function install_ulauncher {
 	run_as_me mkdir -p /home/me/.config/ulauncher
 
 	cp data/ulauncher/settings.json /home/me/.config/ulauncher
+
+	chattr +i /home/me/.config/autostart
 }
 
 function install_xsecurelock {
