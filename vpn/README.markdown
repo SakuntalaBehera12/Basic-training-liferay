@@ -10,7 +10,7 @@
 
 1. Refresh http://whatismyip.com and look at your public IP.
 
-1. Type ***liferay_vpn*** and follow the prompts to disconnect a Liferay office VPN.
+1. Type ***liferay_vpn*** and follow the prompts to disconnect from a Liferay office VPN.
 
 1. Refresh http://whatismyip.com and look at your public IP.
 
