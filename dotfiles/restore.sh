@@ -3,6 +3,10 @@
 source /home/me/dev/projects/liferay-basic-training/dotfiles/_common.sh
 
 function main {
+	restore_packages
+}
+
+function restore_packages {
 	package_names=(
 		os
 		#
