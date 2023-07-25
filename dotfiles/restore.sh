@@ -6,6 +6,24 @@ function main {
 	restore_packages
 }
 
+function restore_package {
+	echo ""
+	echo "Restoring ${1}."
+	echo ""
+
+	cd /home/me/dev/projects/liferay-basic-training/dotfiles/${1}
+
+	#
+	# https://unix.stackexchange.com/questions/68322/how-can-i-remove-an-element-from-an-array-completely
+	#
+
+	./restore.sh ${@:2}
+
+	echo ""
+	echo "Restored ${1}."
+	echo ""
+}
+
 function restore_packages {
 	package_names=(
 		os
@@ -69,24 +87,6 @@ function restore_packages {
 	rm -f /root/.bash_history
 
 	#sudo shutdown -r now
-}
-
-function restore_package {
-	echo ""
-	echo "Restoring ${1}."
-	echo ""
-
-	cd /home/me/dev/projects/liferay-basic-training/dotfiles/${1}
-
-	#
-	# https://unix.stackexchange.com/questions/68322/how-can-i-remove-an-element-from-an-array-completely
-	#
-
-	./restore.sh ${@:2}
-
-	echo ""
-	echo "Restored ${1}."
-	echo ""
 }
 
 main ${@}
