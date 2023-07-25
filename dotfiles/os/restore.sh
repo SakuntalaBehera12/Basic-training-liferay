@@ -218,6 +218,8 @@ function customize_openbox {
 
 	run_as_me mkdir -p /home/me/.config/openbox
 
+	chattr -i /home/me/.config/openbox
+
 	if [ -e /home/me/.config/openbox/autostart.sh ]
 	then
 		chattr -i /home/me/.config/openbox/autostart.sh
@@ -348,6 +350,8 @@ function customize_openbox {
 	sed -i "s@</openbox_config>@${openboxRCWindowDecorations}\n</openbox_config>@" /home/me/.config/openbox/rc.xml
 
 	chattr +i /home/me/.config/openbox/rc.xml
+
+	chattr +i /home/me/.config/openbox
 
 	#
 	# Disable LXPanel
