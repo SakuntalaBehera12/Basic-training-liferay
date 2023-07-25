@@ -2,7 +2,7 @@
 
 ## liferay_vpn
 
-1. Go to http://whatismyip.com and look at where you are coming from.
+1. Go to http://whatismyip.com and look at your public IP.
 
 1. Launch Terminator.
 
