@@ -23,9 +23,11 @@ echo "Name=SmartGit" >> /usr/share/applications/smartgit.desktop
 echo "Terminal=false" >> /usr/share/applications/smartgit.desktop
 echo "Type=Application" >> /usr/share/applications/smartgit.desktop
 
-rm -fr /home/me/.config/smartgit
+mkdir -p /home/me/.config/smartgit
 
-run_as_me cp -R data/smartgit /home/me/.config
+rm -fr /home/me/.config/smartgit/*
+
+run_as_me cp -R data/smartgit/* /home/me/.config/smartgit
 
 for file_name in /home/me/.config/smartgit/20.1/*.yml
 do
