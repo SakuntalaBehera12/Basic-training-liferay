@@ -3,7 +3,16 @@
 source /home/me/dev/projects/liferay-basic-training/dotfiles/_common.sh
 
 function main {
+	chattr -a /home/me/.config
+
 	restore_packages
+
+	chattr +a /home/me/.config
+
+	rm -f /home/me/.bash_history
+	rm -f /root/.bash_history
+
+	#sudo shutdown -r now
 }
 
 function restore_package {
@@ -82,11 +91,6 @@ function restore_packages {
 			restore_package ${package_name} ${@}
 		fi
 	done
-
-	rm -f /home/me/.bash_history
-	rm -f /root/.bash_history
-
-	#sudo shutdown -r now
 }
 
 main ${@}
