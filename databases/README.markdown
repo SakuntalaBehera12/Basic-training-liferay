@@ -499,10 +499,12 @@
 
 1. Repeat the MySQL tutorial, but for PostgreSQL. Beware that PostgreSQL column types are different from MySQL column types (i.e. ***timestamp*** instead of ***datetime*** and ***bool*** instead of ***tinyint***) that will affect your SQL statements.
 
-## SQuirrel SQL
+## DBeaver
 
-1. Launch SQuirrel SQL.
+1. Launch DBeaver.
 
-	1. Connect to a MySQL database with SQuirrel SQL. Read https://ashraffouad.blogspot.com/2015/02/configure-squirrel-sql-to-connect-to.html. Notice that those instructions are for Windows and it uses \ instead of / for directories.
+	1. Read https://github.com/dbeaver/dbeaver/wiki/Create-Connection.
+	
+ 	1. Connect to a MySQL database with DBeaver.
 
-	1. Connect to a PostgreSQL database with SQuirrel SQL.
+	1. Connect to a PostgreSQL database with DBeaver.
