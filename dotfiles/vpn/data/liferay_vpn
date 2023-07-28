@@ -25,6 +25,10 @@ function check_usage {
 		echo ""
 		echo "    ${0} on LAX employee"
 		echo ""
+		echo "To connect to Diamond Bar's \"server-room\" group:"
+		echo ""
+		echo "    ${0} on LAX server-room"
+		echo ""
 		echo "To disconnect from Diamond Bar:"
 		echo ""
 		echo "    ${0} off LAX"
@@ -58,6 +62,9 @@ function connect {
 		if [[ "${LIFERAY_VPN_GROUP}" == "dmz" ]]
 		then
 			group_secret=$(op item get "DMZ VPN" --fields label=password --vault "Office - LA VPN DMZ")
+		elif [[ "${LIFERAY_VPN_GROUP}" == "server-room" ]]
+		then
+			group_secret=$(op item get "Server Room VPN" --fields label="shared secret" --vault "Office - LA VPN Server Room")
 		else
 			LIFERAY_VPN_GROUP=employee
 
