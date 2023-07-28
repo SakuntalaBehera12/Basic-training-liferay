@@ -49,6 +49,7 @@ function restore_packages {
 		#design
 		docker
 		eclipse
+		edge
 		etcher
 		idea
 		firefox
