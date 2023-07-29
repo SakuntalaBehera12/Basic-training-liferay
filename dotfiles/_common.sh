@@ -55,7 +55,7 @@ function download {
 		echo "Downloading ${file_url}."
 		echo ""
 
-		run_as_me wget -nv ${file_url} -O data/${file_name}
+		run_as_me wget -nv --show-progress ${file_url} -O data/${file_name}
 	fi
 }
 
