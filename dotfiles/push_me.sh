@@ -120,6 +120,8 @@ function main {
 			sync_repository ${ip} liferay-lxc
 			sync_repository ${ip} liferay-portal
 			sync_repository ${ip} liferay-portal-ee
+			sync_repository ${ip} liferay-qa-portal-legacy-ee
+			sync_repository ${ip} liferay-qa-websites-ee
 		fi
 
 		ssh ${PUSH_ME_SSH_FLAGS} root@${ip} /home/me/dev/projects/liferay-basic-training/dotfiles/restore.sh ${flags}
