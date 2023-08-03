@@ -68,6 +68,7 @@ function customize_aliases {
 	alias java7="switch_to_java_7"
 	alias java8="switch_to_java_8"
 	alias java11="switch_to_java_11"
+	alias java17="switch_to_java_17"
 
 	alias la="ls -la --group-directories-first"
 	alias more="more -e"
@@ -289,6 +290,12 @@ function switch_to_java_8 {
 
 function switch_to_java_11 {
 	export JAVA_HOME="/opt/java/jdk11"
+
+	export PATH="${JAVA_HOME}/bin:${PATH}"
+}
+
+function switch_to_java_17 {
+	export JAVA_HOME="/opt/java/jdk17"
 
 	export PATH="${JAVA_HOME}/bin:${PATH}"
 }

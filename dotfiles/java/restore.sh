@@ -26,49 +26,26 @@ function install_ant {
 }
 
 function install_java {
-	echo "Installing JDK ${3}."
-
 	rm -f /opt/java/jdk
-	rm -fr /opt/java/jdk${3}*
 
-	download https://files.liferay.com/mirrors/download.oracle.com/otn-pub/java/jdk/${1}-${2}/jdk-${1}-linux-x64.tar.gz
-
-	tar fxz data/jdk-${1}-linux-x64.tar.gz -C /opt/java
-
-	#rm data/jdk-${1}-linux-x64.tar.gz
-
-	ln -fs /opt/java/jdk${3} /opt/java/jdk
-	ln -fs /opt/java/jdk${3} /opt/java/jdk${4}
+	install_java_x 6 zulu6.22.0.3-jdk6.0.119-linux_x64
+	install_java_x 7 zulu7.56.0.11-ca-jdk7.0.352-linux_x64
+	install_java_x 8 zulu8.72.0.17-ca-jdk8.0.382-linux_x64
+	install_java_x 11 zulu11.66.15-ca-jdk11.0.20-linux_x64
+	install_java_x 17 zulu17.44.17-ca-crac-jdk17.0.8-linux_x64
 }
 
-function install_java_6 {
-	echo "Installing JDK 6."
+function install_java_x {
+	echo "Installing JDK ${1}."
 
-	rm -fr /opt/java/jdk1.6.0_45
+	rm -f /opt/java/jdk${1}
+	rm -fr /opt/java/zulu${1}.*
 
-	download https://files.liferay.com/mirrors/download.oracle.com/otn-pub/java/jdk/6u45-b06/jdk-6u45-linux-x64.bin
+	download https://cdn.azul.com/zulu/bin/${2}.tar.gz
 
-	chmod u+x data/jdk-6u45-linux-x64.bin
+	tar fxz data/${2}.tar.gz -C /opt/java
 
-	./data/jdk-6u45-linux-x64.bin > /dev/null
-
-	mv jdk1.6.0_45 /opt/java
-
-	ln -fs /opt/java/jdk1.6.0_45 /opt/java/jdk6
-
-	dnf_install libnsl
-}
-
-function install_java_11 {
-	echo "Installing JDK 11."
-
-	rm -fr /opt/java/jdk-11.0.13
-
-	download https://files.liferay.com/mirrors/download.oracle.com/otn-pub/java/jdk/11.0.13+10/bdde8881e2e3437baa70044f884d2d67/jdk-11.0.13_linux-x64_bin.tar.gz
-
-	tar fxz data/jdk-11.0.13_linux-x64_bin.tar.gz -C /opt/java
-
-	ln -fs /opt/java/jdk-11.0.13 /opt/java/jdk11
+	ln -fs /opt/java/${2} /opt/java/jdk${1}
 }
 
 function install_maven {
@@ -89,8 +66,5 @@ function install_maven {
 }
 
 install_ant
-install_java 7u80 b15 1.7.0_80 7
-install_java 8u221 b11 1.8.0_221 8
-install_java_6
-install_java_11
+install_java
 install_maven
