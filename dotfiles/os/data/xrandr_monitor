@@ -11,6 +11,7 @@ function execute_xrandr {
 function main {
 	local readable_16_by_9_resolution=2150x1210
 	local readable_16_by_10_resolution=2150x1344
+	local readable_21_by_9_resolution=3440x1440
 
 	chattr -i /home/me/.conkyrc
 
@@ -22,6 +23,7 @@ function main {
 	then
 		readable_16_by_9_resolution=1280x720
 		readable_16_by_10_resolution=1280x800
+		readable_21_by_9_resolution=1365x585
 
 		sed -i "s/Source Code Pro:size=30/Source Code Pro:size=18/" /home/me/.conkyrc
 		sed -i "s/Source Code Pro:size=60/Source Code Pro:size=36/" /home/me/.conkyrc
@@ -30,6 +32,7 @@ function main {
 	then
 		readable_16_by_9_resolution=1920x1080
 		readable_16_by_10_resolution=1920x1200
+		readable_21_by_9_resolution=1995x855
 
 		sed -i "s/Source Code Pro:size=30/Source Code Pro:size=27/" /home/me/.conkyrc
 		sed -i "s/Source Code Pro:size=60/Source Code Pro:size=54/" /home/me/.conkyrc
@@ -142,6 +145,10 @@ function main {
 			then
 				execute_xrandr ${laptop_display} ${readable_16_by_10_resolution}
 				execute_xrandr ${monitor_display} ${readable_16_by_10_resolution}
+			elif [ ${monitor_resolution} == "3440x1440" ]
+			then
+				execute_xrandr ${laptop_display} ${readable_21_by_9_resolution}
+				execute_xrandr ${monitor_display} ${readable_21_by_9_resolution}
 			elif ([ ${laptop_resolution} == "1920x1080" ] ||
 				  [ ${laptop_resolution} == "1920x1200" ]) &&
 				 ([ ${monitor_resolution} == "1920x1080" ] ||
