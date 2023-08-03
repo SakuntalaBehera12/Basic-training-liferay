@@ -850,11 +850,15 @@ function swap_caps_and_control {
 	#
 	# https://unix.stackexchange.com/questions/14854/xrandr-command-not-executed-within-shell-command-called-from-udev-rule
 	# https://www.thegeekdiary.com/how-to-run-a-script-when-usb-devices-is-attached-or-removed-using-udev
+	# https://unix.stackexchange.com/questions/476094/run-a-script-when-bluetooth-device-is-connected
 	#
 
 	rm -f /etc/udev/rules.d/*swapcapsandcontrol*.rules
 
-	echo "ACTION==\"bind\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\", SUBSYSTEM==\"usb\"" > /etc/udev/rules.d/99-swapcapsandcontrol.rules
+	echo "ACTION==\"add\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\", SUBSYSTEM==\"bluetooth\"" > /etc/udev/rules.d/99-swapcapsandcontrol.rules
+	echo "ACTION==\"remove\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\", SUBSYSTEM==\"bluetooth\"" >> /etc/udev/rules.d/99-swapcapsandcontrol.rules
+	echo "ACTION==\"bind\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\", SUBSYSTEM==\"usb\"" >> /etc/udev/rules.d/99-swapcapsandcontrol.rules
+	echo "ACTION==\"unbind\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\", SUBSYSTEM==\"usb\"" >> /etc/udev/rules.d/99-swapcapsandcontrol.rules
 
 	udevadm control --reload
 
