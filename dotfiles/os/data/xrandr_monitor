@@ -132,7 +132,8 @@ function main {
 				fi
 			done
 
-			if [ ${monitor_resolution} == "3840x2160" ]
+			if ([ ${monitor_resolution} == "3840x2160" ] ||
+				[ ${monitor_resolution} == "2560x1440" ])
 			then
 				execute_xrandr ${laptop_display} ${readable_16_by_9_resolution}
 				execute_xrandr ${monitor_display} ${readable_16_by_9_resolution}
