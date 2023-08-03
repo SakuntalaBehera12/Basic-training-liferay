@@ -26,13 +26,15 @@ function install_ant {
 }
 
 function install_java {
-	rm -f /opt/java/jdk
-
 	install_java_x 6 zulu6.22.0.3-jdk6.0.119-linux_x64
 	install_java_x 7 zulu7.56.0.11-ca-jdk7.0.352-linux_x64
 	install_java_x 8 zulu8.72.0.17-ca-jdk8.0.382-linux_x64
 	install_java_x 11 zulu11.66.15-ca-jdk11.0.20-linux_x64
 	install_java_x 17 zulu17.44.17-ca-crac-jdk17.0.8-linux_x64
+
+	rm -f /opt/java/jdk
+
+	ln -fs /opt/java/jdk8 /opt/java/jdk
 }
 
 function install_java_x {
