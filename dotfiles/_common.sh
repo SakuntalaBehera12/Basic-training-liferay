@@ -44,7 +44,15 @@ function download {
 		fatal "Please install wget."
 	fi
 
-	local file_name=${1##*/}
+	local file_name
+
+	if [[ -z ${2} ]]
+	then
+		file_name=${1##*/}
+	else
+		file_name=${2}
+	fi
+
 	local file_url=$1
 
 	if [ ! -e data/${file_name} ]
