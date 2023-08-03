@@ -31,6 +31,23 @@ function customize_cryptsetup {
 	echo "ALL ALL=NOPASSWD: /sbin/cryptsetup" > /etc/sudoers.d/cryptsetup
 }
 
+function customize_cups {
+	restore_from_original /etc/cups/cupsd.conf
+
+	#
+	# https://kernelmastery.com/enable-regular-users-to-add-printers-to-cups
+	#
+
+	sed -i "s/Require user @SYSTEM/Require user @SYSTEM me/g" /etc/cups/cupsd.conf
+
+	systemctl restart cups.service
+
+	#
+	# http://localhost:631/admin
+	#
+
+}
+
 function customize_dnf {
 	restore_from_original /etc/dnf/dnf.conf
 
@@ -960,6 +977,7 @@ done
 
 customize_bash
 customize_cryptsetup
+customize_cups
 customize_dnf
 customize_git
 customize_hostname ${@}

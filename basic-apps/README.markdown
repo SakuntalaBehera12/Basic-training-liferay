@@ -143,3 +143,7 @@ Login to the following websites. If you have any problems, contact IT and skip t
 	1. Verify that you are logged into the Slack app and not just the Slack website. The app will not be a Chrome tab.
 
 	1. Install Slack on your phone. Notice that messages that are sent from your phone and from the Slack app on your computer are synchronized.
+
+## Printers
+
+In the future, if you ever need to print a file, use CUPS at http://localhost:631 to connect to a printer.
