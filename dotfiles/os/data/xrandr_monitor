@@ -95,7 +95,8 @@ function main {
 		   [ ${resolutions[0]} == "1920x1200" ]
 		then
 			execute_xrandr ${displays[0]} ${resolutions[0]}
-		elif [ ${resolutions[0]} == "3840x2160" ]
+		elif [ ${resolutions[0]} == "2560x1440" ] ||
+			 [ ${resolutions[0]} == "3840x2160" ]
 		then
 			execute_xrandr ${displays[0]} ${readable_16_by_9_resolution}
 		elif [ ${resolutions[0]} == "3840x2400" ]
