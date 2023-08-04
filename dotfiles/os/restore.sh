@@ -849,8 +849,8 @@ function swap_caps_and_control {
 
 	#
 	# https://unix.stackexchange.com/questions/14854/xrandr-command-not-executed-within-shell-command-called-from-udev-rule
-	# https://www.thegeekdiary.com/how-to-run-a-script-when-usb-devices-is-attached-or-removed-using-udev
 	# https://unix.stackexchange.com/questions/476094/run-a-script-when-bluetooth-device-is-connected
+	# https://www.thegeekdiary.com/how-to-run-a-script-when-usb-devices-is-attached-or-removed-using-udev
 	#
 
 	rm -f /etc/udev/rules.d/*swapcapsandcontrol*.rules
