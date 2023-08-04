@@ -141,14 +141,14 @@ function main {
 			then
 				execute_xrandr ${laptop_display} ${readable_16_by_9_resolution}
 				execute_xrandr ${monitor_display} ${readable_16_by_9_resolution}
-			elif [ ${monitor_resolution} == "3840x2400" ]
-			then
-				execute_xrandr ${laptop_display} ${readable_16_by_10_resolution}
-				execute_xrandr ${monitor_display} ${readable_16_by_10_resolution}
 			elif [ ${monitor_resolution} == "3440x1440" ]
 			then
 				execute_xrandr ${laptop_display} ${readable_21_by_9_resolution}
 				execute_xrandr ${monitor_display} ${readable_21_by_9_resolution}
+			elif [ ${monitor_resolution} == "3840x2400" ]
+			then
+				execute_xrandr ${laptop_display} ${readable_16_by_10_resolution}
+				execute_xrandr ${monitor_display} ${readable_16_by_10_resolution}
 			elif ([ ${laptop_resolution} == "1920x1080" ] ||
 				  [ ${laptop_resolution} == "1920x1200" ]) &&
 				 ([ ${monitor_resolution} == "1920x1080" ] ||
