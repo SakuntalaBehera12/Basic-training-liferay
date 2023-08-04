@@ -5,7 +5,7 @@ source /home/me/dev/projects/liferay-basic-training/dotfiles/_common.sh
 function main {
 	chattr -a /home/me/.config
 
-	restore_packages
+	restore_packages ${@}
 
 	chattr +a /home/me/.config
 
