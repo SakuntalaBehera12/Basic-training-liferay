@@ -63,7 +63,7 @@ function download {
 		echo "Downloading ${file_url}."
 		echo ""
 
-		run_as_me wget --no-verbose --output-document=data/${file_name} --show-progress ${file_url}
+		run_as_me wget --no-verbose --output-document=data/${file_name} ${file_url}
 	fi
 }
 
