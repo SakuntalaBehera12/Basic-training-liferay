@@ -42,6 +42,7 @@ function restore_packages {
 		1password
 		anydesk
 		brave
+		burpsuite
 		chrome
 		clipgrab
 		cloud
