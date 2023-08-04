@@ -23,7 +23,7 @@ echo "Name=SmartGit" >> /usr/share/applications/smartgit.desktop
 echo "Terminal=false" >> /usr/share/applications/smartgit.desktop
 echo "Type=Application" >> /usr/share/applications/smartgit.desktop
 
-mkdir -p /home/me/.config/smartgit
+run_as_me mkdir -p /home/me/.config/smartgit
 
 rm -fr /home/me/.config/smartgit/*
 
