@@ -135,6 +135,8 @@ function customize_liferay_device {
 	then
 		run_as_me cp data/.liferay-device/config.json /home/me/.liferay-device
 	fi
+
+	cp data/check_liferay_device /usr/local/bin
 }
 
 function customize_limits {
@@ -151,7 +153,7 @@ function customize_login {
 
 	echo "/bin/bash -c \"/usr/bin/sudo /usr/local/bin/swap_caps_and_control\"" >> /etc/lxdm/PostLogin
 	echo "/bin/bash -c \"/usr/bin/sudo /usr/local/bin/xrandr_monitor\"" >> /etc/lxdm/PostLogin
-	echo "/bin/bash /home/me/dev/projects/liferay-basic-training/dotfiles/check_device.sh" >> /etc/lxdm/PostLogin
+	echo "/bin/bash /usr/local/bin/check_liferay_device" >> /etc/lxdm/PostLogin
 	echo "/bin/bash /usr/local/bin/xinput_logitech_mouse" >> /etc/lxdm/PostLogin
 	echo "/bin/bash /usr/local/bin/xinput_touchpad" >> /etc/lxdm/PostLogin
 	echo "/bin/bash /usr/local/bin/xset_screensaver" >> /etc/lxdm/PostLogin
