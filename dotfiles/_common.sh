@@ -86,7 +86,7 @@ function restore_from_original {
 }
 
 function rpm_install {
-	if ! rpm -q ${1} &> /dev/null
+	if ! rpm --query ${1} &> /dev/null
 	then
 		download ${2}
 
@@ -100,6 +100,13 @@ function rpm_install {
 
 			rm data/${file_name}
 		fi
+	fi
+}
+
+function rpm_install_file {
+	if ! rpm --query ${1} &> /dev/null
+	then
+		rpm --install ${2}
 	fi
 }
 

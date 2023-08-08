@@ -4,6 +4,19 @@ cd $(dirname "${0}")
 
 source ../_common.sh
 
+function install_cisco_anyconnect {
+	download http://www.hostwaydcs.com/CISCO/AnyConnect/anyconnect-linux64-4.10.05095-predeploy-rpm-k9.tar.gz
+
+	rm -f data/*.rpm
+
+	run_as_me tar fxz data/anyconnect-linux64-4.10.05095-predeploy-rpm-k9.tar.gz -C data
+
+	rpm_install_file cisco-anyconnect-dart data/cisco-anyconnect-dart-4.10.05095-1.x86_64.rpm
+	rpm_install_file cisco-anyconnect-vpn data/cisco-anyconnect-vpn-4.10.05095-1.x86_64.rpm
+
+	rm -f data/CiscoSystemsInc.pgp
+}
+
 function install_liferay_vpn {
 	cp data/liferay_vpn /usr/local/bin
 
@@ -36,6 +49,7 @@ function install_vpnc {
 }
 
 function main {
+	install_cisco_anyconnect
 	install_liferay_vpn
 	install_openvpn
 	install_perimeter_81
