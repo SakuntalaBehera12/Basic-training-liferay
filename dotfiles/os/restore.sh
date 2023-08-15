@@ -55,7 +55,10 @@ function customize_dnf {
 }
 
 function customize_git {
-	run_as_me cp data/.gitconfig /home/me
+	if [ ! -e /home/me/.gitconfig ]
+	then
+		run_as_me cp data/.gitconfig /home/me
+	fi
 
 	if [ ! -e /usr/local/bin/git-new-workdir ]
 	then
