@@ -61,7 +61,7 @@ function connect {
 
 		if [[ "${LIFERAY_VPN_GROUP}" == "dmz" ]]
 		then
-			group_secret=$(op item get "DMZ VPN" --fields label=password --vault "Office - LA VPN DMZ")
+			group_secret=$(op item get "DMZ VPN" --fields label="shared secret" --vault "Office - LA VPN DMZ")
 		elif [[ "${LIFERAY_VPN_GROUP}" == "server-room" ]]
 		then
 			group_secret=$(op item get "Server Room VPN" --fields label="shared secret" --vault "Office - LA VPN Server Room")
