@@ -694,6 +694,16 @@ function install_ibus_libpinyin {
 	dnf_install ibus-libpinyin	
 }
 
+function install_pavucontrol {
+	dnf_install pavucontrol
+
+	restore_from_original /usr/share/applications/pavucontrol.desktop
+
+	sed -i "s@Exec=pavucontrol@Exec=env HOME=/home/me/pavucontrol pavucontrol@" /usr/share/applications/pavucontrol.desktop
+
+	run_as_me mkdir -p /home/me/pavucontrol
+}
+
 function install_pdftk {
 
 	#
@@ -936,7 +946,6 @@ function update_packages {
 		p7zip \
 		p7zip-plugins \
 		patch \
-		pavucontrol \
 		perl-Digest-SHA \
 		polkit-gnome \
 		python2.7 \
@@ -1025,6 +1034,7 @@ install_dnf_automatic
 install_exfat
 install_fonts
 install_ibus_libpinyin
+install_pavucontrol
 install_pdftk
 install_terminator
 install_thunar
