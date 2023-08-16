@@ -127,7 +127,7 @@ function customize_hosts {
 }
 
 function customize_liferay_device {
-	run_as_me mkdir -p /home/me/.liferay-device
+	run_as_me mkdir -p /home/me/.liferay-device/me
 
 	if [ -e /home/me/.liferay-device.json ]
 	then
@@ -699,9 +699,7 @@ function install_pavucontrol {
 
 	restore_from_original /usr/share/applications/pavucontrol.desktop
 
-	sed -i "s@Exec=pavucontrol@Exec=env HOME=/home/me/pavucontrol pavucontrol@" /usr/share/applications/pavucontrol.desktop
-
-	run_as_me mkdir -p /home/me/pavucontrol
+	sed -i "s@Exec=pavucontrol@Exec=env HOME=/home/me/.liferay-device/me pavucontrol@" /usr/share/applications/pavucontrol.desktop
 }
 
 function install_pdftk {
