@@ -154,22 +154,14 @@ function customize_login {
 
 	restore_from_original /etc/lxdm/PostLogin
 
+	echo "/bin/bash -c \"/usr/libexec/notification-daemon &\"" >> /etc/lxdm/PostLogin
+	echo "" >> /etc/lxdm/PostLogin
 	echo "/bin/bash -c \"/usr/bin/sudo /usr/local/bin/swap_caps_and_control\"" >> /etc/lxdm/PostLogin
 	echo "/bin/bash -c \"/usr/bin/sudo /usr/local/bin/xrandr_monitor\"" >> /etc/lxdm/PostLogin
 	echo "/bin/bash /usr/local/bin/check_liferay_device" >> /etc/lxdm/PostLogin
 	echo "/bin/bash /usr/local/bin/xinput_logitech_mouse" >> /etc/lxdm/PostLogin
 	echo "/bin/bash /usr/local/bin/xinput_touchpad" >> /etc/lxdm/PostLogin
 	echo "/bin/bash /usr/local/bin/xset_screensaver" >> /etc/lxdm/PostLogin
-
-	#
-	# Kill it twice because it likes to come back.
-	#
-	# https://jacekkowalczyk.wordpress.com/2013/06/12/how-to-workaround-a-bug-exceeded-maximum-number-of-notifications-on-linux
-	#
-
-	echo "/bin/bash -c \"(sleep 10 ; /bin/killall notification-daemon) &\"" >> /etc/lxdm/PostLogin
-	echo "/bin/bash -c \"(sleep 30 ; /bin/killall notification-daemon) &\"" >> /etc/lxdm/PostLogin
-
 	echo "/bin/bash -c \"(sleep 120 ; /usr/bin/sudo /usr/local/bin/update_time_zone) &\"" >> /etc/lxdm/PostLogin
 }
 
@@ -205,9 +197,23 @@ function customize_lxdm {
 }
 
 function customize_notifications {
-	echo "[D-BUS Service]" > /usr/share/dbus-1/services/org.freedesktop.Notifications.service
-	echo "Exec=/usr/libexec/notification-daemon" >> /usr/share/dbus-1/services/org.freedesktop.Notifications.service
-	echo "Name=org.freedesktop.Notifications" >> /usr/share/dbus-1/services/org.freedesktop.Notifications.service
+
+	#
+	# https://bbs.archlinux.org/viewtopic.php?id=133618
+	# https://jacekkowalczyk.wordpress.com/2013/06/12/how-to-workaround-a-bug-exceeded-maximum-number-of-notifications-on-linux
+	# https://lists.freedesktop.org/archives/galago-devel/2011-September/000116.html
+	# https://wiki.archlinux.org/title/Desktop_notifications
+	#
+
+	#echo "[D-BUS Service]" > /usr/share/dbus-1/services/org.freedesktop.Notifications.service
+	#echo "Exec=/usr/libexec/notification-daemon" >> /usr/share/dbus-1/services/org.freedesktop.Notifications.service
+	#echo "Name=org.freedesktop.Notifications" >> /usr/share/dbus-1/services/org.freedesktop.Notifications.service
+
+	if [ -e /usr/share/dbus-1/services/org.freedesktop.Notifications.service ]
+	then
+	then
+		rm /usr/share/dbus-1/services/org.freedesktop.Notifications.service
+	fi
 }
 
 function customize_nvidia {
