@@ -162,10 +162,13 @@ function customize_login {
 	echo "/bin/bash /usr/local/bin/xset_screensaver" >> /etc/lxdm/PostLogin
 
 	#
+	# Kill it twice because it likes to come back.
+	#
 	# https://jacekkowalczyk.wordpress.com/2013/06/12/how-to-workaround-a-bug-exceeded-maximum-number-of-notifications-on-linux
 	#
 
 	echo "/bin/bash -c \"(sleep 10 ; /bin/killall notification-daemon) &\"" >> /etc/lxdm/PostLogin
+	echo "/bin/bash -c \"(sleep 30 ; /bin/killall notification-daemon) &\"" >> /etc/lxdm/PostLogin
 
 	echo "/bin/bash -c \"(sleep 120 ; /usr/bin/sudo /usr/local/bin/update_time_zone) &\"" >> /etc/lxdm/PostLogin
 }
