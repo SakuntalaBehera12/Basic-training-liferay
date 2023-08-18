@@ -34,13 +34,11 @@ function install_chromium_version {
 	# https://commondatastorage.googleapis.com/chromium-browser-snapshots/index.html
 	#
 
-	local file_name="Linux_x64%2F${3}%2Fchrome-linux.zip?alt=media"
-
-	download "https://www.googleapis.com/download/storage/v1/b/chromium-browser-snapshots/o/${file_name}"
+	download "https://www.googleapis.com/download/storage/v1/b/chromium-browser-snapshots/o/Linux_x64%2F${3}%2Fchrome-linux.zip?alt=media" chromium-${2}.zip
 
 	mkdir -p /opt/chromium
 
-	unzip -q data/${file_name} -d /opt/chromium
+	unzip -q ${SEEDER_CACHE_DIR}/chromium-${2}.zip -d /opt/chromium
 
 	mv /opt/chromium/chrome-linux /opt/chromium/${2}
 

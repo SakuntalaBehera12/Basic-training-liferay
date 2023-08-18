@@ -9,7 +9,7 @@ function main {
 
 	download https://download.clipgrab.org/ClipGrab-${clip_grab_version}-x86_64.AppImage
 
-	cp data/ClipGrab-${clip_grab_version}-x86_64.AppImage /usr/local/bin
+	cp ${SEEDER_CACHE_DIR}/ClipGrab-${clip_grab_version}-x86_64.AppImage /usr/local/bin
 
 	chmod a+x /usr/local/bin/ClipGrab-${clip_grab_version}-x86_64.AppImage
 

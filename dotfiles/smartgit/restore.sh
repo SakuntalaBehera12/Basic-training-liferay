@@ -10,9 +10,7 @@ rm -fr /opt/smartgit
 
 download https://www.syntevo.com/downloads/smartgit/smartgit-linux-20_1_6.tar.gz
 
-tar fxz data/smartgit-linux-20_1_6.tar.gz -C /opt
-
-#rm data/smartgit-linux-20_1_6.tar.gz
+tar fxz ${SEEDER_CACHE_DIR}/smartgit-linux-20_1_6.tar.gz -C /opt
 
 echo "-Xmx8192m" > /opt/smartgit/bin/smartgit.vmoptions
 

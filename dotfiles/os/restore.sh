@@ -62,11 +62,11 @@ function customize_git {
 
 	if [ ! -e /usr/local/bin/git-new-workdir ]
 	then
-		download https://raw.githubusercontent.com/git/git/master/contrib/workdir/git-new-workdir
+		download https://raw.githubusercontent.com/git/git/v2.41.0/contrib/workdir/git-new-workdir git-new-workdir-2.41.0
 
-		chmod a+x data/git-new-workdir
+		cp ${SEEDER_CACHE_DIR}/git-new-workdir-2.41.0 /usr/local/bin/git-new-workdir
 
-		cp data/git-new-workdir /usr/local/bin
+		chmod a+x /usr/local/bin/git-new-workdir
 	fi
 
 	run_as_me cp data/gc_repositories /home/me/dev/projects
@@ -175,7 +175,7 @@ function customize_lxdm {
 
 	#mkdir /usr/share/lxdm/themes/simple
 
-	#tar fxz data/lxdm-theme.tar.gz -C /usr/share/lxdm/themes/simple
+	#tar fxz ${SEEDER_CACHE_DIR}/lxdm-theme.tar.gz -C /usr/share/lxdm/themes/simple
 
 	restore_from_original /etc/lxdm/lxdm.conf
 
@@ -681,7 +681,9 @@ function install_fonts {
 
 	mkdir -p /usr/share/fonts/mac
 
-	download http://mirrors/dl.dropbox.com/u/26209128/mac_fonts.tar.gz
+	#
+	# http://mirrors/dl.dropbox.com/u/26209128/mac_fonts.tar.gz
+	#
 
 	tar fxz data/mac_fonts.tar.gz -C /usr/share/fonts/mac --strip=1
 

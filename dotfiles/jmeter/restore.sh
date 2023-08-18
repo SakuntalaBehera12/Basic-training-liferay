@@ -8,9 +8,7 @@ rm -fr /opt/apache-jmeter-5.6.2
 
 download https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5.6.2.tgz
 
-tar fxz data/apache-jmeter-5.6.2.tgz -C /opt
-
-#rm data/apache-jmeter-5.6.2.tgz
+tar fxz ${SEEDER_CACHE_DIR}/apache-jmeter-5.6.2.tgz -C /opt
 
 echo "[Desktop Entry]" > /usr/share/applications/jmeter.desktop
 echo "Exec=/opt/apache-jmeter-5.6.2/bin/jmeter.sh" >> /usr/share/applications/jmeter.desktop

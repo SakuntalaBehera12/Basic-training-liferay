@@ -7,13 +7,12 @@ source ../_common.sh
 function install_cisco_anyconnect {
 	download http://www.hostwaydcs.com/CISCO/AnyConnect/anyconnect-linux64-4.10.05095-predeploy-rpm-k9.tar.gz
 
-	rm -f data/*.rpm
-
-	run_as_me tar fxz data/anyconnect-linux64-4.10.05095-predeploy-rpm-k9.tar.gz -C data
+	tar fxz ${SEEDER_CACHE_DIR}/anyconnect-linux64-4.10.05095-predeploy-rpm-k9.tar.gz -C data
 
 	rpm_install_file cisco-anyconnect-dart data/cisco-anyconnect-dart-4.10.05095-1.x86_64.rpm
 	rpm_install_file cisco-anyconnect-vpn data/cisco-anyconnect-vpn-4.10.05095-1.x86_64.rpm
 
+	rm -f data/*.rpm
 	rm -f data/CiscoSystemsInc.pgp
 }
 

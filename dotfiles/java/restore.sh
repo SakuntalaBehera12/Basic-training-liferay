@@ -14,15 +14,13 @@ function install_ant {
 
 	download https://archive.apache.org/dist/ant/binaries/apache-ant-${ANT_VERSION}-bin.zip
 
-	unzip -q data/apache-ant-${ANT_VERSION}-bin.zip -d /opt/java
-
-	#rm data/apache-ant-${ANT_VERSION}-bin.zip
+	unzip -q ${SEEDER_CACHE_DIR}/apache-ant-${ANT_VERSION}-bin.zip -d /opt/java
 
 	ln -fs /opt/java/apache-ant-${ANT_VERSION} /opt/java/ant
 
 	download http://archive.eclipse.org/eclipse/downloads/drops/R-3.6-201006080911/ecj-3.6.jar
 
-	cp data/ecj-3.6.jar /opt/java/ant/lib/ecj.jar
+	cp ${SEEDER_CACHE_DIR}/ecj-3.6.jar /opt/java/ant/lib/ecj.jar
 }
 
 function install_java {
@@ -45,13 +43,13 @@ function install_java_x {
 
 	download https://cdn.azul.com/zulu/bin/${2}.tar.gz
 
-	tar fxz data/${2}.tar.gz -C /opt/java
+	tar fxz ${SEEDER_CACHE_DIR}/${2}.tar.gz -C /opt/java
 
 	ln -fs /opt/java/${2} /opt/java/jdk${1}
 }
 
 function install_maven {
-	MAVEN_VERSION=3.8.5
+	MAVEN_VERSION=3.9.4
 
 	echo "Installing Maven ${MAVEN_VERSION}."
 
@@ -60,9 +58,7 @@ function install_maven {
 
 	download https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.zip
 
-	unzip -q data/apache-maven-${MAVEN_VERSION}-bin.zip -d /opt/java
-
-	#rm data/apache-maven-${MAVEN_VERSION}-bin.zip
+	unzip -q ${SEEDER_CACHE_DIR}/apache-maven-${MAVEN_VERSION}-bin.zip -d /opt/java
 
 	ln -fs /opt/java/apache-maven-${MAVEN_VERSION} /opt/java/maven
 }
