@@ -1,5 +1,7 @@
 #!/bin/bash
 
+SEEDER_CACHE_DIR=$(dirname ${BASH_SOURCE[0]})/seeder/cache
+
 function dnf_add_repo {
 	repo_name=$(basename ${1})
 
@@ -44,6 +46,8 @@ function download {
 		fatal "Please install wget."
 	fi
 
+	local file_url=$1
+
 	local file_name
 
 	if [[ -z ${2} ]]
@@ -53,17 +57,36 @@ function download {
 		file_name=${2}
 	fi
 
-	local file_url=$1
+	run_as_me mkdir -p ${SEEDER_CACHE_DIR}
 
-	if [ ! -e data/${file_name} ]
+	local cache_file=${SEEDER_CACHE_DIR}/${file_name}
+
+	if [ ! -e ${cache_file} ]
 	then
-		run_as_me mkdir -p data
-
 		echo ""
 		echo "Downloading ${file_url}."
 		echo ""
 
-		run_as_me wget --no-verbose --output-document=data/${file_name} ${file_url}
+		rm -f ${SEEDER_CACHE_DIR}/.downloading
+
+		run_as_me wget --no-verbose --output-document=${SEEDER_CACHE_DIR}/.downloading ${file_url}
+
+		mv ${SEEDER_CACHE_DIR}/.downloading ${cache_file}
+	fi
+
+	local cache_log_file=${SEEDER_CACHE_DIR}/../cache.log
+
+	run_as_me touch ${cache_log_file}
+
+	if ! grep -q "${file_name}=${file_url}" ${cache_log_file}
+	then
+		run_as_me echo -en "${file_name}=${file_url}" >> ${cache_log_file}
+
+		run_as_me LC_COLLATE=C sort ${cache_log_file} > ${cache_log_file}.sorted
+
+		chown me:me ${cache_log_file}.sorted
+
+		run_as_me mv ${cache_log_file}.sorted ${cache_log_file}
 	fi
 }
 
@@ -88,17 +111,22 @@ function restore_from_original {
 function rpm_install {
 	if ! rpm --query ${1} &> /dev/null
 	then
-		download ${2}
+		download ${2} ${3}
 
-		local file_name=${2##*/}
+		local file_name
+
+		if [[ -z ${3} ]]
+		then
+			file_name=${2##*/}
+		else
+			file_name=${3}
+		fi
 
 		local file_extension=${file_name##*.}
 
 		if [ "${file_extension}" == "rpm" ]
 		then
-			rpm --install --nodigest data/${file_name}
-
-			rm data/${file_name}
+			rpm --install --nodigest ${SEEDER_CACHE_DIR}/${file_name}
 		fi
 	fi
 }
@@ -111,7 +139,12 @@ function rpm_install_file {
 }
 
 function run_as_me {
-	sudo -g me -u me "$@"
+	if [ $(whoami) == "me" ]
+	then
+		"$@"
+	else
+		sudo -g me -u me "$@"
+	fi
 }
 
 function run_as_me_with_ssh {
