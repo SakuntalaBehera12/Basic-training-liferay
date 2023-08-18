@@ -211,7 +211,6 @@ function customize_notifications {
 
 	if [ -e /usr/share/dbus-1/services/org.freedesktop.Notifications.service ]
 	then
-	then
 		rm /usr/share/dbus-1/services/org.freedesktop.Notifications.service
 	fi
 }
