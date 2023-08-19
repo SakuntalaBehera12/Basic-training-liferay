@@ -63,6 +63,8 @@ function is_brian {
 }
 
 function main {
+	prepare_cache
+
 	local flags=""
 	local ips=()
 
@@ -133,6 +135,16 @@ function main {
 			ssh ${PUSH_ME_SSH_FLAGS} me@${ip} /home/me/dev/projects/prepare_repositories
 		fi
 	done
+}
+
+function prepare_cache {
+	pushd /home/me/dev/projects/liferay-basic-training > /dev/null
+
+	git clean -dfx -e dotfiles/seeder/cache
+
+	dotfiles/seeder/restore.sh
+
+	popd > /dev/null
 }
 
 function sync_repository {
