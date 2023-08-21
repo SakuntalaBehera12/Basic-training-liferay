@@ -65,7 +65,7 @@ function is_brian {
 function main {
 	prepare_seeder_cache
 
-	local flags=""
+	local flags="--seeder-ip=$(hostname -I | awk '{print $1}')--"
 	local ips=()
 
 	for arg in ${@}
