@@ -90,6 +90,37 @@ function download {
 	fi
 }
 
+function get_flag_value {
+	for flag in ${@}
+	do
+		if [[ ${flag} == **--${1}=** ]]
+		then
+
+			#
+			# https://superuser.com/questions/434507/how-to-find-the-index-of-a-word-in-a-string-in-bash
+			#
+
+			#
+			# --os-hostname=hello--
+			#
+
+			local flag_value=${flag/*=/}
+
+			#
+			# hello--
+			#
+
+			flag_value=${flag_value/--*/}
+
+			#
+			# hello
+			#
+
+			echo "${flag_value}"
+		fi
+	done
+}
+
 function me_restore_from_original {
 	if [ -e ${1}.original ]
 	then
