@@ -2,12 +2,38 @@
 
 source /home/me/dev/projects/liferay-basic-training/dotfiles/_common.sh
 
+function disable_proxy {
+	unset http_proxy
+	unset https_proxy
+
+	rm -f /etc/pki/ca-trust/source/anchors/seeder.crt
+
+	update-ca-trust
+}
+
+function enable_proxy {
+	local seeder_ip=$(get_flag_value seeder-ip ${@})
+
+	export http_proxy=http://${seeder_ip}:3128
+	export https_proxy=http://${seeder_ip}:3129
+
+	mv /tmp/seeder.crt /etc/pki/ca-trust/source/anchors
+
+	chmod 0400 /etc/pki/ca-trust/source/anchors/seeder.crt
+
+	update-ca-trust
+}
+
 function main {
+	enable_proxy ${@}
+
 	chattr -a /home/me/.config
 
 	restore_packages ${@}
 
 	chattr +a /home/me/.config
+
+	disable_proxy
 
 	rm -f /home/me/.bash_history
 	rm -f /root/.bash_history

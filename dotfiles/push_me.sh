@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 PUSH_ME_SSH_FLAGS="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -q"
 
 function authorize_ssh {
@@ -41,6 +43,15 @@ function authorize_ssh {
 	fi
 }
 
+function delete_container {
+	if docker container inspect ${1} > /dev/null 2>&1
+	then
+		echo "Deleting container ${1}."
+
+		docker rm ${1}
+	fi
+}
+
 function fix_git_configs {
 
 	#
@@ -65,6 +76,8 @@ function is_brian {
 function main {
 	prepare_seeder_cache
 
+	start_squid
+
 	local flags="--seeder-ip=$(hostname -I | awk '{print $1}')--"
 	local ips=()
 
@@ -80,8 +93,6 @@ function main {
 
 	for ip in ${ips[@]}
 	do
-		echo ""
-
 		authorize_ssh me ${ip}
 		authorize_ssh root ${ip}
 	done
@@ -126,6 +137,8 @@ function main {
 			sync_repository ${ip} liferay-qa-websites-ee
 		fi
 
+		scp ${PUSH_ME_SSH_FLAGS} /tmp/seeder.crt me@${ip}:/tmp
+
 		ssh ${PUSH_ME_SSH_FLAGS} root@${ip} /home/me/dev/projects/liferay-basic-training/dotfiles/restore.sh ${flags}
 
 		if [[ ${flags} != **--skip-liferay-repos--** ]]
@@ -135,6 +148,8 @@ function main {
 			ssh ${PUSH_ME_SSH_FLAGS} me@${ip} /home/me/dev/projects/prepare_repositories
 		fi
 	done
+
+	stop_squid
 }
 
 function prepare_seeder_cache {
@@ -145,6 +160,49 @@ function prepare_seeder_cache {
 	dotfiles/seeder/restore.sh
 
 	popd > /dev/null
+}
+
+function start_squid {
+	echo ""
+	echo "Starting Squid."
+	echo ""
+
+	delete_container liferay-dotfiles-seeder-squid-0
+
+	if ! docker container inspect liferay-dotfiles-seeder-squid-1 > /dev/null 2>&1
+	then
+		docker run \
+		 	--detach \
+			--name liferay-dotfiles-seeder-squid-1 \
+			--env TZ=UTC \
+			--publish 3128:3128 \
+			--publish 3129:3129 \
+			liferay/squid:5.0.42-20230925155513
+
+		echo ""
+
+		#
+		# Give it time to generate /tmp/seeder.crt
+		#
+
+		sleep 3
+	fi
+
+	if [ ! "$(docker ps --filter name=liferay-dotfiles-seeder-squid-1 --quiet)" ]
+	then
+		docker start liferay-dotfiles-seeder-squid-1 > /dev/null 2>&1
+	fi
+
+	docker cp liferay-dotfiles-seeder-squid-1:/etc/squid/seeder.crt /tmp
+}
+
+function stop_squid {
+	echo ""
+	echo "Stopping Squid."
+
+	docker stop liferay-dotfiles-seeder-squid-1 > /dev/null 2>&1
+
+	rm /tmp/seeder.crt
 }
 
 function sync_repository {
