@@ -47,7 +47,7 @@ function restore_packages {
 		clipgrab
 		cloud
 		dbeaver
-		#design
+		design
 		docker
 		eclipse
 		edge

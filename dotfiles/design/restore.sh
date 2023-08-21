@@ -11,11 +11,11 @@ source ../_common.sh
 
 dnf_install \
 	gimp \
-	inkscape \
-	openshot \
+	#inkscape \
+	#openshot \
 	pinta \
-	scribus \
-	shotcut
+	#scribus \
+	#shotcut
 
 #dnf_install kdenlive
 
