@@ -63,7 +63,7 @@ function is_brian {
 }
 
 function main {
-	prepare_cache
+	prepare_seeder_cache
 
 	local flags=""
 	local ips=()
@@ -137,7 +137,7 @@ function main {
 	done
 }
 
-function prepare_cache {
+function prepare_seeder_cache {
 	pushd /home/me/dev/projects/liferay-basic-training > /dev/null
 
 	git clean -dfx -e dotfiles/seeder/cache
