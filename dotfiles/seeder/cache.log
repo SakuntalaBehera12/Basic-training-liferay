@@ -8,7 +8,7 @@ apache-jmeter-5.6.2.tgz=https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5
 apache-maven-3.9.4-bin.zip=https://archive.apache.org/dist/maven/maven-3/3.9.4/binaries/apache-maven-3.9.4-bin.zip
 balenaEtcher-1.18.12-x64.AppImage=https://github.com/balena-io/etcher/releases/download/v1.18.12/balenaEtcher-1.18.12-x64.AppImage
 burpsuite_community_linux_v2023_9_2.sh=https://portswigger-cdn.net/burp/releases/download?product=community&type=Linux&version=2023.9.2
-dbeaver-ce-latest-stable.x86_64.rpm=https://dbeaver.io/files/dbeaver-ce-latest-stable.x86_64.rpm
+dbeaver-ce-23.1.5-stable.x86_64.rpm=https://download.dbeaver.com/community/23.1.5/dbeaver-ce-23.1.5-stable.x86_64.rpm
 ecj-3.6.jar=http://archive.eclipse.org/eclipse/downloads/drops/R-3.6-201006080911/ecj-3.6.jar
 eclipse-jee-2023-06-R-linux-gtk-x86_64.tar.gz=https://download.eclipse.org/technology/epp/downloads/release/2023-06/R/eclipse-jee-2023-06-R-linux-gtk-x86_64.tar.gz
 git-new-workdir-2.41.0=https://raw.githubusercontent.com/git/git/v2.41.0/contrib/workdir/git-new-workdir
