@@ -200,8 +200,6 @@ function customize_notifications {
 
 	#
 	# https://bbs.archlinux.org/viewtopic.php?id=133618
-	# https://jacekkowalczyk.wordpress.com/2013/06/12/how-to-workaround-a-bug-exceeded-maximum-number-of-notifications-on-linux
-	# https://lists.freedesktop.org/archives/galago-devel/2011-September/000116.html
 	# https://wiki.archlinux.org/title/Desktop_notifications
 	#
 
@@ -213,6 +211,67 @@ function customize_notifications {
 	then
 		rm /usr/share/dbus-1/services/org.freedesktop.Notifications.service
 	fi
+
+	if [ -e /usr/libexec/notification-daemon.original ]
+	then
+		echo "Notification daemon is already patched."
+
+		return
+	fi
+
+	echo "Patching notification daemon."
+
+	restore_from_original /usr/libexec/notification-daemon
+
+	rm -fr data/notification-daemon-3.20.0
+
+	download https://gitlab.gnome.org/Archive/notification-daemon/-/archive/3.20.0/notification-daemon-3.20.0.tar.gz
+
+	tar fxz ${SEEDER_CACHE_DIR}/notification-daemon-3.20.0.tar.gz -C data
+
+	#
+	# https://github.com/gnome-pomodoro/gnome-pomodoro/issues/325
+	#
+
+	dnf_install autoconf autoconf-archive automake gettext-devel gtk3-devel libtool
+
+	#
+	# https://gitlab.gnome.org/GNOME/geocode-glib/-/commit/6ba0e38fd1987be0de8432afd93b9a5c1f487b63
+	#
+	# rpm -q gettext
+	#
+
+	sed -i "s/AM_GNU_GETTEXT_VERSION(\[0.19.4\])/AM_GNU_GETTEXT_VERSION(\[0.21.1\])/" data/notification-daemon-3.20.0/configure.ac
+
+	#
+	# https://jacekkowalczyk.wordpress.com/2013/06/12/how-to-workaround-a-bug-exceeded-maximum-number-of-notifications-on-linux
+	# https://lists.freedesktop.org/archives/galago-devel/2011-September/000116.html
+	#
+
+	sed -i "s/#define MAX_NOTIFICATIONS 20/#define MAX_NOTIFICATIONS 100000/" data/notification-daemon-3.20.0/src/nd-daemon.c
+
+	pushd data/notification-daemon-3.20.0 > /dev/null
+
+	./autogen.sh > notification-daemon.autogen.log 2>&1
+
+	make > notification-daemon.make.log 2>&1
+
+	mv notification-daemon.*.log ../..
+
+	popd > /dev/null
+
+	if [ -e data/notification-daemon-3.20.0/src/notification-daemon ]
+	then
+		echo "Successfully patched notification daemon."
+
+		killall notification-daemon > /dev/null 2>&1
+
+		cp data/notification-daemon-3.20.0/src/notification-daemon /usr/libexec/notification-daemon
+	else
+		echo "Failed to patch notification daemon."
+	fi
+
+	rm -fr data/notification-daemon-3.20.0
 }
 
 function customize_nvidia {
@@ -227,7 +286,7 @@ function customize_nvidia {
 	# bootup.
 	#
 
-	lsmod | grep nvidia >/dev/null || return
+	lsmod | grep nvidia > /dev/null || return
 
 	if [ ! -e /etc/modprobe.d/nouveau-blacklist.conf ]
 	then

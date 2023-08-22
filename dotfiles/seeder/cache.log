@@ -15,6 +15,7 @@ git-new-workdir-2.41.0=https://raw.githubusercontent.com/git/git/v2.41.0/contrib
 ideaIC-2023.2.tar.gz=https://download-cdn.jetbrains.com/idea/ideaIC-2023.2.tar.gz
 minikube-1.31.2.x86_64.rpm=https://storage.googleapis.com/minikube/releases/v1.31.2/minikube-latest.x86_64.rpm
 netbeans-18-bin.zip=https://dlcdn.apache.org/netbeans/netbeans/18/netbeans-18-bin.zip
+notification-daemon-3.20.0.tar.gz=https://gitlab.gnome.org/Archive/notification-daemon/-/archive/3.20.0/notification-daemon-3.20.0.tar.gz
 postman-10.17.0-linux-x64.tar.gz=https://dl.pstmn.io/download/version/10.17.0/linux64
 smartgit-linux-20_1_6.tar.gz=https://www.syntevo.com/downloads/smartgit/smartgit-linux-20_1_6.tar.gz
 sublime_text_build_4143_x64.tar.xz=https://download.sublimetext.com/sublime_text_build_4143_x64.tar.xz
