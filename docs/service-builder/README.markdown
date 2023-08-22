@@ -393,13 +393,16 @@
 
 1. Go to MySQL and type ***desc OHQIWTSFHL_H7G5Entry;***. The table is still missing.
 
-1. Add the following line to ***h7g5-service/bnd.bnd***.
+1. Add the following lines to ***h7g5-service/bnd.bnd***.
 
 	```
+	Liferay-Require-SchemaVersion: 1.0.0
 	Liferay-Service: true
 	```
 
 	This ***Liferay-Service*** property tells Liferay to process ***com.liferay.h7g5.service*** as a Service Builder module. Be very careful not to accidentally add this line to ***h7g5-api/bnd.bnd***
+
+	The ***Liferay-Require-SchemaVersion*** header defines the current database schema version number for your service modules.
 
 1. Type ***./gradlew deploy -Ddeploy.docker.container.id=ephesians-liferay***.
 
