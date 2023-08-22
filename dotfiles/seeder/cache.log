@@ -1,11 +1,14 @@
 BulkImportPlugin_1.0.0.jar=https://github.com/srasul/Eclipse-Bulk-Import/raw/master/BulkImportPlugin_1.0.0.jar
 ClipGrab-3.9.7-x86_64.AppImage=https://download.clipgrab.org/ClipGrab-3.9.7-x86_64.AppImage
+Perimeter81_8.0.4.735-fedora.rpm=https://static.perimeter81.com/agents/linux/Perimeter81_8.0.4.735-fedora.rpm
 SublimePrettyJson-52208106768481d1bd64f095ef80ed8eebfe4551.zip=https://github.com/dzhibas/SublimePrettyJson/archive/refs/heads/st4.zip
+anyconnect-linux64-4.10.05095-predeploy-rpm-k9.tar.gz=http://www.hostwaydcs.com/CISCO/AnyConnect/anyconnect-linux64-4.10.05095-predeploy-rpm-k9.tar.gz
 apache-ant-1.9.16-bin.zip=https://archive.apache.org/dist/ant/binaries/apache-ant-1.9.16-bin.zip
 apache-jmeter-5.6.2.tgz=https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5.6.2.tgz
 apache-maven-3.9.4-bin.zip=https://archive.apache.org/dist/maven/maven-3/3.9.4/binaries/apache-maven-3.9.4-bin.zip
 balenaEtcher-1.18.12-x64.AppImage=https://github.com/balena-io/etcher/releases/download/v1.18.12/balenaEtcher-1.18.12-x64.AppImage
 burpsuite_community_linux_v2023_9_2.sh=https://portswigger-cdn.net/burp/releases/download?product=community&type=Linux&version=2023.9.2
+dbeaver-ce-latest-stable.x86_64.rpm=https://dbeaver.io/files/dbeaver-ce-latest-stable.x86_64.rpm
 ecj-3.6.jar=http://archive.eclipse.org/eclipse/downloads/drops/R-3.6-201006080911/ecj-3.6.jar
 eclipse-jee-2023-06-R-linux-gtk-x86_64.tar.gz=https://download.eclipse.org/technology/epp/downloads/release/2023-06/R/eclipse-jee-2023-06-R-linux-gtk-x86_64.tar.gz
 git-new-workdir-2.41.0=https://raw.githubusercontent.com/git/git/v2.41.0/contrib/workdir/git-new-workdir

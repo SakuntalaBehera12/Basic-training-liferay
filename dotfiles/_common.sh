@@ -69,7 +69,7 @@ function download {
 
 		rm -f ${SEEDER_CACHE_DIR}/.downloading
 
-		run_as_me wget --no-verbose --output-document=${SEEDER_CACHE_DIR}/.downloading ${file_url}
+		run_as_me wget --no-verbose --output-document=${SEEDER_CACHE_DIR}/.downloading ${file_url} || return 1
 
 		mv ${SEEDER_CACHE_DIR}/.downloading ${cache_file}
 	fi
