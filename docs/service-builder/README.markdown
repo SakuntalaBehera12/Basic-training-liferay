@@ -40,7 +40,7 @@
 		-e LIFERAY_JDBC_PERIOD_DEFAULT_PERIOD_USERNAME="test" \
 		-it \
 		-p 8080:8080 \
-		liferay/portal:7.4.3.86-ga86
+		liferay/portal:7.4.3.90-ga90
 	```
 
 	Notice the name given to the Liferay container and how it is linked to the MySQL container.
