@@ -41,6 +41,11 @@ function install_java_x {
 	rm -f /opt/java/jdk${1}
 	rm -fr /opt/java/zulu${1}.*
 
+	if [ ${1} == "6" ]
+	then
+		dnf_install libnsl
+	fi
+
 	download https://cdn.azul.com/zulu/bin/${2}.tar.gz
 
 	tar fxz ${SEEDER_CACHE_DIR}/${2}.tar.gz -C /opt/java
