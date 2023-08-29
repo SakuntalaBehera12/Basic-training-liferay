@@ -1,3 +1,4 @@
+AdbeRdr9.5.5-1_i486linux_enu.rpm=http://ftp.adobe.com/pub/adobe/reader/unix/9.x/9.5.5/enu/AdbeRdr9.5.5-1_i486linux_enu.rpm
 BulkImportPlugin_1.0.0.jar=https://github.com/srasul/Eclipse-Bulk-Import/raw/master/BulkImportPlugin_1.0.0.jar
 ClipGrab-3.9.7-x86_64.AppImage=https://download.clipgrab.org/ClipGrab-3.9.7-x86_64.AppImage
 Perimeter81_8.0.4.735-fedora.rpm=https://static.perimeter81.com/agents/linux/Perimeter81_8.0.4.735-fedora.rpm
@@ -16,6 +17,7 @@ ideaIC-2023.2.tar.gz=https://download-cdn.jetbrains.com/idea/ideaIC-2023.2.tar.g
 minikube-1.31.2.x86_64.rpm=https://storage.googleapis.com/minikube/releases/v1.31.2/minikube-latest.x86_64.rpm
 netbeans-18-bin.zip=https://dlcdn.apache.org/netbeans/netbeans/18/netbeans-18-bin.zip
 notification-daemon-3.20.0.tar.gz=https://gitlab.gnome.org/Archive/notification-daemon/-/archive/3.20.0/notification-daemon-3.20.0.tar.gz
+pangox-compat-0.0.2-15.fc31.i686.rpm=https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/31/Everything/x86_64/os/Packages/p/pangox-compat-0.0.2-15.fc31.i686.rpm
 postman-10.17.0-linux-x64.tar.gz=https://dl.pstmn.io/download/version/10.17.0/linux64
 smartgit-linux-20_1_6.tar.gz=https://www.syntevo.com/downloads/smartgit/smartgit-linux-20_1_6.tar.gz
 sublime_text_build_4143_x64.tar.xz=https://download.sublimetext.com/sublime_text_build_4143_x64.tar.xz

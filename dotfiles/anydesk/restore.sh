@@ -27,7 +27,7 @@ dnf_install gtkglext-libs minizip-compat
 # https://ask.fedoraproject.org/t/solved-libpangox-1-0-is-missing-in-fedora-34/16018
 #
 
-rpm_install pangox-compat https://kojipkgs.fedoraproject.org//packages/pangox-compat/0.0.2/15.fc31/x86_64/pangox-compat-0.0.2-15.fc31.x86_64.rpm
+rpm_install pangox-compat https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/31/Everything/x86_64/os/Packages/p/pangox-compat-0.0.2-15.fc31.i686.rpm
 
 #
 # https://www.reddit.com/r/Fedora/comments/vnfpil/fedora_36_error_updating_anydesk
