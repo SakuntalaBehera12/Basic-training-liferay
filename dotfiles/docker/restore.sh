@@ -17,7 +17,7 @@ fi
 
 dnf_add_repo https://download.docker.com/linux/fedora/docker-ce.repo
 
-dnf_install containerd.io docker-ce docker-ce-cli docker-compose-plugin
+dnf_install containerd.io docker-ce docker-ce-cli docker-compose docker-compose-plugin
 
 #
 # https://docs.docker.com/engine/security/rootless
