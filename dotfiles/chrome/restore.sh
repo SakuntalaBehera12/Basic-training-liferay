@@ -23,7 +23,7 @@ EOF
 
 	dnf_install google-chrome-stable
 
-	xdg-settings set default-web-browser google-chrome.desktop
+	run_as_me xdg-settings set default-web-browser google-chrome.desktop
 }
 
 function install_chromium_version {
