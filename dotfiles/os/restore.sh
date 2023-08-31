@@ -607,6 +607,10 @@ function customize_wifi {
 	echo "wifi.powersave=2" >> /etc/NetworkManager/conf.d/wifi-powersave-off.conf
 }
 
+function customize_xdg_settings {
+	echo "ALL ALL=NOPASSWD: /bin/xdg-settings" > /etc/sudoers.d/xdg-settings
+}
+
 function disable_firewall {
 
 	#
@@ -1087,6 +1091,7 @@ customize_ssh
 customize_sysctl
 customize_systemd_udev_settle
 customize_time_zone
+customize_xdg_settings
 customize_xinput
 customize_xrandr
 customize_vi
