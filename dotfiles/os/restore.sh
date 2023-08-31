@@ -545,6 +545,29 @@ function customize_time_zone {
 	timedatectl set-local-rtc 0
 }
 
+function customize_vi {
+	restore_from_original /etc/virc
+
+	echo "set nofixeol" >> /etc/virc
+	echo "set tabstop=4" >> /etc/virc
+}
+
+function customize_wifi {
+
+	#
+	# https://discussion.fedoraproject.org/t/tip-lower-wifi-latency-by-disabling-wifi-power-management
+	# https://gist.github.com/jcberthon/ea8cfe278998968ba7c5a95344bc8b55
+	# https://linustechtips.com/topic/1428381-kubuntu-keep-log-me-off-my-wifi
+	#
+
+	echo "[connection]" > /etc/NetworkManager/conf.d/wifi-powersave-off.conf
+	echo "wifi.powersave=2" >> /etc/NetworkManager/conf.d/wifi-powersave-off.conf
+}
+
+function customize_xdg_settings {
+	echo "ALL ALL=NOPASSWD: /bin/xdg-settings" > /etc/sudoers.d/xdg-settings
+}
+
 function customize_xinput {
 	chmod 775 data/xinput_logitech_mouse
 
@@ -586,29 +609,6 @@ function customize_xrandr {
 
 	chmod g-x /bin/xrandr
 	chmod o-x /bin/xrandr
-}
-
-function customize_vi {
-	restore_from_original /etc/virc
-
-	echo "set nofixeol" >> /etc/virc
-	echo "set tabstop=4" >> /etc/virc
-}
-
-function customize_wifi {
-
-	#
-	# https://discussion.fedoraproject.org/t/tip-lower-wifi-latency-by-disabling-wifi-power-management
-	# https://gist.github.com/jcberthon/ea8cfe278998968ba7c5a95344bc8b55
-	# https://linustechtips.com/topic/1428381-kubuntu-keep-log-me-off-my-wifi
-	#
-
-	echo "[connection]" > /etc/NetworkManager/conf.d/wifi-powersave-off.conf
-	echo "wifi.powersave=2" >> /etc/NetworkManager/conf.d/wifi-powersave-off.conf
-}
-
-function customize_xdg_settings {
-	echo "ALL ALL=NOPASSWD: /bin/xdg-settings" > /etc/sudoers.d/xdg-settings
 }
 
 function disable_firewall {
@@ -1091,11 +1091,11 @@ customize_ssh
 customize_sysctl
 customize_systemd_udev_settle
 customize_time_zone
+customize_vi
+customize_wifi
 customize_xdg_settings
 customize_xinput
 customize_xrandr
-customize_vi
-customize_wifi
 disable_firewall
 disable_selinux
 install_autokey
