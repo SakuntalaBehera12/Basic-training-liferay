@@ -8,12 +8,12 @@ source ../_common.sh
 # https://forum.sublimetext.com/t/fedora-25-sublime-text-3-install/24911/2
 #
 
-rm -fr /home/me/.config/sublime-text
+rm -fr /home/me/.config/sublime-text/*
 rm -fr /opt/sublime_text
 
-download https://download.sublimetext.com/sublime_text_build_4143_x64.tar.xz
+download https://download.sublimetext.com/sublime_text_build_4152_x64.tar.xz
 
-tar fx ${SEEDER_CACHE_DIR}/sublime_text_build_4143_x64.tar.xz -C /opt
+tar fx ${SEEDER_CACHE_DIR}/sublime_text_build_4152_x64.tar.xz -C /opt
 
 #
 # Add desktop shortcut.
