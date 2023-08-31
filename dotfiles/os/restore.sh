@@ -565,7 +565,9 @@ function customize_wifi {
 }
 
 function customize_xdg_settings {
-	echo "ALL ALL=NOPASSWD: /bin/xdg-settings" > /etc/sudoers.d/xdg-settings
+	#echo "ALL ALL=NOPASSWD: /bin/xdg-settings" > /etc/sudoers.d/xdg-settings
+
+	rm -f /etc/sudoers.d/xdg-settings
 }
 
 function customize_xinput {
