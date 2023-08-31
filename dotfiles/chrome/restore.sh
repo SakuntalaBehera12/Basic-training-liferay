@@ -22,6 +22,8 @@ EOF
 	rpm --import https://dl-ssl.google.com/linux/linux_signing_key.pub
 
 	dnf_install google-chrome-stable
+
+	xdg-settings set default-web-browser google-chrome.desktop
 }
 
 function install_chromium_version {
