@@ -8,7 +8,7 @@ rm -fr /opt/Postman
 
 download https://dl.pstmn.io/download/version/10.17.0/linux64 postman-10.17.0-linux-x64.tar.gz
 
-tar fxz ${SEEDER_CACHE_DIR}/postman-linux-x64.tar.gz -C /opt
+tar fxz ${SEEDER_CACHE_DIR}/postman-10.17.0-linux-x64.tar.gz -C /opt
 
 echo "[Desktop Entry]" > /usr/share/applications/postman.desktop
 echo "Exec=/opt/Postman/Postman" >> /usr/share/applications/postman.desktop
