@@ -21,7 +21,7 @@ function install_acrobat {
 
 	dnf_install libidn1.34
 
-	rpm_install pangox-compat https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/31/Everything/x86_64/os/Packages/p/pangox-compat-0.0.2-15.fc31.i686.rpm
+	rpm_install pangox-compat https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/31/Everything/x86_64/os/Packages/p/pangox-compat-0.0.2-15.fc31.x86_64.rpm
 
 	if ! rpm --query AdobeReader_enu &> /dev/null
 	then
