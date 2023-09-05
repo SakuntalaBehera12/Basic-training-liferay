@@ -8,7 +8,7 @@ source ../_common.sh
 
 rm -fr /opt/smartgit
 
-download https://www.syntevo.com/downloads/smartgit/smartgit-linux-20_1_6.tar.gz
+download https://www.syntevo.com/downloads/smartgit/archive/smartgit-linux-20_1_6.tar.gz
 
 tar fxz ${SEEDER_CACHE_DIR}/smartgit-linux-20_1_6.tar.gz -C /opt
 
