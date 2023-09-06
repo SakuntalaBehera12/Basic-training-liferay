@@ -18,3 +18,10 @@ ${SEEDER_CACHE_DIR}/LiferayWorkspacewithDevStudio-202207131011-linux-x64-install
 	--java_executable /opt/java/zulu8.72.0.17-ca-jdk8.0.382-linux_x64/bin/java \
 	--mode unattended \
 	--productkey dxp
+
+echo "[Desktop Entry]" > /usr/share/applications/liferaydeveloperstudio.desktop
+echo "Exec=/opt/liferay-developer-studio/DeveloperStudio" >> /usr/share/applications/liferaydeveloperstudio.desktop
+echo "Icon=/opt/liferay-developer-studio/icon.xpm" >> /usr/share/applications/liferaydeveloperstudio.desktop
+echo "Name=Liferay Developer Studio" >> /usr/share/applications/liferaydeveloperstudio.desktop
+echo "Terminal=false" >> /usr/share/applications/liferaydeveloperstudio.desktop
+echo "Type=Application" >> /usr/share/applications/liferaydeveloperstudio.desktop
