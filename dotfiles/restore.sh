@@ -60,6 +60,7 @@ function restore_packages {
 		kvm
 		lazygit
 		libreoffice
+		liferaydeveloperstudio
 		#lutris
 		mysql
 		netbeans
