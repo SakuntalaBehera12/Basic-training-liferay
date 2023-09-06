@@ -10,7 +10,7 @@ source ../_common.sh
 
 download https://github.com/liferay/liferay-ide/releases/download/3.9.7-ga8/LiferayWorkspacewithDevStudio-202207131011-linux-x64-installer.run
 
-chmod +x ${SEEDER_CACHE_DIR}/LiferayWorkspacewithDevStudio-202207131011-linux-x64-installer.run
+chmod a+x ${SEEDER_CACHE_DIR}/LiferayWorkspacewithDevStudio-202207131011-linux-x64-installer.run
 
 ${SEEDER_CACHE_DIR}/LiferayWorkspacewithDevStudio-202207131011-linux-x64-installer.run \
 	--clitools 0 \
