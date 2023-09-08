@@ -68,7 +68,7 @@ https://medium.com/daniels-tech-world/how-to-add-custom-keybindings-in-openbox-2
 
 <keybind key="Print">
 	<action name="Execute">
-		<command>flameshot gui</command>
+		<command>env HOME=/home/me/flameshot flameshot gui</command>
 	</action>
 </keybind>
 
