@@ -726,6 +726,12 @@ function install_exfat {
 	dnf_install fuse-exfat
 }
 
+function install_fcitx-cloudpinyin {
+	dnf_install	fcitx-configtool
+
+	dnf_install fcitx-cloudpinyin
+}
+
 function install_fonts {
 
 	#
@@ -1106,6 +1112,7 @@ install_chrony
 install_conky
 install_dnf_automatic
 install_exfat
+install_fcitx-cloudpinyin
 install_fonts
 install_ibus_libpinyin
 install_pavucontrol
