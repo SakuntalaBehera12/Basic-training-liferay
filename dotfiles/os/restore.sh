@@ -771,10 +771,6 @@ function install_fonts {
 	#fc-cache -f
 }
 
-function install_ibus_libpinyin {
-	dnf_install ibus-libpinyin	
-}
-
 function install_pavucontrol {
 	dnf_install pavucontrol
 
@@ -1114,7 +1110,6 @@ install_dnf_automatic
 install_exfat
 install_fcitx-cloudpinyin
 install_fonts
-install_ibus_libpinyin
 install_pavucontrol
 install_pdftk
 install_terminator
