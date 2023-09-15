@@ -11,7 +11,7 @@ download https://dlcdn.apache.org/netbeans/netbeans/19/netbeans-19-bin.zip
 unzip -q ${SEEDER_CACHE_DIR}/netbeans-19-bin.zip -d /opt
 
 echo "[Desktop Entry]" > /usr/share/applications/netbeans.desktop
-echo "Exec=\"/opt/netbeans/bin/netbeans\" %f" >> /usr/share/applications/netbeans.desktop
+echo "Exec=/opt/netbeans/bin/netbeans --jdkhome /opt/java/jdk11 %f" >> /usr/share/applications/netbeans.desktop
 echo "Icon=/opt/netbeans/nb/netbeans.png" >> /usr/share/applications/netbeans.desktop
 echo "Name=NetBeans" >> /usr/share/applications/netbeans.desktop
 echo "Terminal=false" >> /usr/share/applications/netbeans.desktop
