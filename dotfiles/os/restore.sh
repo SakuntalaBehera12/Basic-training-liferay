@@ -727,9 +727,7 @@ function install_exfat {
 }
 
 function install_fcitx_cloudpinyin {
-	dnf_install	fcitx-configtool
-
-	dnf_install fcitx-cloudpinyin
+	dnf_install	fcitx-cloudpinyin fcitx-configtool
 }
 
 function install_fonts {
