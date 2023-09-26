@@ -149,7 +149,7 @@ function main {
 		fi
 	done
 
-	stop_squid
+	#stop_squid
 }
 
 function prepare_seeder_cache {
