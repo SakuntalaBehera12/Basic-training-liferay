@@ -25,7 +25,7 @@ function enable_proxy {
 }
 
 function main {
-	enable_proxy ${@}
+	#enable_proxy ${@}
 
 	chattr -a /home/me/.config
 
@@ -33,7 +33,7 @@ function main {
 
 	chattr +a /home/me/.config
 
-	disable_proxy
+	#disable_proxy
 
 	rm -f /home/me/.bash_history
 	rm -f /root/.bash_history
