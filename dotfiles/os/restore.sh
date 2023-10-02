@@ -747,6 +747,18 @@ function install_fonts {
 	#fc-cache -f
 }
 
+function install_heif {
+
+	#
+	# https://linuxnightly.com/convert-heif-images-to-jpg-or-png-on-linux
+	# https://www.reddit.com/r/Fedora/comments/124jvas/problems_converting_heic_images_fedora_37
+	#
+	# heif-convert IMG_2270.HEIC IMG_2270.jpg
+	#
+
+	dnf_install libheif-freeworld libheif-tools
+}
+
 function install_pavucontrol {
 	dnf_install pavucontrol
 
@@ -1086,6 +1098,7 @@ install_dnf_automatic
 install_exfat
 install_fcitx_cloudpinyin
 install_fonts
+install_heif
 install_pavucontrol
 install_pdftk
 install_terminator
