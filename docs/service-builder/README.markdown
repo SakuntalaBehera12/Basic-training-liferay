@@ -629,7 +629,7 @@
 
 1. Open up ***H7G5FolderLocalService.java*** and ***H7G5FolderLocalServiceImpl.java***.
 
-	Thes files were generated because the attribute ***local-service*** was set to ***true***.
+	These files were generated because the attribute ***local-service*** was set to ***true***.
 
 	The file ***H7G5FolderLocalService.java*** contains the ***@generated*** annotation. This file is always regenerated when you run the ***buildService*** task. Do not modify this file.
 
@@ -637,7 +637,7 @@
 
 1. Open up ***H7G5FolderService.java*** and ***H7G5FolderServiceImpl.java***.
 
-	Thes files were generated because the attribute ***remote-service*** was set to ***true***.
+	These files were generated because the attribute ***remote-service*** was set to ***true***.
 
 	The file ***H7G5FolderService.java*** contains the ***@generated*** annotation. This file is always regenerated when you run the ***buildService*** task. Do not modify this file.
 
