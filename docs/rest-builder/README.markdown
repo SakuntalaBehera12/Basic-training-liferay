@@ -282,7 +282,7 @@ Read about [REST and RPC](https://stackoverflow.com/questions/26830431/web-servi
 
 1. Use GraphQL to query and mutate schemas provided by REST Builder.
 
-	1. Go to http://localhost:8080.
+	1. Go to http://localhost:8080/o/api.
 
 	1. Click on GraphQL on the upper right hand corner.
 
