@@ -1030,9 +1030,9 @@
 
 	1. Type ***osubg*** to quickly open all files in the branch with Sublime.
 
-1. Follow Git Branching Tutorial.
+## Learn Git Branching
 
-	1. Go to https://learngitbranching.js.org/
+1. Follow the tutorial in https://learngitbranching.js.org.
 
 ## SmartGit
 
