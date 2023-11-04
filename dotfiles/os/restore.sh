@@ -859,6 +859,7 @@ function install_xsecurelock {
 
 	#
 	# https://archived.forum.manjaro.org/t/writing-systemd-service-units/60350/40
+	# https://blog.justonepixel.com/geek/2016/05/22/xsecurelock-and-systemd
 	# https://forum.archlabslinux.com/t/how-to-lock-and-suspend-when-lid-closed/2065/30
 	#
 

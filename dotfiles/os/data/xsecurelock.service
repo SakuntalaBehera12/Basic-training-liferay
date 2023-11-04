@@ -6,9 +6,9 @@ Environment=DISPLAY=:0
 ExecStart=/bin/xsecurelock
 ExecStartPost=/bin/sudo /usr/local/bin/swap_caps_and_control
 ExecStartPre=/bin/sudo /usr/local/bin/swap_caps_and_control
-Type=forking
+Type=simple
 User=me
 
 [Unit]
 Before=suspend.target
-Description=Slock
+Description=XSecureLock
