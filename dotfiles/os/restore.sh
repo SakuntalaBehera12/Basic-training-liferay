@@ -706,8 +706,8 @@ function install_exfat {
 
 function install_fcitx5 {
 	dnf_erase fcitx
-	dnf_install fcitx5-chinese-addons
-	dnf_install fcitx5-anthy fcitx5-mozc kasumi
+
+	dnf_install fcitx5-anthy fcitx5-chinese-addons fcitx5-mozc kasumi
 }
 
 function install_fonts {
