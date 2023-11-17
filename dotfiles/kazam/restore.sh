@@ -4,7 +4,7 @@ cd $(dirname "${0}")
 
 source ../_common.sh
 
-pip install kazam
+run_as_me pip install kazam
 
 cat <<EOF > /usr/share/applications/kazam.desktop
 [Desktop Entry]
