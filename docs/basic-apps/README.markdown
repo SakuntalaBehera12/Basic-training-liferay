@@ -116,6 +116,12 @@ Login to the following websites. If you have any problems, contact IT and skip t
 
 	1. Type ***<Alt+F4>*** to quit.
 
+1. Launch Peek.
+
+	1. Use Peek to record your screen as an animated GIF.
+
+	1. Type ***<Alt+F4>*** to quit.
+
 1. Launch Pinta.
 
 	1. Use Pinta for basic image editing.
