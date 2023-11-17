@@ -150,6 +150,10 @@ Login to the following websites. If you have any problems, contact IT and skip t
 
 	1. Install Slack on your phone. Notice that messages that are sent from your phone and from the Slack app on your computer are synchronized.
 
+1. Play with Flameshot, Kazam, Peek, and SimpleScreenRecorder.
+
+	1. You can also launch Flameshot by typing ***<PrtSc>***.
+
 ## Printers
 
 In the future, if you ever need to print a file, use CUPS at http://localhost:631 to connect to a printer.
