@@ -83,6 +83,7 @@ function restore_packages {
 		flameshot
 		javascript
 		jmeter
+		kazam
 		kvm
 		lazygit
 		libreoffice
