@@ -1012,6 +1012,7 @@ function update_packages {
 		p7zip \
 		p7zip-plugins \
 		patch \
+		peek \
 		perl-Digest-SHA \
 		polkit-gnome \
 		python2.7 \
