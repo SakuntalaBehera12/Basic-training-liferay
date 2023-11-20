@@ -116,6 +116,18 @@ Login to the following websites. If you have any problems, contact IT and skip t
 
 	1. Type ***<Alt+F4>*** to quit.
 
+1. Launch Kazam.
+
+	1. Use Kazam to record your screen.
+
+	1. Read https://itsfoss.com/kazam-screen-recorder.
+
+1. Launch Peek.
+
+	1. Use Peek to record your screen as an animated GIF.
+
+	1. Type ***<Alt+F4>*** to quit.
+
 1. Launch Pinta.
 
 	1. Use Pinta for basic image editing.
@@ -137,8 +149,6 @@ Login to the following websites. If you have any problems, contact IT and skip t
 	1. Verify that you are logged into the Slack app and not just the Slack website. The app will not be a Chrome tab.
 
 	1. Install Slack on your phone. Notice that messages that are sent from your phone and from the Slack app on your computer are synchronized.
-
-1. Play with Kazam, Peek, and SimpleScreenRecorder.
 
 ## Printers
 
