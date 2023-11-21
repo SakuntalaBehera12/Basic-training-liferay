@@ -3,6 +3,7 @@
 set -e
 
 PUSH_ME_SSH_FLAGS="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -q"
+SQUID_CONTAINER_NAME="liferay-dotfiles-seeder-squid-2023-11-21"
 
 function authorize_ssh {
 	if [ ! -e ~/.ssh/liferay_seeder.authorized_keys ] &&
@@ -40,15 +41,6 @@ function authorize_ssh {
 		#echo ${root_password}
 
 		bash -c "sshpass -p madeofdust ssh ${PUSH_ME_SSH_FLAGS} ${1}@${2} 'echo \"root:${root_password}\" | chpasswd'"
-	fi
-}
-
-function delete_container {
-	if docker container inspect ${1} > /dev/null 2>&1
-	then
-		echo "Deleting container ${1}."
-
-		docker rm ${1}
 	fi
 }
 
@@ -167,19 +159,28 @@ function start_squid {
 	echo "Starting Squid."
 	echo ""
 
-	delete_container liferay-dotfiles-seeder-squid-0
+	for container_name in $(docker ps --all --format "{{.Names}}")
+	do
+		if [[ ${container_name} == liferay-dotfiles-seeder-squid-* ]] &&
+		   [ ${container_name} != ${SQUID_CONTAINER_NAME} ]
+		then
+			echo "Deleting container ${container_name}."
 
-	if ! docker container inspect liferay-dotfiles-seeder-squid-1 > /dev/null 2>&1
+			docker rm ${container_name} > /dev/null 2>&1
+		fi
+	done
+
+	if ! docker container inspect ${SQUID_CONTAINER_NAME} > /dev/null 2>&1
 	then
+		echo "Creating container ${SQUID_CONTAINER_NAME}."
+
 		docker run \
-		 	--detach \
-			--name liferay-dotfiles-seeder-squid-1 \
+			--detach \
+			--name ${SQUID_CONTAINER_NAME} \
 			--env TZ=UTC \
 			--publish 3128:3128 \
 			--publish 3129:3129 \
-			liferay/squid:5.0.42-20230925155513
-
-		echo ""
+			liferay/squid:5.0.54-20231121042952 > /dev/null 2>&1
 
 		#
 		# Give it time to generate /tmp/seeder.crt
@@ -188,19 +189,30 @@ function start_squid {
 		sleep 3
 	fi
 
-	if [ ! "$(docker ps --filter name=liferay-dotfiles-seeder-squid-1 --quiet)" ]
-	then
-		docker start liferay-dotfiles-seeder-squid-1 > /dev/null 2>&1
-	fi
+	while true
+	do
+		if [ "$(docker ps --filter name=${SQUID_CONTAINER_NAME} --quiet)" ]
+		then
+			echo "Container ${SQUID_CONTAINER_NAME} is up and running."
 
-	docker cp liferay-dotfiles-seeder-squid-1:/etc/squid/seeder.crt /tmp
+			break
+		else
+			echo "Starting container ${SQUID_CONTAINER_NAME}..."
+
+			docker start ${SQUID_CONTAINER_NAME} > /dev/null 2>&1
+
+			sleep 1
+		fi
+	done
+
+	docker cp ${SQUID_CONTAINER_NAME}:/etc/squid/seeder.crt /tmp
 }
 
 function stop_squid {
 	echo ""
 	echo "Stopping Squid."
 
-	docker stop liferay-dotfiles-seeder-squid-1 > /dev/null 2>&1
+	docker stop ${SQUID_CONTAINER_NAME} > /dev/null 2>&1
 
 	rm /tmp/seeder.crt
 }
