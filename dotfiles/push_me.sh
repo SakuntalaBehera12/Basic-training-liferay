@@ -166,7 +166,7 @@ function start_squid {
 		then
 			echo "Deleting container ${container_name}."
 
-			docker rm ${container_name} > /dev/null 2>&1
+			docker rm --force ${container_name} > /dev/null 2>&1
 		fi
 	done
 
