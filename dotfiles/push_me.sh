@@ -91,6 +91,7 @@ function main {
 
 	#--only-os
 	#--os-hostname=ryzen-6900hx-rec-1
+	#--skip-check-liferay-device
 	#--skip-liferay-repos
 	#--skip-sentinelone
 	#--update-repos

@@ -136,7 +136,12 @@ function customize_login {
 	echo "" >> /etc/lxdm/PostLogin
 	echo "/bin/bash -c \"/usr/bin/sudo /usr/local/bin/swap_caps_and_control\"" >> /etc/lxdm/PostLogin
 	echo "/bin/bash -c \"/usr/bin/sudo /usr/local/bin/xrandr_monitor\"" >> /etc/lxdm/PostLogin
-	echo "/bin/bash /usr/local/bin/check_liferay_device" >> /etc/lxdm/PostLogin
+
+	if [[ ${@} != **--skip-check-liferay-device--** ]]
+	then
+		echo "/bin/bash /usr/local/bin/check_liferay_device" >> /etc/lxdm/PostLogin
+	fi
+
 	echo "/bin/bash /usr/local/bin/xinput_logitech_mouse" >> /etc/lxdm/PostLogin
 	echo "/bin/bash /usr/local/bin/xinput_touchpad" >> /etc/lxdm/PostLogin
 	echo "/bin/bash /usr/local/bin/xset_screensaver" >> /etc/lxdm/PostLogin
@@ -1112,4 +1117,4 @@ install_xsecurelock
 remove_unused_icons
 swap_caps_and_control
 
-customize_login
+customize_login ${@}
