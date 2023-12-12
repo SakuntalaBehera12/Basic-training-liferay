@@ -22,3 +22,7 @@ dnf_install \
 	gstreamer1-plugins-good \
 	gstreamer1-plugins-good-extras \
 	gstreamer1-plugins-ugly
+
+#
+# TODO Automate https://ask.libreoffice.org/t/is-it-possible-to-enter-the-presenter-console-in-impress-without-external-monitor/35828
+#
