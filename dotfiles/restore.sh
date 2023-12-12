@@ -67,6 +67,7 @@ function restore_packages {
 		#
 		1password
 		anydesk
+		#benchmarks
 		brave
 		burpsuite
 		chrome
