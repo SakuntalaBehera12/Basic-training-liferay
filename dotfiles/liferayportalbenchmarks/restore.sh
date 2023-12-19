@@ -19,7 +19,13 @@ function customize_sysctl {
 }
 
 function disable_services {
-	systemctl disable auditd.service --now
+
+	#
+	# Fedora 38 fails at disabling auditd. This is a nice to have.
+	#
+
+	#systemctl disable auditd.service --now
+
 	systemctl disable crond.service --now
 	systemctl disable lvm2-monitor.service --now
 	systemctl disable rsyslog.service --now
