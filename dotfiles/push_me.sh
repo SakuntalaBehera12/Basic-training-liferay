@@ -236,7 +236,7 @@ function sync_repository {
 		exit
 	fi
 
-	rsync -a -e "ssh ${PUSH_ME_SSH_FLAGS}" --delete --exclude *.brian.* --exclude *.me.* ${projects_dir}/${2} me@${1}:/home/me/dev/projects
+	rsync --archive --delete --exclude *.brian.* --exclude *.me.* --progress --rsh="ssh ${PUSH_ME_SSH_FLAGS}" ${projects_dir}/${2} me@${1}:/home/me/dev/projects
 
 	write_git_config ${2}
 
