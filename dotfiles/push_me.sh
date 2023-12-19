@@ -121,6 +121,7 @@ function main {
 
 		if [[ ${flags} != **--skip-liferay-repos--** ]]
 		then
+			#sync_repository ${ip} liferay-benchmark-ee
 			sync_repository ${ip} liferay-docker
 			sync_repository ${ip} liferay-learn
 			sync_repository ${ip} liferay-lxc
@@ -128,7 +129,6 @@ function main {
 			sync_repository ${ip} liferay-portal-ee
 			sync_repository ${ip} liferay-qa-portal-legacy-ee
 			sync_repository ${ip} liferay-qa-websites-ee
-			#sync_repository ${ip} liferay-benchmark-ee
 		fi
 
 		scp ${PUSH_ME_SSH_FLAGS} /tmp/seeder.crt me@${ip}:/tmp
