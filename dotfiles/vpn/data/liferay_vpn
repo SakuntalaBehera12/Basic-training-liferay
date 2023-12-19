@@ -3,11 +3,10 @@
 function check_usage {
 	LIFERAY_VPN_ON_OFF=${1}
 	LIFERAY_VPN_LOCATION=${2^^}
-	LIFERAY_VPN_GROUP=${3}
 
 	if [ ! -n "${1}" ] || [ ! -n "${2}" ]
 	then
-		echo "Usage: ${0} <on/off> <airport-code> <vpn-group>"
+		echo "Usage: ${0} <on/off> <airport-code>"
 		echo ""
 		echo "To connect to Budapest:"
 		echo ""
@@ -16,22 +15,6 @@ function check_usage {
 		echo "To disconnect from Budapest:"
 		echo ""
 		echo "    ${0} off BUD"
-		echo ""
-		echo "To connect to Diamond Bar's \"DMZ\" group:"
-		echo ""
-		echo "    ${0} on LAX dmz"
-		echo ""
-		echo "To connect to Diamond Bar's \"employee\" group:"
-		echo ""
-		echo "    ${0} on LAX employee"
-		echo ""
-		echo "To connect to Diamond Bar's \"server-room\" group:"
-		echo ""
-		echo "    ${0} on LAX server-room"
-		echo ""
-		echo "To disconnect from Diamond Bar:"
-		echo ""
-		echo "    ${0} off LAX"
 		echo ""
 		echo "Supported offices are:"
 		echo ""
@@ -43,9 +26,12 @@ function check_usage {
 }
 
 function connect {
-	if [[ "${LIFERAY_VPN_LOCATION}" == "BUD" ]] ||
-	   [[ "${LIFERAY_VPN_LOCATION}" == "NRT" ]]
+	if [[ "${LIFERAY_VPN_LOCATION}" == "NRT" ]]
 	then
+		read_1password_okta_login_item_name
+
+		get_user_credentials
+
 		rm -f /home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn
 
 		op document get "Office - ${LIFERAY_VPN_LOCATION} Employee VPN" --output /home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn --vault "Liferay Employees"
@@ -54,48 +40,28 @@ function connect {
 			echo "${LIFERAY_VPN_USERNAME}"
 			echo "${LIFERAY_VPN_PASSWORD}"
 		) | sudo openvpn3 session-start --config /home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn
-	elif [[ "${LIFERAY_VPN_LOCATION}" == "LAX" ]]
-	then
-		local group_id
-		local group_secret
+	else
+		local config_file="/home/me/.liferay-device/vpn/profile-${LIFERAY_VPN_LOCATION}.ovpn"
 
-		if [[ "${LIFERAY_VPN_GROUP}" == "dmz" ]]
+		if [ ! -e "${config_file}" ]
 		then
-			group_secret=$(op item get "DMZ VPN" --fields label="shared secret" --vault "Office - LA VPN DMZ")
-		elif [[ "${LIFERAY_VPN_GROUP}" == "server-room" ]]
-		then
-			group_secret=$(op item get "Server Room VPN" --fields label="shared secret" --vault "Office - LA VPN Server Room")
-		else
-			LIFERAY_VPN_GROUP=employee
+			echo "${LIFERAY_VPN_LOCATION} VPN configuration does not exist. Please go to https://vpn.${LIFERAY_VPN_LOCATION,,}.liferay.com and download the configuration file."
+			echo ""
+			echo "Please save the file as \"${config_file}\"."
 
-			group_secret=$(op item get "Office - LA Employee VPN" --fields label="shared secret" --vault "Liferay Employees")
+			exit 1
 		fi
 
-		(
-			echo "group-${LIFERAY_VPN_GROUP}"
-			echo "${group_secret}"
-			echo "${LIFERAY_VPN_USERNAME}" | sed -e s/@liferay.com//
-			echo "${LIFERAY_VPN_PASSWORD}"
-		) | sudo vpnc /home/me/.liferay-device/vpn/LAX
-	else
-		echo "${LIFERAY_VPN_LOCATION} VPN is not supported."
-
-		exit 2
+		openvpn3 session-start --config "${config_file}"
 	fi
 }
 
 function disconnect {
-	if [[ "${LIFERAY_VPN_LOCATION}" == "BUD" ]] ||
-	   [[ "${LIFERAY_VPN_LOCATION}" == "NRT" ]]
+	if [[ "${LIFERAY_VPN_LOCATION}" == "NRT" ]]
 	then
 		sudo openvpn3 session-manage --config /home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn --disconnect
-	elif [[ "${LIFERAY_VPN_LOCATION}" == "LAX" ]]
-	then
-		sudo vpnc-disconnect
 	else
-		echo "${LIFERAY_VPN_LOCATION} VPN is not supported."
-
-		exit 2
+		openvpn3 session-manage --disconnect --config "/home/me/.liferay-device/vpn/profile-${LIFERAY_VPN_LOCATION}.ovpn"
 	fi
 }
 
@@ -109,10 +75,6 @@ function main {
 
 	if [[ "${LIFERAY_VPN_ON_OFF}" == "on" ]]
 	then
-		read_1password_okta_login_item_name
-
-		get_user_credentials
-
 		connect
 	else
 		disconnect
