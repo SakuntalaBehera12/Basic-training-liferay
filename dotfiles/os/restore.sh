@@ -602,9 +602,7 @@ function disable_firewall {
 	# https://serverfault.com/questions/429991/how-to-solve-nt-status-host-unreachable-in-centos-when-connecting-to-windows-f
 	#
 
-	systemctl stop firewalld
-
-	systemctl disable firewalld
+	systemctl disable firewalld --now
 }
 
 function disable_selinux {
@@ -855,9 +853,7 @@ function install_ulauncher {
 function install_xsecurelock {
 	if [ -e /etc/systemd/system/slock.service ]
 	then
-		systemctl stop slock.service
-
-		systemctl disable slock.service
+		systemctl disable slock.service --now
 
 		rm /etc/systemd/system/slock.service
 	fi
