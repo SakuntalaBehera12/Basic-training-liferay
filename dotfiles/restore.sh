@@ -67,7 +67,6 @@ function restore_packages {
 		#
 		1password
 		anydesk
-		benchmarks
 		brave
 		burpsuite
 		chrome
@@ -89,6 +88,7 @@ function restore_packages {
 		lazygit
 		libreoffice
 		liferaydeveloperstudio
+		liferayportalbenchmarks
 		#lutris
 		mysql
 		netbeans
