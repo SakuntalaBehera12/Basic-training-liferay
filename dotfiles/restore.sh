@@ -88,7 +88,6 @@ function restore_packages {
 		lazygit
 		libreoffice
 		liferaydeveloperstudio
-		liferayportalbenchmarks
 		#lutris
 		mysql
 		netbeans
@@ -103,6 +102,8 @@ function restore_packages {
 		vscode
 		yq
 		zoom
+		#
+		liferayportalbenchmarks
 		#
 		sentinelone
 	)
