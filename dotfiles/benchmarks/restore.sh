@@ -14,12 +14,15 @@ function disable_services {
 
 function install_ifstat {
 
-	# Fedora bundles ifstat(8): https://man7.org/linux/man-pages/man8/ifstat.8.html
-	# We need ifstat(1): https://linux.die.net/man/1/ifstat
+	#
+	# Fedora installs https://man7.org/linux/man-pages/man8/ifstat.8.html
+	#
 
 	dnf_install ifstat
 
-	# Create symbolic link for ifstat(1) just in case /usr/bin/ifstat does not take precedence
+	#
+	# We need https://linux.die.net/man/1/ifstat
+	#
 
 	ln -fs /usr/bin/ifstat /usr/bin/ifstat1
 }
@@ -31,16 +34,22 @@ function install_jsch {
 }
 
 function install_portal_server {
+
+	#
+	# JVM flags "-XX:+UseLargePages -XX:LargePageSizeInBytes=2m" requires the OS
+	# to also set "vm.nr_hugepages"
+	#
+
 	echo "vm.nr_hugepages = 16384" >> /etc/sysctl.conf
 
 	sysctl -p
 
-	APR_VERSION=1.7.4
 	APR_UTIL_VERSION=1.6.3
+	APR_VERSION=1.7.4
 	TOMCAT_NATIVE_VERSION=1.2.39
 
-	download https://dlcdn.apache.org//apr/apr-${APR_VERSION}.tar.gz
-	download https://dlcdn.apache.org//apr/apr-util-${APR_UTIL_VERSION}.tar.gz
+	download https://dlcdn.apache.org/apr/apr-${APR_VERSION}.tar.gz
+	download https://dlcdn.apache.org/apr/apr-util-${APR_UTIL_VERSION}.tar.gz
 	download https://dlcdn.apache.org/tomcat/tomcat-connectors/native/${TOMCAT_NATIVE_VERSION}/source/tomcat-native-${TOMCAT_NATIVE_VERSION}-src.tar.gz
 
 	dnf_install gcc expat-devel
