@@ -4,6 +4,20 @@ cd $(dirname "${0}")
 
 source ../_common.sh
 
+function customize_sysctl {
+	echo "net.ipv4.tcp_fin_timeout=5" > /etc/sysctl.d/liferay-portal-benchmarks.conf
+	echo "net.ipv4.tcp_syn_retries=50" >> /etc/sysctl.d/liferay-portal-benchmarks.conf
+	echo "net.ipv4.tcp_syncookies=0" >> /etc/sysctl.d/liferay-portal-benchmarks.conf
+	echo "net.ipv4.tcp_tw_recycle=1" >> /etc/sysctl.d/liferay-portal-benchmarks.conf
+	echo "net.ipv4.tcp_tw_reuse=1" >> /etc/sysctl.d/liferay-portal-benchmarks.conf
+	echo "net.ipv6.conf.all.disable_ipv6=1" >> /etc/sysctl.d/liferay-portal-benchmarks.conf
+	echo "net.ipv6.conf.default.disable_ipv6=1" >> /etc/sysctl.d/liferay-portal-benchmarks.conf
+	echo "vm.max_map_count=262144" >> /etc/sysctl.d/liferay-portal-benchmarks.conf
+	echo "vm.swappiness=0" >> /etc/sysctl.d/liferay-portal-benchmarks.conf
+
+	sysctl --system
+}
+
 function disable_services {
 	systemctl disable auditd.service --now
 	systemctl disable crond.service --now
@@ -33,7 +47,8 @@ function install_jsch {
 	cp ${SEEDER_CACHE_DIR}/jsch-0.1.55.jar /opt/java/ant/lib/jsch-0.1.55.jar
 }
 
-function install_portal_server {
+function install_tomcat_apr {
+	dnf_install expat-devel gcc
 
 	#
 	# JVM flags "-XX:+UseLargePages -XX:LargePageSizeInBytes=2m" requires the OS
@@ -44,54 +59,79 @@ function install_portal_server {
 
 	sysctl -p
 
-	local apr_util_version=1.6.3
+	#
+	# APR
+	#
+
 	local apr_version=1.7.4
-	local tomcat_native_version=1.2.39
 
 	download https://dlcdn.apache.org/apr/apr-${apr_version}.tar.gz
-	download https://dlcdn.apache.org/apr/apr-util-${apr_util_version}.tar.gz
-	download https://dlcdn.apache.org/tomcat/tomcat-connectors/native/${tomcat_native_version}/source/tomcat-native-${tomcat_native_version}-src.tar.gz
-
-	dnf_install gcc expat-devel
 
 	tar fxz ${SEEDER_CACHE_DIR}/apr-${apr_version}.tar.gz -C data --no-same-owner
+
 	cd data/apr-${apr_version} || exit
+
 	./configure --quiet
-	make --quiet
-	make install --quiet
-	cd ../..
 
-	tar fxz ${SEEDER_CACHE_DIR}/apr-util-${apr_util_version}.tar.gz -C data --no-same-owner
-	cd data/apr-util-${apr_util_version} || exit
-	./configure --quiet --with-apr=/usr/local/apr
 	make --quiet
-	make install --quiet
-	cd ../..
 
-	tar fxz ${SEEDER_CACHE_DIR}/tomcat-native-${tomcat_native_version}-src.tar.gz -C data --no-same-owner
-	cd data/tomcat-native-${tomcat_native_version}-src/native || exit
-	./configure --quiet --with-apr=/usr/local/apr --with-java-home=/opt/java/jdk
-	make --quiet
 	make install --quiet
-	cd ../../..
+
+	cd ../..
 
 	rm -fr data/apr-${apr_version}
+
+	#
+	# APR util
+	#
+
+	local apr_util_version=1.6.3
+
+	download https://dlcdn.apache.org/apr/apr-util-${apr_util_version}.tar.gz
+
+	tar fxz ${SEEDER_CACHE_DIR}/apr-util-${apr_util_version}.tar.gz -C data --no-same-owner
+
+	cd data/apr-util-${apr_util_version} || exit
+
+	./configure --quiet --with-apr=/usr/local/apr
+
+	make --quiet
+
+	make install --quiet
+
+	cd ../..
+
 	rm -fr data/apr-util-${apr_util_version}
+
+	#
+	# Tomcat
+	#
+
+	local tomcat_native_version=1.2.39
+
+	download https://dlcdn.apache.org/tomcat/tomcat-connectors/native/${tomcat_native_version}/source/tomcat-native-${tomcat_native_version}-src.tar.gz
+
+	tar fxz ${SEEDER_CACHE_DIR}/tomcat-native-${tomcat_native_version}-src.tar.gz -C data --no-same-owner
+
+	cd data/tomcat-native-${tomcat_native_version}-src/native || exit
+
+	./configure --quiet --with-apr=/usr/local/apr --with-java-home=/opt/java/jdk
+
+	make --quiet
+
+	make install --quiet
+
+	cd ../../..
+
 	rm -fr data/tomcat-native-${tomcat_native_version}-src
-
-	echo "export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/apr/lib" >> /home/me/.bash_profile
-}
-
-function install_sysctl {
-	cp data/sysctl.conf /etc/sysctl.d/benchmark.conf
-
-	sysctl --system
 }
 
 function install_visualvm {
 	rm -fr /opt/java/visualvm*
 
-	# Currently only 1.4.4 is supported, so hardcode it
+	#
+	# Only 1.4.4 is supported
+	#
 
 	download https://github.com/oracle/visualvm/releases/download/1.4.4/visualvm_144.zip
 
@@ -103,18 +143,18 @@ function install_x11vnc {
 
 	chattr -i /home/me/.config/openbox/autostart.sh
 
-	echo "x11vnc -forever -bg -noxrecord -passwd liferay -shared -threads -noxdamage -skip_lockkeys -repeat" >> /home/me/.config/openbox/autostart.sh
+	echo "x11vnc -bg -forever -noxdamage -noxrecord -passwd liferay -repeat -shared -skip_lockkeys -threads" >> /home/me/.config/openbox/autostart.sh
 
 	chattr +i /home/me/.config/openbox/autostart.sh
 }
 
 function install_yourkit {
+	rm -fr /opt/java/YourKit-JavaProfiler*
+	rm -f /opt/java/yjp
+
 	local yourkit_version=2023.5
 
 	local yourkit_zip_version=${yourkit_version}-b231
-
-	rm -f /opt/java/yjp
-	rm -fr /opt/java/YourKit-JavaProfiler*
 
 	download https://archive.yourkit.com/yjp/${yourkit_version}/YourKit-JavaProfiler-${yourkit_zip_version}.zip
 
@@ -123,11 +163,11 @@ function install_yourkit {
 	ln -fs /opt/java/YourKit-JavaProfiler-${yourkit_zip_version} /opt/java/yjp
 }
 
+customize_sysctl
 #disable_services
 install_ifstat
 install_jsch
-#install_portal_server
-install_sysctl
+#install_tomcat_apr
 install_visualvm
 install_x11vnc
 install_yourkit

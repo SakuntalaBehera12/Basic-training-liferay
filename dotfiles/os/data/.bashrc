@@ -90,6 +90,8 @@ function customize_path {
 		export JAVA_HOME="/opt/java/jdk"
 	fi
 
+	export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/usr/local/apr/lib"
+
 	export LINUX_WITH_BTRFS=true
 
 	export NPM_CONFIG_PREFIX=~/.npm-global
