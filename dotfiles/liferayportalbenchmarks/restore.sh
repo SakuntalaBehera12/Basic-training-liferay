@@ -164,7 +164,7 @@ function install_yourkit {
 }
 
 function main {
-	if [[ ${@} == **--benchmarks--** ]]
+	if [[ ${@} == **--liferay-portal-benchmarks--** ]]
 	then
 		customize_sysctl
 		install_ifstat
@@ -174,7 +174,7 @@ function main {
 		install_yourkit
 	fi
 
-	if [[ ${@} == **--benchmarks-portal-server--** ]]
+	if [[ ${@} == **--liferay-portal-benchmarks-portal-server--** ]]
 	then
 		disable_services
 		install_tomcat_apr
