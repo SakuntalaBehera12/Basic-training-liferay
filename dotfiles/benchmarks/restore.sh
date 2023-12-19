@@ -163,11 +163,22 @@ function install_yourkit {
 	ln -fs /opt/java/YourKit-JavaProfiler-${yourkit_zip_version} /opt/java/yjp
 }
 
-customize_sysctl
-#disable_services
-install_ifstat
-install_jsch
-#install_tomcat_apr
-install_visualvm
-install_x11vnc
-install_yourkit
+function main {
+	if [[ ${@} == **--benchmarks--** ]]
+	then
+		customize_sysctl
+		install_ifstat
+		install_jsch
+		install_visualvm
+		install_x11vnc
+		install_yourkit
+	fi
+
+	if [[ ${@} == **--benchmarks-portal-server--** ]]
+	then
+		disable_services
+		install_tomcat_apr
+	fi
+}
+
+main ${@}
