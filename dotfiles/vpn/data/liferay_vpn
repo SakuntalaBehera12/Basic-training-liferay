@@ -3,6 +3,7 @@
 function check_usage {
 	LIFERAY_VPN_ON_OFF=${1}
 	LIFERAY_VPN_LOCATION=${2^^}
+	LIFERAY_VPN_CONFIG_FILE="/home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn"
 
 	if [ ! -n "${1}" ] || [ ! -n "${2}" ]
 	then
@@ -32,37 +33,30 @@ function connect {
 
 		get_user_credentials
 
-		rm -f /home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn
+		rm -f "${LIFERAY_VPN_CONFIG_FILE}"
 
-		op document get "Office - ${LIFERAY_VPN_LOCATION} Employee VPN" --output /home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn --vault "Liferay Employees"
+		op document get "Office - ${LIFERAY_VPN_LOCATION} Employee VPN" --output "${LIFERAY_VPN_CONFIG_FILE}" --vault "Liferay Employees"
 
 		(
 			echo "${LIFERAY_VPN_USERNAME}"
 			echo "${LIFERAY_VPN_PASSWORD}"
-		) | sudo openvpn3 session-start --config /home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn
+		) | sudo openvpn3 session-start --config "${LIFERAY_VPN_CONFIG_FILE}"
 	else
-		local config_file="/home/me/.liferay-device/vpn/profile-${LIFERAY_VPN_LOCATION}.ovpn"
-
-		if [ ! -e "${config_file}" ]
+		if [ ! -e "${LIFERAY_VPN_CONFIG_FILE}" ]
 		then
 			echo "${LIFERAY_VPN_LOCATION} VPN configuration does not exist. Please go to https://vpn.${LIFERAY_VPN_LOCATION,,}.liferay.com and download the configuration file."
 			echo ""
-			echo "Please save the file as \"${config_file}\"."
+			echo "Please save the file as \"${LIFERAY_VPN_CONFIG_FILE}\"."
 
 			exit 1
 		fi
 
-		openvpn3 session-start --config "${config_file}"
+		openvpn3 session-start --config "${LIFERAY_VPN_CONFIG_FILE}"
 	fi
 }
 
 function disconnect {
-	if [[ "${LIFERAY_VPN_LOCATION}" == "NRT" ]]
-	then
-		sudo openvpn3 session-manage --config /home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn --disconnect
-	else
-		openvpn3 session-manage --disconnect --config "/home/me/.liferay-device/vpn/profile-${LIFERAY_VPN_LOCATION}.ovpn"
-	fi
+		openvpn3 session-manage --config "${LIFERAY_VPN_CONFIG_FILE}" --disconnect
 }
 
 function get_user_credentials {
