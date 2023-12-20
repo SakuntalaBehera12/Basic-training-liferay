@@ -43,7 +43,13 @@ function connect {
 	else
 		if [ ! -e "${LIFERAY_VPN_CONFIG_FILE}" ]
 		then
-			echo "${LIFERAY_VPN_LOCATION} does not exist. Go to https://vpn.${LIFERAY_VPN_LOCATION,,}.liferay.com and save the configuration file as \"${LIFERAY_VPN_CONFIG_FILE}\"."
+			echo "${LIFERAY_VPN_CONFIG_FILE} does not exist."
+			echo ""
+			echo "Go to https://vpn.${LIFERAY_VPN_LOCATION,,}.liferay.com."
+			echo ""
+			echo "Sign in via SAML."
+			echo ""
+			echo "Download your user locked profile and save it as as ${LIFERAY_VPN_CONFIG_FILE}."
 
 			exit 1
 		fi
