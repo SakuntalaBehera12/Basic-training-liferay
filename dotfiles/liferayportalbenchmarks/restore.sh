@@ -142,6 +142,79 @@ function install_visualvm {
 	download https://github.com/oracle/visualvm/releases/download/1.4.4/visualvm_144.zip
 
 	unzip -q ${SEEDER_CACHE_DIR}/visualvm_144.zip -d /opt/java
+
+	#
+	# Accept VisualVM license
+	#
+
+	local visualvm_conf_path=/home/me/.visualvm/1.4
+
+	rm -fr ${visualvm_conf_path}
+
+	mkdir --parent ${visualvm_conf_path}/var
+
+	touch ${visualvm_conf_path}/var/license_accepted
+
+	#
+	# VisualGC plugin
+	#
+
+	download https://github.com/visualvm/visualvm.src/releases/download/1.4/com-sun-tools-visualvm-modules-visualgc.nbm
+
+	mkdir --parent data/visualgc
+
+	unzip -q ${SEEDER_CACHE_DIR}/com-sun-tools-visualvm-modules-visualgc.nbm -d data/visualgc
+
+	/opt/java/jdk/bin/unpack200 --remove-pack-file data/visualgc/netbeans/modules/com-sun-tools-visualvm-modules-visualgc.jar.pack.gz data/visualgc/netbeans/modules/com-sun-tools-visualvm-modules-visualgc.jar
+	/opt/java/jdk/bin/unpack200 --remove-pack-file data/visualgc/netbeans/modules/ext/jvmstat_graph.jar.pack.gz data/visualgc/netbeans/modules/ext/jvmstat_graph.jar
+	/opt/java/jdk/bin/unpack200 --remove-pack-file data/visualgc/netbeans/modules/ext/jvmstat_util.jar.pack.gz data/visualgc/netbeans/modules/ext/jvmstat_util.jar
+	/opt/java/jdk/bin/unpack200 --remove-pack-file data/visualgc/netbeans/modules/ext/visualgc.jar.pack.gz data/visualgc/netbeans/modules/ext/visualgc.jar
+
+	cp -fr data/visualgc/netbeans/config ${visualvm_conf_path}
+	cp -fr data/visualgc/netbeans/modules ${visualvm_conf_path}
+
+	rm -fr data/visualgc
+
+	#
+	# VisualVM-Image-Capturer plugin
+	#
+
+	mkdir --parent data/visualvm-image-capturer
+
+	unzip -q /home/me/dev/projects/liferay-benchmark-ee/visualvm-image-capturer/build/com-liferay-portal-benchmark.nbm -d data/visualvm-image-capturer
+
+	/opt/java/jdk/bin/unpack200 --remove-pack-file data/visualvm-image-capturer/netbeans/modules/com-liferay-portal-benchmark.jar.pack.gz data/visualvm-image-capturer/netbeans/modules/com-liferay-portal-benchmark.jar
+
+	cp -fr data/visualvm-image-capturer/netbeans/config ${visualvm_conf_path}
+	cp -fr data/visualvm-image-capturer/netbeans/modules ${visualvm_conf_path}
+
+	rm -fr data/visualvm-image-capturer
+
+	mkdir --parent ${visualvm_conf_path}/config/Preferences/org/netbeans/modules/autoupdate
+
+	echo "plugin_manager_accepted_license_ids=6786FEF5,AD9FBBC9" > ${visualvm_conf_path}/config/Preferences/org/netbeans/modules/autoupdate/ui.properties
+
+	#
+	# Remote connection
+	#
+
+	local hostname=192.168.150.10 # TODO: this host should be provided via commandline
+
+	mkdir --parent ${visualvm_conf_path}/repository/hosts
+
+	echo "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>" > ${visualvm_conf_path}/repository/hosts/${hostname}.properties
+	echo "<!DOCTYPE properties SYSTEM \"http://java.sun.com/dtd/properties.dtd\">" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
+	echo "<properties>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
+	echo "<entry key=\"prop_preferred_position\">2147483646</entry>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
+	echo "<entry key=\"snapshot_version\">1.0</entry>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
+	echo "<entry key=\"prop_jstatd_refresh.0\">3.0</entry>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
+	echo "<entry key=\"prop_jstatd_port.0\">2002</entry>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
+	echo "<entry key=\"prop_hostname\">${hostname}</entry>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
+	echo "<entry key=\"prop_name\">${hostname}</entry>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
+	echo "<entry key=\"prop_relative_position\">0</entry>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
+	echo "</properties>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
+
+	chown --recursive me:me ${visualvm_conf_path}
 }
 
 function install_x11vnc {
@@ -169,6 +242,56 @@ function install_yourkit {
 	ln -fs /opt/java/YourKit-JavaProfiler-${yourkit_zip_version} /opt/java/yjp
 }
 
+function setup_mysql {
+	local mysql_conf_path=/home/me/mysql_conf
+
+	local mysql_container_name=mysql_database
+
+	run_as_me rm -rf ${mysql_conf_path}
+
+	run_as_me mkdir ${mysql_conf_path}
+
+	run_as_me docker rm -f ${mysql_container_name}
+
+	run_as_me docker run --name ${mysql_container_name} -d -v ${mysql_conf_path}:/etc/mysql/conf.d -e MYSQL_ROOT_PASSWORD=liferay -p 3306:3306 mysql:8.0.35
+
+	#
+	# Conventional user for liferay-benchmark-ee to execute mysql commandline tools
+	#
+
+	run_as_me mysql -uroot -pliferay -e "create user 'me'@'%' identified by '';"
+	run_as_me mysql -uroot -pliferay -e "alter user 'me'@'%' password expire never;"
+	run_as_me mysql -uroot -pliferay -e "grant all privileges on *.* to 'me'@'%';"
+
+	#
+	# Conventional user for liferay-benchmark-ee/portal/presets/common/webapps/ROOT/WEB-INF/classes/portal-ext.properties
+	#
+
+	run_as_me mysql -uroot -pliferay -e "create user 'liferay'@'%' identified by 'liferay';"
+	run_as_me mysql -uroot -pliferay -e "alter user 'liferay'@'%' password expire never;"
+	run_as_me mysql -uroot -pliferay -e "grant all privileges on *.* to 'liferay'@'%';"
+
+	#
+	# MySQL configuration for benchmark
+	#
+
+	run_as_me echo "[mysqld]" > ${mysql_conf_path}/my.cnf
+	run_as_me echo "bind-address = 0.0.0.0" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "skip-external-locking" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "back_log = 100" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "max_connections = 1000" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "table_open_cache = 2048" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "max_allowed_packet = 1024M" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "sort_buffer_size = 8M" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "join_buffer_size = 8M" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "thread_stack = 128K" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "innodb_buffer_pool_size = 16G" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "innodb_stats_persistent = 0" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "explicit_defaults_for_timestamp=TRUE" >> ${mysql_conf_path}/my.cnf
+
+	run_as_me docker restart ${mysql_container_name}
+}
+
 function main {
 	if [[ ${@} == **--liferay-portal-benchmarks--** ]]
 	then
@@ -184,6 +307,11 @@ function main {
 	then
 		disable_services
 		install_tomcat_apr
+	fi
+
+	if [[ ${@} == **--liferay-portal-benchmarks-database-server--** ]]
+	then
+		setup_mysql
 	fi
 }
 
