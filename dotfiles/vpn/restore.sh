@@ -20,6 +20,8 @@ function install_liferay_vpn {
 	cp data/liferay_vpn /usr/local/bin
 
 	run_as_me mkdir -p /home/me/.liferay-device/vpn
+
+	rm -f /home/me/.liferay-device/vpn/LAX.conf
 }
 
 function install_openvpn {
