@@ -3,7 +3,6 @@
 function check_usage {
 	LIFERAY_VPN_ON_OFF=${1}
 	LIFERAY_VPN_LOCATION=${2^^}
-	LIFERAY_VPN_CONFIG_FILE="/home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn"
 
 	if [ ! -n "${1}" ] || [ ! -n "${2}" ]
 	then
@@ -66,6 +65,8 @@ function get_user_credentials {
 
 function main {
 	check_usage "${@}"
+
+	LIFERAY_VPN_CONFIG_FILE="/home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn"
 
 	if [[ "${LIFERAY_VPN_ON_OFF}" == "on" ]]
 	then
