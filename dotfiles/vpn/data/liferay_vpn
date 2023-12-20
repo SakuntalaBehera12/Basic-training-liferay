@@ -43,9 +43,7 @@ function connect {
 	else
 		if [ ! -e "${LIFERAY_VPN_CONFIG_FILE}" ]
 		then
-			echo "${LIFERAY_VPN_LOCATION} VPN configuration does not exist. Please go to https://vpn.${LIFERAY_VPN_LOCATION,,}.liferay.com and download the configuration file."
-			echo ""
-			echo "Please save the file as \"${LIFERAY_VPN_CONFIG_FILE}\"."
+			echo "${LIFERAY_VPN_LOCATION} does not exist. Go to https://vpn.${LIFERAY_VPN_LOCATION,,}.liferay.com and save the configuration file as \"${LIFERAY_VPN_CONFIG_FILE}\"."
 
 			exit 1
 		fi
