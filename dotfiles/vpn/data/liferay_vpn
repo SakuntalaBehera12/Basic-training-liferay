@@ -55,7 +55,7 @@ function connect {
 }
 
 function disconnect {
-		openvpn3 session-manage --config "${LIFERAY_VPN_CONFIG_FILE}" --disconnect
+	openvpn3 session-manage --config "${LIFERAY_VPN_CONFIG_FILE}" --disconnect
 }
 
 function get_user_credentials {
