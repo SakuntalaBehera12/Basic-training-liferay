@@ -185,7 +185,7 @@ function start_squid {
 			liferay/squid:5.0.54-20231121042952 > /dev/null 2>&1
 
 		#
-		# Give it time to generate /tmp/seeder.crt
+		# Wait for /tmp/seeder.crt to generate.
 		#
 
 		sleep 3

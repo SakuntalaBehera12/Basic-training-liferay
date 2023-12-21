@@ -54,57 +54,63 @@ function install_jsch {
 }
 
 function install_mysql {
-	local mysql_conf_path=/home/me/mysql_conf
+	local mysql_conf_dir=/home/me/.liferay-device/mysql
 
-	local mysql_container_name=mysql_database
+	run_as_me rm -fr ${mysql_conf_dir}
 
-	run_as_me rm -rf ${mysql_conf_path}
+	run_as_me mkdir ${mysql_conf_dir}
 
-	run_as_me mkdir ${mysql_conf_path}
+	local mysql_container_name=liferay-portal-benchmarks-mysql
 
 	run_as_me docker rm -f ${mysql_container_name}
 
-	run_as_me docker run --name ${mysql_container_name} -d -v ${mysql_conf_path}:/etc/mysql/conf.d -e MYSQL_ROOT_PASSWORD=liferay -p 3306:3306 mysql:8.0.35
+	run_as_me docker run \
+		--detach \
+		--env MYSQL_ROOT_PASSWORD=liferay \
+		--name ${mysql_container_name} \
+		--publish 3306:3306 \
+		--volume ${mysql_conf_dir}:/etc/mysql/conf.d \
+		mysql:8.0.35
 
 	#
-	# Wait a while for MySQL to fully startup. As soon as Docker starts the contianer, the port 3306 on the host system is listened, but the MySQL process in the container is still in its startup progress
+	# Wait for MySQL to start up.
 	#
 
 	sleep 15
 
 	#
-	# Conventional user for liferay-benchmark-ee to execute mysql commandline tools
+	# Add users.
 	#
 
-	run_as_me mysql -uroot -pliferay -e "create user 'me'@'%' identified by '';"
-	run_as_me mysql -uroot -pliferay -e "alter user 'me'@'%' password expire never;"
-	run_as_me mysql -uroot -pliferay -e "grant all privileges on *.* to 'me'@'%';"
+	run_as_me mysql -e "create user 'me'@'%' identified by '';" -pliferay -uroot
+	run_as_me mysql -e "alter user 'me'@'%' password expire never;" -pliferay -uroot
+	run_as_me mysql -e "grant all privileges on *.* to 'me'@'%';" -pliferay -uroot
+
+	run_as_me mysql -e "create user 'liferay'@'%' identified by 'liferay';" -pliferay -uroot
+	run_as_me mysql -e "alter user 'liferay'@'%' password expire never;" -pliferay -uroot
+	run_as_me mysql -e "grant all privileges on *.* to 'liferay'@'%';" -pliferay -uroot
 
 	#
-	# Conventional user for liferay-benchmark-ee/portal/presets/common/webapps/ROOT/WEB-INF/classes/portal-ext.properties
+	# my.cnf
 	#
 
-	run_as_me mysql -uroot -pliferay -e "create user 'liferay'@'%' identified by 'liferay';"
-	run_as_me mysql -uroot -pliferay -e "alter user 'liferay'@'%' password expire never;"
-	run_as_me mysql -uroot -pliferay -e "grant all privileges on *.* to 'liferay'@'%';"
+	run_as_me echo "[mysqld]" > ${mysql_conf_dir}/my.cnf
+	run_as_me echo "back_log=100" >> ${mysql_conf_dir}/my.cnf
+	run_as_me echo "bind-address=0.0.0.0" >> ${mysql_conf_dir}/my.cnf
+	run_as_me echo "explicit_defaults_for_timestamp=TRUE" >> ${mysql_conf_dir}/my.cnf
+	run_as_me echo "innodb_buffer_pool_size=16G" >> ${mysql_conf_dir}/my.cnf
+	run_as_me echo "innodb_stats_persistent=0" >> ${mysql_conf_dir}/my.cnf
+	run_as_me echo "join_buffer_size=8M" >> ${mysql_conf_dir}/my.cnf
+	run_as_me echo "max_allowed_packet=1024M" >> ${mysql_conf_dir}/my.cnf
+	run_as_me echo "max_connections=1000" >> ${mysql_conf_dir}/my.cnf
+	run_as_me echo "skip-external-locking" >> ${mysql_conf_dir}/my.cnf
+	run_as_me echo "sort_buffer_size=8M" >> ${mysql_conf_dir}/my.cnf
+	run_as_me echo "table_open_cache=2048" >> ${mysql_conf_dir}/my.cnf
+	run_as_me echo "thread_stack=128K" >> ${mysql_conf_dir}/my.cnf
 
 	#
-	# MySQL configuration for benchmark
+	# Restart Docker image.
 	#
-
-	run_as_me echo "[mysqld]" > ${mysql_conf_path}/my.cnf
-	run_as_me echo "bind-address = 0.0.0.0" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "skip-external-locking" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "back_log = 100" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "max_connections = 1000" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "table_open_cache = 2048" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "max_allowed_packet = 1024M" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "sort_buffer_size = 8M" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "join_buffer_size = 8M" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "thread_stack = 128K" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "innodb_buffer_pool_size = 16G" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "innodb_stats_persistent = 0" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "explicit_defaults_for_timestamp=TRUE" >> ${mysql_conf_path}/my.cnf
 
 	run_as_me docker restart ${mysql_container_name}
 }
