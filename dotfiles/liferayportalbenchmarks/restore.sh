@@ -128,7 +128,7 @@ function install_tomcat_apr {
 	# to also set "vm.nr_hugepages"
 	#
 
-	echo "vm.nr_hugepages = 16384" >> /etc/sysctl.conf
+	echo "vm.nr_hugepages=16384" >> /etc/sysctl.conf
 
 	sysctl -p
 
@@ -318,6 +318,10 @@ function main {
 		install_ifstat
 	fi
 
+	#
+	# ./push_me.sh --liferay-portal-benchmarks-console --liferay-portal-benchmarks-console-to-portal-ip=192.168.1.100
+	#
+
 	if [[ ${@} == **--liferay-portal-benchmarks-console--** ]]
 		install_jsch
 		install_x11vnc
@@ -325,10 +329,18 @@ function main {
 		install_yourkit
 	fi
 
+	#
+	# ./push_me.sh --liferay-portal-benchmarks-database
+	#
+
 	if [[ ${@} == **--liferay-portal-benchmarks-database--** ]]
 	then
 		install_mysql
 	fi
+
+	#
+	# ./push_me.sh --liferay-portal-benchmarks-portal
+	#
 
 	if [[ ${@} == **--liferay-portal-benchmarks-portal--** ]]
 	then
