@@ -200,11 +200,12 @@ function install_tomcat_apr {
 }
 
 function install_visualvm {
-	rm -fr /opt/java/visualvm*
 
 	#
 	# Only 1.4.4 is supported.
 	#
+
+	rm -fr /opt/java/visualvm*
 
 	download https://github.com/oracle/visualvm/releases/download/1.4.4/visualvm_144.zip
 
