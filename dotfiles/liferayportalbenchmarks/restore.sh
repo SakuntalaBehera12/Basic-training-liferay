@@ -53,6 +53,62 @@ function install_jsch {
 	cp ${SEEDER_CACHE_DIR}/jsch-0.1.55.jar /opt/java/ant/lib/jsch-0.1.55.jar
 }
 
+function install_mysql {
+	local mysql_conf_path=/home/me/mysql_conf
+
+	local mysql_container_name=mysql_database
+
+	run_as_me rm -rf ${mysql_conf_path}
+
+	run_as_me mkdir ${mysql_conf_path}
+
+	run_as_me docker rm -f ${mysql_container_name}
+
+	run_as_me docker run --name ${mysql_container_name} -d -v ${mysql_conf_path}:/etc/mysql/conf.d -e MYSQL_ROOT_PASSWORD=liferay -p 3306:3306 mysql:8.0.35
+
+	#
+	# Wait a while for MySQL to fully startup. As soon as Docker starts the contianer, the port 3306 on the host system is listened, but the MySQL process in the container is still in its startup progress
+	#
+
+	sleep 15
+
+	#
+	# Conventional user for liferay-benchmark-ee to execute mysql commandline tools
+	#
+
+	run_as_me mysql -uroot -pliferay -e "create user 'me'@'%' identified by '';"
+	run_as_me mysql -uroot -pliferay -e "alter user 'me'@'%' password expire never;"
+	run_as_me mysql -uroot -pliferay -e "grant all privileges on *.* to 'me'@'%';"
+
+	#
+	# Conventional user for liferay-benchmark-ee/portal/presets/common/webapps/ROOT/WEB-INF/classes/portal-ext.properties
+	#
+
+	run_as_me mysql -uroot -pliferay -e "create user 'liferay'@'%' identified by 'liferay';"
+	run_as_me mysql -uroot -pliferay -e "alter user 'liferay'@'%' password expire never;"
+	run_as_me mysql -uroot -pliferay -e "grant all privileges on *.* to 'liferay'@'%';"
+
+	#
+	# MySQL configuration for benchmark
+	#
+
+	run_as_me echo "[mysqld]" > ${mysql_conf_path}/my.cnf
+	run_as_me echo "bind-address = 0.0.0.0" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "skip-external-locking" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "back_log = 100" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "max_connections = 1000" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "table_open_cache = 2048" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "max_allowed_packet = 1024M" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "sort_buffer_size = 8M" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "join_buffer_size = 8M" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "thread_stack = 128K" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "innodb_buffer_pool_size = 16G" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "innodb_stats_persistent = 0" >> ${mysql_conf_path}/my.cnf
+	run_as_me echo "explicit_defaults_for_timestamp=TRUE" >> ${mysql_conf_path}/my.cnf
+
+	run_as_me docker restart ${mysql_container_name}
+}
+
 function install_tomcat_apr {
 	dnf_install expat-devel gcc
 
@@ -259,7 +315,7 @@ function main {
 
 	if [[ ${@} == **--liferay-portal-benchmarks-database--** ]]
 	then
-		set_up_mysql
+		install_mysql
 	fi
 
 	if [[ ${@} == **--liferay-portal-benchmarks-portal--** ]]
@@ -268,62 +324,6 @@ function main {
 		install_tomcat_apr
 		install_yourkit
 	fi
-}
-
-function set_up_mysql {
-	local mysql_conf_path=/home/me/mysql_conf
-
-	local mysql_container_name=mysql_database
-
-	run_as_me rm -rf ${mysql_conf_path}
-
-	run_as_me mkdir ${mysql_conf_path}
-
-	run_as_me docker rm -f ${mysql_container_name}
-
-	run_as_me docker run --name ${mysql_container_name} -d -v ${mysql_conf_path}:/etc/mysql/conf.d -e MYSQL_ROOT_PASSWORD=liferay -p 3306:3306 mysql:8.0.35
-
-	#
-	# Wait a while for MySQL to fully startup. As soon as Docker starts the contianer, the port 3306 on the host system is listened, but the MySQL process in the container is still in its startup progress
-	#
-
-	sleep 15
-
-	#
-	# Conventional user for liferay-benchmark-ee to execute mysql commandline tools
-	#
-
-	run_as_me mysql -uroot -pliferay -e "create user 'me'@'%' identified by '';"
-	run_as_me mysql -uroot -pliferay -e "alter user 'me'@'%' password expire never;"
-	run_as_me mysql -uroot -pliferay -e "grant all privileges on *.* to 'me'@'%';"
-
-	#
-	# Conventional user for liferay-benchmark-ee/portal/presets/common/webapps/ROOT/WEB-INF/classes/portal-ext.properties
-	#
-
-	run_as_me mysql -uroot -pliferay -e "create user 'liferay'@'%' identified by 'liferay';"
-	run_as_me mysql -uroot -pliferay -e "alter user 'liferay'@'%' password expire never;"
-	run_as_me mysql -uroot -pliferay -e "grant all privileges on *.* to 'liferay'@'%';"
-
-	#
-	# MySQL configuration for benchmark
-	#
-
-	run_as_me echo "[mysqld]" > ${mysql_conf_path}/my.cnf
-	run_as_me echo "bind-address = 0.0.0.0" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "skip-external-locking" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "back_log = 100" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "max_connections = 1000" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "table_open_cache = 2048" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "max_allowed_packet = 1024M" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "sort_buffer_size = 8M" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "join_buffer_size = 8M" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "thread_stack = 128K" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "innodb_buffer_pool_size = 16G" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "innodb_stats_persistent = 0" >> ${mysql_conf_path}/my.cnf
-	run_as_me echo "explicit_defaults_for_timestamp=TRUE" >> ${mysql_conf_path}/my.cnf
-
-	run_as_me docker restart ${mysql_container_name}
 }
 
 main ${@}
