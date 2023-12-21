@@ -66,10 +66,6 @@ function is_brian {
 }
 
 function main {
-	prepare_seeder_cache
-
-	start_squid
-
 	local flags="--seeder-ip=$(hostname -I | awk '{print $1}')--"
 	local ips=()
 
@@ -83,12 +79,17 @@ function main {
 		fi
 	done
 
+	prepare_seeder_cache
+
+	start_squid ${flags}
+
 	for ip in ${ips[@]}
 	do
 		authorize_ssh me ${ip}
 		authorize_ssh root ${ip}
 	done
 
+	#--do-not-use-squid
 	#--only-os
 	#--os-hostname=ryzen-6900hx-rec-1
 	#--skip-check-liferay-device
@@ -143,7 +144,7 @@ function main {
 		fi
 	done
 
-	stop_squid
+	stop_squid ${flags}
 }
 
 function prepare_seeder_cache {
@@ -157,6 +158,11 @@ function prepare_seeder_cache {
 }
 
 function start_squid {
+	if [[ ${@} == **--do-not-use-squid--** ]]
+	then
+		return
+	fi
+
 	echo ""
 	echo "Starting Squid."
 	echo ""
@@ -211,6 +217,11 @@ function start_squid {
 }
 
 function stop_squid {
+	if [[ ${@} == **--do-not-use-squid--** ]]
+	then
+		return
+	fi
+
 	echo ""
 	echo "Stopping Squid."
 

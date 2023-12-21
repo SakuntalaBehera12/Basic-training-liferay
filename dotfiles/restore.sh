@@ -3,6 +3,11 @@
 source /home/me/dev/projects/liferay-basic-training/dotfiles/_common.sh
 
 function disable_proxy {
+	if [[ ${@} == **--do-not-use-squid--** ]]
+	then
+		return
+	fi
+
 	unset http_proxy
 	unset https_proxy
 
@@ -12,6 +17,11 @@ function disable_proxy {
 }
 
 function enable_proxy {
+	if [[ ${@} == **--do-not-use-squid--** ]]
+	then
+		return
+	fi
+
 	local seeder_ip=$(get_flag_value seeder-ip ${@})
 
 	export http_proxy=http://${seeder_ip}:3128
@@ -33,7 +43,7 @@ function main {
 
 	chattr +a /home/me/.config
 
-	disable_proxy
+	disable_proxy ${@}
 
 	rm -f /home/me/.bash_history
 	rm -f /root/.bash_history
