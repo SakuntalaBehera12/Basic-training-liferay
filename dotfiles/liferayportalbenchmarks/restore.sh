@@ -242,7 +242,30 @@ function install_yourkit {
 	ln -fs /opt/java/YourKit-JavaProfiler-${yourkit_zip_version} /opt/java/yjp
 }
 
-function setup_mysql {
+function main {
+	if [[ ${@} == **--liferay-portal-benchmarks--** ]]
+	then
+		customize_sysctl
+		install_ifstat
+		install_jsch
+		install_visualvm
+		install_x11vnc
+		install_yourkit
+	fi
+
+	if [[ ${@} == **--liferay-portal-benchmarks-portal-server--** ]]
+	then
+		disable_services
+		install_tomcat_apr
+	fi
+
+	if [[ ${@} == **--liferay-portal-benchmarks-database-server--** ]]
+	then
+		set_up_mysql
+	fi
+}
+
+function set_up_mysql {
 	local mysql_conf_path=/home/me/mysql_conf
 
 	local mysql_container_name=mysql_database
@@ -296,29 +319,6 @@ function setup_mysql {
 	run_as_me echo "explicit_defaults_for_timestamp=TRUE" >> ${mysql_conf_path}/my.cnf
 
 	run_as_me docker restart ${mysql_container_name}
-}
-
-function main {
-	if [[ ${@} == **--liferay-portal-benchmarks--** ]]
-	then
-		customize_sysctl
-		install_ifstat
-		install_jsch
-		install_visualvm
-		install_x11vnc
-		install_yourkit
-	fi
-
-	if [[ ${@} == **--liferay-portal-benchmarks-portal-server--** ]]
-	then
-		disable_services
-		install_tomcat_apr
-	fi
-
-	if [[ ${@} == **--liferay-portal-benchmarks-database-server--** ]]
-	then
-		setup_mysql
-	fi
 }
 
 main ${@}
