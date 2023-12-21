@@ -256,6 +256,12 @@ function setup_mysql {
 	run_as_me docker run --name ${mysql_container_name} -d -v ${mysql_conf_path}:/etc/mysql/conf.d -e MYSQL_ROOT_PASSWORD=liferay -p 3306:3306 mysql:8.0.35
 
 	#
+	# Wait a while for MySQL to fully startup. As soon as Docker starts the contianer, the port 3306 on the host system is listened, but the MySQL process in the container is still in its startup progress
+	#
+
+	sleep 15
+
+	#
 	# Conventional user for liferay-benchmark-ee to execute mysql commandline tools
 	#
 
