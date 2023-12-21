@@ -144,16 +144,16 @@ function install_visualvm {
 	unzip -q ${SEEDER_CACHE_DIR}/visualvm_144.zip -d /opt/java
 
 	#
-	# Accept VisualVM license
+	# License
 	#
 
-	local visualvm_conf_path=/home/me/.visualvm/1.4
+	local visualvm_conf_dir=/home/me/.visualvm/1.4
 
-	rm -fr ${visualvm_conf_path}
+	rm -fr ${visualvm_conf_dir}
 
-	mkdir --parent ${visualvm_conf_path}/var
+	mkdir -p ${visualvm_conf_dir}/var
 
-	touch ${visualvm_conf_path}/var/license_accepted
+	touch ${visualvm_conf_dir}/var/license_accepted
 
 	#
 	# VisualGC plugin
@@ -170,8 +170,8 @@ function install_visualvm {
 	/opt/java/jdk/bin/unpack200 --remove-pack-file data/visualgc/netbeans/modules/ext/jvmstat_util.jar.pack.gz data/visualgc/netbeans/modules/ext/jvmstat_util.jar
 	/opt/java/jdk/bin/unpack200 --remove-pack-file data/visualgc/netbeans/modules/ext/visualgc.jar.pack.gz data/visualgc/netbeans/modules/ext/visualgc.jar
 
-	cp -fr data/visualgc/netbeans/config ${visualvm_conf_path}
-	cp -fr data/visualgc/netbeans/modules ${visualvm_conf_path}
+	cp -fr data/visualgc/netbeans/config ${visualvm_conf_dir}
+	cp -fr data/visualgc/netbeans/modules ${visualvm_conf_dir}
 
 	rm -fr data/visualgc
 
@@ -185,14 +185,14 @@ function install_visualvm {
 
 	/opt/java/jdk/bin/unpack200 --remove-pack-file data/visualvm-image-capturer/netbeans/modules/com-liferay-portal-benchmark.jar.pack.gz data/visualvm-image-capturer/netbeans/modules/com-liferay-portal-benchmark.jar
 
-	cp -fr data/visualvm-image-capturer/netbeans/config ${visualvm_conf_path}
-	cp -fr data/visualvm-image-capturer/netbeans/modules ${visualvm_conf_path}
+	cp -fr data/visualvm-image-capturer/netbeans/config ${visualvm_conf_dir}
+	cp -fr data/visualvm-image-capturer/netbeans/modules ${visualvm_conf_dir}
 
 	rm -fr data/visualvm-image-capturer
 
-	mkdir --parent ${visualvm_conf_path}/config/Preferences/org/netbeans/modules/autoupdate
+	mkdir --parent ${visualvm_conf_dir}/config/Preferences/org/netbeans/modules/autoupdate
 
-	echo "plugin_manager_accepted_license_ids=6786FEF5,AD9FBBC9" > ${visualvm_conf_path}/config/Preferences/org/netbeans/modules/autoupdate/ui.properties
+	echo "plugin_manager_accepted_license_ids=6786FEF5,AD9FBBC9" > ${visualvm_conf_dir}/config/Preferences/org/netbeans/modules/autoupdate/ui.properties
 
 	#
 	# Remote connection
@@ -200,21 +200,21 @@ function install_visualvm {
 
 	local hostname=192.168.150.10 # TODO: this host should be provided via commandline
 
-	mkdir --parent ${visualvm_conf_path}/repository/hosts
+	mkdir --parent ${visualvm_conf_dir}/repository/hosts
 
-	echo "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>" > ${visualvm_conf_path}/repository/hosts/${hostname}.properties
-	echo "<!DOCTYPE properties SYSTEM \"http://java.sun.com/dtd/properties.dtd\">" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
-	echo "<properties>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
-	echo "<entry key=\"prop_preferred_position\">2147483646</entry>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
-	echo "<entry key=\"snapshot_version\">1.0</entry>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
-	echo "<entry key=\"prop_jstatd_refresh.0\">3.0</entry>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
-	echo "<entry key=\"prop_jstatd_port.0\">2002</entry>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
-	echo "<entry key=\"prop_hostname\">${hostname}</entry>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
-	echo "<entry key=\"prop_name\">${hostname}</entry>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
-	echo "<entry key=\"prop_relative_position\">0</entry>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
-	echo "</properties>" >> ${visualvm_conf_path}/repository/hosts/${hostname}.properties
+	echo "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>" > ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
+	echo "<!DOCTYPE properties SYSTEM \"http://java.sun.com/dtd/properties.dtd\">" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
+	echo "<properties>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
+	echo "<entry key=\"prop_preferred_position\">2147483646</entry>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
+	echo "<entry key=\"snapshot_version\">1.0</entry>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
+	echo "<entry key=\"prop_jstatd_refresh.0\">3.0</entry>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
+	echo "<entry key=\"prop_jstatd_port.0\">2002</entry>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
+	echo "<entry key=\"prop_hostname\">${hostname}</entry>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
+	echo "<entry key=\"prop_name\">${hostname}</entry>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
+	echo "<entry key=\"prop_relative_position\">0</entry>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
+	echo "</properties>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
 
-	chown --recursive me:me ${visualvm_conf_path}
+	chown --recursive me:me ${visualvm_conf_dir}
 }
 
 function install_x11vnc {
