@@ -54,6 +54,11 @@ function install_jsch {
 }
 
 function install_mysql {
+
+	#
+	# Run Docker image.
+	#
+
 	local mysql_conf_dir=/home/me/.liferay-device/mysql
 
 	run_as_me rm -fr ${mysql_conf_dir}
