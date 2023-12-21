@@ -195,26 +195,27 @@ function install_visualvm {
 	echo "plugin_manager_accepted_license_ids=6786FEF5,AD9FBBC9" > ${visualvm_conf_dir}/config/Preferences/org/netbeans/modules/autoupdate/ui.properties
 
 	#
-	# Remote connection
+	# Portal IP
 	#
 
-	local hostname=192.168.150.10 # TODO: this host should be provided via commandline
+	local portal_ip=$(get_flag_value liferay-portal-benchmarks-console-to-portal-ip ${@})
 
 	mkdir -p ${visualvm_conf_dir}/repository/hosts
 
-	echo "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>" > ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
-	echo "<!DOCTYPE properties SYSTEM \"http://java.sun.com/dtd/properties.dtd\">" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
-	echo "<properties>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
-	echo "<entry key=\"prop_preferred_position\">2147483646</entry>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
-	echo "<entry key=\"snapshot_version\">1.0</entry>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
-	echo "<entry key=\"prop_jstatd_refresh.0\">3.0</entry>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
-	echo "<entry key=\"prop_jstatd_port.0\">2002</entry>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
-	echo "<entry key=\"prop_hostname\">${hostname}</entry>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
-	echo "<entry key=\"prop_name\">${hostname}</entry>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
-	echo "<entry key=\"prop_relative_position\">0</entry>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
-	echo "</properties>" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
+	echo "<?xml version=\"1.0\"?>" > ${visualvm_conf_dir}/repository/hosts/${portal_ip}.properties
+	echo "<!DOCTYPE properties SYSTEM \"http://java.sun.com/dtd/properties.dtd\">" >> ${visualvm_conf_dir}/repository/hosts/${portal_ip}.properties
+	echo ""
+	echo "<properties>" >> ${visualvm_conf_dir}/repository/hosts/${portal_ip}.properties
+	echo "<entry key=\"prop_hostname\">${portal_ip}</entry>" >> ${visualvm_conf_dir}/repository/hosts/${portal_ip}.properties
+	echo "<entry key=\"prop_jstatd_port.0\">2002</entry>" >> ${visualvm_conf_dir}/repository/hosts/${portal_ip}.properties
+	echo "<entry key=\"prop_jstatd_refresh.0\">3.0</entry>" >> ${visualvm_conf_dir}/repository/hosts/${portal_ip}.properties
+	echo "<entry key=\"prop_name\">${portal_ip}</entry>" >> ${visualvm_conf_dir}/repository/hosts/${portal_ip}.properties
+	echo "<entry key=\"prop_preferred_position\">2147483646</entry>" >> ${visualvm_conf_dir}/repository/hosts/${portal_ip}.properties
+	echo "<entry key=\"prop_relative_position\">0</entry>" >> ${visualvm_conf_dir}/repository/hosts/${portal_ip}.properties
+	echo "<entry key=\"snapshot_version\">1.0</entry>" >> ${visualvm_conf_dir}/repository/hosts/${portal_ip}.properties
+	echo "</properties>" >> ${visualvm_conf_dir}/repository/hosts/${portal_ip}.properties
 
-	chown --recursive me:me ${visualvm_conf_dir}
+	chown -r me:me ${visualvm_conf_dir}
 }
 
 function install_x11vnc {
@@ -243,25 +244,29 @@ function install_yourkit {
 }
 
 function main {
-	if [[ ${@} == **--liferay-portal-benchmarks--** ]]
+	if [[ ${@} == **--liferay-portal-benchmarks-** ]]
 	then
 		customize_sysctl
 		install_ifstat
+	fi
+
+	if [[ ${@} == **--liferay-portal-benchmarks-console--** ]]
 		install_jsch
-		install_visualvm
 		install_x11vnc
+		install_visualvm
 		install_yourkit
 	fi
 
-	if [[ ${@} == **--liferay-portal-benchmarks-portal-server--** ]]
+	if [[ ${@} == **--liferay-portal-benchmarks-database--** ]]
+	then
+		set_up_mysql
+	fi
+
+	if [[ ${@} == **--liferay-portal-benchmarks-portal--** ]]
 	then
 		disable_services
 		install_tomcat_apr
-	fi
-
-	if [[ ${@} == **--liferay-portal-benchmarks-database-server--** ]]
-	then
-		set_up_mysql
+		install_yourkit
 	fi
 }
 
