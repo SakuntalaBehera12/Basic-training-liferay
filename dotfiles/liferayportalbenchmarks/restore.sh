@@ -136,7 +136,7 @@ function install_visualvm {
 	rm -fr /opt/java/visualvm*
 
 	#
-	# Only 1.4.4 is supported
+	# Only 1.4.4 is supported.
 	#
 
 	download https://github.com/oracle/visualvm/releases/download/1.4.4/visualvm_144.zip
@@ -144,7 +144,7 @@ function install_visualvm {
 	unzip -q ${SEEDER_CACHE_DIR}/visualvm_144.zip -d /opt/java
 
 	#
-	# License
+	# Accept the license.
 	#
 
 	local visualvm_conf_dir=/home/me/.visualvm/1.4
@@ -156,12 +156,12 @@ function install_visualvm {
 	touch ${visualvm_conf_dir}/var/license_accepted
 
 	#
-	# VisualGC plugin
+	# Visual GC
 	#
 
 	download https://github.com/visualvm/visualvm.src/releases/download/1.4/com-sun-tools-visualvm-modules-visualgc.nbm
 
-	mkdir --parent data/visualgc
+	mkdir -p data/visualgc
 
 	unzip -q ${SEEDER_CACHE_DIR}/com-sun-tools-visualvm-modules-visualgc.nbm -d data/visualgc
 
@@ -176,10 +176,10 @@ function install_visualvm {
 	rm -fr data/visualgc
 
 	#
-	# VisualVM-Image-Capturer plugin
+	# VisualVM Image Capturer
 	#
 
-	mkdir --parent data/visualvm-image-capturer
+	mkdir -p data/visualvm-image-capturer
 
 	unzip -q /home/me/dev/projects/liferay-benchmark-ee/visualvm-image-capturer/build/com-liferay-portal-benchmark.nbm -d data/visualvm-image-capturer
 
@@ -190,7 +190,7 @@ function install_visualvm {
 
 	rm -fr data/visualvm-image-capturer
 
-	mkdir --parent ${visualvm_conf_dir}/config/Preferences/org/netbeans/modules/autoupdate
+	mkdir -p ${visualvm_conf_dir}/config/Preferences/org/netbeans/modules/autoupdate
 
 	echo "plugin_manager_accepted_license_ids=6786FEF5,AD9FBBC9" > ${visualvm_conf_dir}/config/Preferences/org/netbeans/modules/autoupdate/ui.properties
 
@@ -200,7 +200,7 @@ function install_visualvm {
 
 	local hostname=192.168.150.10 # TODO: this host should be provided via commandline
 
-	mkdir --parent ${visualvm_conf_dir}/repository/hosts
+	mkdir -p ${visualvm_conf_dir}/repository/hosts
 
 	echo "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>" > ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
 	echo "<!DOCTYPE properties SYSTEM \"http://java.sun.com/dtd/properties.dtd\">" >> ${visualvm_conf_dir}/repository/hosts/${hostname}.properties
