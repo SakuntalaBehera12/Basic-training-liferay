@@ -40,6 +40,18 @@ function dnf_install {
 	done
 }
 
+function dnf_install_nogpgcheck {
+	for rpm_name in "$@"
+	do
+		if ! rpm -q ${rpm_name} &> /dev/null
+		then
+			dnf -qy --nogpgcheck install ${@}
+
+			return 0
+		fi
+	done
+}
+
 function download {
 	if [[ ! "$(which wget)" ]]
 	then
