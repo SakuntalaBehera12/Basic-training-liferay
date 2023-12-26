@@ -6,9 +6,9 @@ source ../_common.sh
 
 rm -fr /opt/netbeans
 
-download https://dlcdn.apache.org/netbeans/netbeans/19/netbeans-19-bin.zip
+download https://dlcdn.apache.org/netbeans/netbeans/20/netbeans-20-bin.zip
 
-unzip -q ${SEEDER_CACHE_DIR}/netbeans-19-bin.zip -d /opt
+unzip -q ${SEEDER_CACHE_DIR}/netbeans-20-bin.zip -d /opt
 
 echo "[Desktop Entry]" > /usr/share/applications/netbeans.desktop
 echo "Exec=/opt/netbeans/bin/netbeans --jdkhome /opt/java/jdk11 %f" >> /usr/share/applications/netbeans.desktop
