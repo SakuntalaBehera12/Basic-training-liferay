@@ -91,6 +91,7 @@ function restore_packages {
 		idea
 		firefox
 		flameshot
+		git
 		javascript
 		jmeter
 		kazam
