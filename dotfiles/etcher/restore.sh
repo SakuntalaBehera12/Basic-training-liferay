@@ -5,7 +5,7 @@ source ../_common.sh
 function main {
 	rm -fr /usr/local/bin/balenaEtcher-*
 
-	local etcher_version=1.18.12
+	local etcher_version=1.18.11
 
 	download https://github.com/balena-io/etcher/releases/download/v${etcher_version}/balenaEtcher-${etcher_version}-x64.AppImage
 
