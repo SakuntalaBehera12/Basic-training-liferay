@@ -4,12 +4,19 @@ cd $(dirname "${0}")
 
 source ../_common.sh
 
-#
-# https://www.cyberithub.com/how-to-install-yq-command-line-tool-on-linux-in-5-easy-steps
-#
+function main {
 
-download https://github.com/mikefarah/yq/releases/download/v4.35.1/yq_linux_amd64 yq_4.35.1_linux_amd64
+	#
+	# https://www.cyberithub.com/how-to-install-yq-command-line-tool-on-linux-in-5-easy-steps
+	#
 
-cp ${SEEDER_CACHE_DIR}/yq_4.35.1_linux_amd64 /usr/local/bin/yq
+	local yq_version=4.40.5
 
-chmod a+x /usr/local/bin/yq
+	download https://github.com/mikefarah/yq/releases/download/v${yq_version}/yq_linux_amd64 yq_${yq_version}_linux_amd64
+
+	cp ${SEEDER_CACHE_DIR}/yq_${yq_version}_linux_amd64 /usr/local/bin/yq
+
+	chmod a+x /usr/local/bin/yq
+}
+
+main
