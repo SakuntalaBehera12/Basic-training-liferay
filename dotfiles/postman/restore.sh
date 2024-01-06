@@ -4,15 +4,21 @@ cd $(dirname "${0}")
 
 source ../_common.sh
 
-rm -fr /opt/Postman
+function main {
+	rm -fr /opt/Postman
 
-download https://dl.pstmn.io/download/version/10.17.0/linux64 postman-10.17.0-linux-x64.tar.gz
+	local postman_version=10.17.0
 
-tar fxz ${SEEDER_CACHE_DIR}/postman-10.17.0-linux-x64.tar.gz -C /opt
+	download https://dl.pstmn.io/download/version/${postman_version}/linux64 postman-${postman_version}-linux-x64.tar.gz
 
-echo "[Desktop Entry]" > /usr/share/applications/postman.desktop
-echo "Exec=/opt/Postman/Postman" >> /usr/share/applications/postman.desktop
-echo "Icon=/opt/Postman/app/resources/app/assets/icon.png" >> /usr/share/applications/postman.desktop
-echo "Name=Postman" >> /usr/share/applications/postman.desktop
-echo "Terminal=false" >> /usr/share/applications/postman.desktop
-echo "Type=Application" >> /usr/share/applications/postman.desktop
+	tar fxz ${SEEDER_CACHE_DIR}/postman-${postman_version}-linux-x64.tar.gz -C /opt
+
+	echo "[Desktop Entry]" > /usr/share/applications/postman.desktop
+	echo "Exec=/opt/Postman/Postman" >> /usr/share/applications/postman.desktop
+	echo "Icon=/opt/Postman/app/resources/app/assets/icon.png" >> /usr/share/applications/postman.desktop
+	echo "Name=Postman" >> /usr/share/applications/postman.desktop
+	echo "Terminal=false" >> /usr/share/applications/postman.desktop
+	echo "Type=Application" >> /usr/share/applications/postman.desktop
+}
+
+main
