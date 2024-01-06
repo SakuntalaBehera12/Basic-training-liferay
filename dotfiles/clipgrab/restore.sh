@@ -25,11 +25,13 @@ function main {
 	# https://stackoverflow.com/questions/66253521/clipgrab-error-downloading-youtube-dl-ssl-handshake-failed
 	#
 
-	download https://github.com/yt-dlp/yt-dlp/releases/download/2023.11.16/yt-dlp yt-dlp-2023.11.16
+	local yq_version=2023.12.30
+
+	download https://github.com/yt-dlp/yt-dlp/releases/download/${yq_version}/yt-dlp yt-dlp-${yq_version}
 
 	run_as_me mkdir -p /home/me/.liferay-device/me/.local/share/ClipGrab/ClipGrab
 
-	run_as_me cp ${SEEDER_CACHE_DIR}/yt-dlp-2023.11.16 /home/me/.liferay-device/me/.local/share/ClipGrab/ClipGrab/yt-dlp
+	run_as_me cp ${SEEDER_CACHE_DIR}/yt-dlp-${yq_version} /home/me/.liferay-device/me/.local/share/ClipGrab/ClipGrab/yt-dlp
 
 	echo "[Desktop Entry]" > /usr/share/applications/clipgrab.desktop
 	echo "Exec=env HOME=/home/me/.liferay-device/me /usr/local/bin/ClipGrab-${clip_grab_version}-x86_64.AppImage" >> /usr/share/applications/clipgrab.desktop
