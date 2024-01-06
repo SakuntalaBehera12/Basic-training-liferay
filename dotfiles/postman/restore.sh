@@ -7,7 +7,7 @@ source ../_common.sh
 function main {
 	rm -fr /opt/Postman
 
-	local postman_version=10.17.0
+	local postman_version=10.21.0
 
 	download https://dl.pstmn.io/download/version/${postman_version}/linux64 postman-${postman_version}-linux-x64.tar.gz
 
