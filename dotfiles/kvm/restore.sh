@@ -4,6 +4,11 @@ cd $(dirname "${0}")
 
 source ../_common.sh
 
+if [ $(hostname) == "leviathan" ]
+then
+	return
+fi
+
 #
 # https://computingforgeeks.com/how-to-install-kvm-on-fedora
 #
