@@ -7,7 +7,15 @@ rm -fr ~/.eclipse
 
 download https://download.eclipse.org/technology/epp/downloads/release/2023-12/R/eclipse-jee-2023-12-R-linux-gtk-x86_64.tar.gz
 
-tar fxz ${SEEDER_CACHE_DIR}/eclipse-jee-2023-12-R-linux-gtk-x86_64.tar.gz -C /opt
+#
+# https://bugs.eclipse.org/bugs/show_bug.cgi?id=582413
+# https://bugzilla.redhat.com/show_bug.cgi?id=1823866
+#
+# --warning=no-unknown-keyword
+#
+
+#tar fxz ${SEEDER_CACHE_DIR}/eclipse-jee-2023-12-R-linux-gtk-x86_64.tar.gz -C /opt
+tar --directory=/opt --extract --gzip --file ../seeder/cache/eclipse-jee-2023-12-R-linux-gtk-x86_64.tar.gz -gzip --warning=no-unknown-keyword
 
 download https://github.com/srasul/Eclipse-Bulk-Import/raw/master/BulkImportPlugin_1.0.0.jar
 
