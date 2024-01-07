@@ -51,7 +51,7 @@ function install_minikube {
 	# https://minikube.sigs.k8s.io/docs/start/#what-youll-need
 	#
 
-	rpm_install minikube https://storage.googleapis.com/minikube/releases/v1.31.2/minikube-latest.x86_64.rpm minikube-1.31.2.x86_64.rpm
+	rpm_install minikube https://storage.googleapis.com/minikube/releases/v1.32.0/minikube-latest.x86_64.rpm minikube-1.32.0.x86_64.rpm
 }
 
 function install_teleport {
@@ -60,8 +60,8 @@ function install_teleport {
 	# https://goteleport.com/download
 	#
 
-	#curl -Ls https://goteleport.com/static/install.sh | bash -s 13.3.4
-	rpm_install teleport https://get.gravitational.com/teleport-13.3.4-1.x86_64.rpm
+	#curl -Ls https://goteleport.com/static/install.sh | bash -s 14.3.0
+	rpm_install teleport https://get.gravitational.com/teleport-14.3.0-1.x86_64.rpm
 }
 
 function install_telepresence {
@@ -71,9 +71,9 @@ function install_telepresence {
 	#
 
 	#download https://app.getambassador.io/download/tel2/linux/amd64/latest/telepresence
-	download https://app.getambassador.io/download/tel2/linux/amd64/2.14.2/telepresence telepresence-2.14.2
+	download https://app.getambassador.io/download/tel2/linux/amd64/2.18.1/telepresence telepresence-2.18.1
 
-	cp ${SEEDER_CACHE_DIR}/telepresence-2.14.2 /usr/local/bin/telepresence
+	cp ${SEEDER_CACHE_DIR}/telepresence-2.18.1 /usr/local/bin/telepresence
 
 	chmod a+x /usr/local/bin/telepresence
 }
