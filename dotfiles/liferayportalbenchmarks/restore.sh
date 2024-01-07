@@ -323,6 +323,7 @@ function main {
 	#
 
 	if [[ ${@} == **--liferay-portal-benchmarks-console--** ]]
+	then
 		install_jsch
 		install_x11vnc
 		install_visualvm
