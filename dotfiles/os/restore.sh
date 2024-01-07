@@ -551,6 +551,16 @@ function customize_xdg_settings {
 	#echo "ALL ALL=NOPASSWD: /bin/xdg-settings" > /etc/sudoers.d/xdg-settings
 
 	rm -f /etc/sudoers.d/xdg-settings
+
+	#
+	# https://unix.stackexchange.com/questions/77136/xdg-open-default-applications-behavior
+	#
+	# xdg-mime query filetype foo.pdf
+	#
+
+	run_as_me mkdir -p /home/me/.local/share/applications
+
+	run_as_me cp data/mimeapps.list /home/me/.local/share/applications/mimeapps.list
 }
 
 function customize_xinput {

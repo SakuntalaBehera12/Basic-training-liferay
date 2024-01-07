@@ -1,0 +1,23 @@
+[Default Applications]
+application/javascript=google-chrome.desktop
+application/pdf=google-chrome.desktop
+application/x-shellscript=sublime_text.desktop
+application/xml=sublime_text.desktop
+image/gif=google-chrome.desktop
+image/jpeg=google-chrome.desktop
+image/png=google-chrome.desktop
+image/tiff=google-chrome.desktop
+text/css=sublime_text.desktop
+text/csv=sublime_text.desktop
+text/html=google-chrome.desktop
+text/markdown=sublime_text.desktop
+text/plain=sublime_text.desktop
+text/vnd.trolltech.linguist=sublime_text.desktop
+text/x-csrc=sublime_text.desktop
+text/x-java=sublime_text.desktop
+text/x-matlab=sublime_text.desktop
+text/x-scss=sublime_text.desktop
+x-scheme-handler/about=google-chrome.desktop
+x-scheme-handler/http=google-chrome.desktop
+x-scheme-handler/https=google-chrome.desktop
+x-scheme-handler/unknown=google-chrome.desktop
