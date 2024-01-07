@@ -6,6 +6,16 @@ PUSH_ME_SSH_FLAGS="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -
 SQUID_CONTAINER_NAME="liferay-dotfiles-seeder-squid-2023-11-21"
 
 function authorize_ssh {
+
+	#
+	# This function may randomly hang because of 1Password. If that happens,
+	# then modify ~/.ssh/config by commenting out IdentityAgent and manually
+	# pointing IdentityFile to /home/me/.ssh/liferay_seeder.
+	#
+
+	##IdentityAgent /home/me/.1password/agent.sock
+	#IdentityFile /home/me/.ssh/liferay_seeder
+
 	if [ ! -e ~/.ssh/liferay_seeder.authorized_keys ] &&
 	   [ -e ~/.ssh/liferay_seeder.pub ]
 	then
