@@ -21,7 +21,7 @@ export PATH="${JAVA_HOME}/bin:${PATH}"
 ${SEEDER_CACHE_DIR}/LiferayWorkspacewithDevStudio-202207131011-linux-x64-installer.run \
 	--clitools 0 \
 	--installDir /opt \
-	--java_executable /opt/java/jdk8/bin/java \
+	--java_executable ${JAVA_HOME}/bin/java \
 	--mode unattended \
 	--productkey dxp
 
