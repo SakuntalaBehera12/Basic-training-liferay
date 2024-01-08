@@ -14,6 +14,10 @@ download https://releases-cdn.liferay.com/tools/ide/3.9.7/LiferayWorkspacewithDe
 
 chmod a+x ${SEEDER_CACHE_DIR}/LiferayWorkspacewithDevStudio-202207131011-linux-x64-installer.run
 
+export JAVA_HOME="/opt/java/jdk8"
+
+export PATH="${JAVA_HOME}/bin:${PATH}"
+
 ${SEEDER_CACHE_DIR}/LiferayWorkspacewithDevStudio-202207131011-linux-x64-installer.run \
 	--clitools 0 \
 	--installDir /opt \
