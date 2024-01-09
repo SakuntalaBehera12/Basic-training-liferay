@@ -326,7 +326,7 @@ function main {
 	then
 		install_jsch
 		install_x11vnc
-		install_visualvm
+		install_visualvm ${@}
 		install_yourkit
 	fi
 
