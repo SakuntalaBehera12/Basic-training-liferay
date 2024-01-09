@@ -283,7 +283,7 @@ function install_visualvm {
 	echo "<entry key=\"snapshot_version\">1.0</entry>" >> ${visualvm_conf_dir}/repository/hosts/${portal_ip}.properties
 	echo "</properties>" >> ${visualvm_conf_dir}/repository/hosts/${portal_ip}.properties
 
-	chown -r me:me ${visualvm_conf_dir}
+	chown -R me:me ${visualvm_conf_dir}/../
 }
 
 function install_x11vnc {
