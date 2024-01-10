@@ -1001,7 +1001,7 @@ function update_packages {
 		fzf \
 		genisoimage \
 		gh \
-		git \
+		git-all \
 		git-delta \
 		git-lfs \
 		gitk \
