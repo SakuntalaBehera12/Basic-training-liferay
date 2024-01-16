@@ -1,6 +1,6 @@
 #!/bin/bash
 
-source /usr/local/patcher/_liferay_common.sh
+source /home/me/dev/projects/liferay-basic-training/dotfiles/liferaypatcher/data/_liferay_common.sh
 
 function check_usage {
 	_COMMAND=${1}

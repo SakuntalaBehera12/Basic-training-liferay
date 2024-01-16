@@ -1,7 +1,3 @@
 #!/bin/bash
 
-mkdir -p /usr/local/patcher
-
-cp -a data/* /usr/local/patcher
-
-ln -fs /usr/local/patcher/patcher.sh /usr/local/bin/patcher
+ln -fs /home/me/dev/projects/liferay-basic-training/dotfiles/liferaypatcher/data/liferay_patcher /usr/local/bin/liferay_patcher
