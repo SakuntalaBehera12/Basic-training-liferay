@@ -25,7 +25,7 @@ function command_add {
 	then
 		command_add_fix "${@}"
 	else
-		lc_log ERROR "Please specify build or fix after add."
+		lc_log ERROR "Specify build or fix after add."
 	fi
 }
 
@@ -35,7 +35,7 @@ function command_add_build {
 
 	if [ -z "${version}" ]
 	then
-		lc_log DEBUG "No parameters are set, opening regular build page."
+		lc_log DEBUG "Opening regular build page because no parameters are set."
 
 		xdg-open "https://patcher.liferay.com/group/guest/patching/-/osb_patcher/builds/create"
 
@@ -44,7 +44,7 @@ function command_add_build {
 
 	if [ -z "${hotfix}" ]
 	then
-		lc_log ERROR "Please specify the hotfix to build on top."
+		lc_log ERROR "Specify the hotfix to build on top."
 
 		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
 	fi
@@ -65,14 +65,14 @@ function command_add_fix {
 
 	if [ -z "${fix_name}" ]
 	then
-		lc_log ERROR "Please specify the list of issues fixed in this change, comma separated."
+		lc_log ERROR "Specify a list of comma separated issues fixed in this change."
 
 		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
 	fi
 
 	if (git status --porcelain | grep .)
 	then
-		lc_log ERROR "Repository is dirty, please commit changes before adding a fix."
+		lc_log ERROR "Repository is dirty. Commit changes before adding a fix."
 
 		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
 	fi
@@ -81,7 +81,7 @@ function command_add_fix {
 
 	if [[ "${git_url}" != "git@github.com:"*"liferay-portal-ee.git" ]]
 	then
-		lc_log ERROR "The origin remote is not set up properly, it should be set up using SSH."
+		lc_log ERROR "The origin remote must be an SSH origin."
 
 		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
 	fi
