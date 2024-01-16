@@ -98,6 +98,7 @@ function restore_packages {
 		lazygit
 		libreoffice
 		liferaydeveloperstudio
+		liferaypatcher
 		#lutris
 		mysql
 		netbeans
