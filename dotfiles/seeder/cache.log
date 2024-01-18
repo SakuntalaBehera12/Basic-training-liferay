@@ -29,6 +29,7 @@ netbeans-20-bin.zip=https://dlcdn.apache.org/netbeans/netbeans/20/netbeans-20-bi
 notification-daemon-3.20.0.tar.gz=https://gitlab.gnome.org/Archive/notification-daemon/-/archive/3.20.0/notification-daemon-3.20.0.tar.gz
 pangox-compat-0.0.2-15.fc31.x86_64.rpm=https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/31/Everything/x86_64/os/Packages/p/pangox-compat-0.0.2-15.fc31.x86_64.rpm
 postman-10.21.0-linux-x64.tar.gz=https://dl.pstmn.io/download/version/10.21.0/linux64
+quickemu-4.9.2.zip=https://github.com/quickemu-project/quickemu/archive/refs/tags/4.9.2.zip
 rpmfusion-free-release-38.noarch.rpm=http://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-38.noarch.rpm
 rpmfusion-nonfree-release-38.noarch.rpm=http://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-38.noarch.rpm
 slack-4.35.131-0.1.el8.x86_64.rpm=https://downloads.slack-edge.com/releases/linux/4.35.131/prod/x64/slack-4.35.131-0.1.el8.x86_64.rpm
