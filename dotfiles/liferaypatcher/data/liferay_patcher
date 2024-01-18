@@ -28,11 +28,16 @@ function check_liferay_portal_ee {
 function check_usage {
 	_COMMAND=${1}
 
+	if [ -z "${_COMMAND}" ]
+	then
+		print_help
+	fi
+
 	if (! declare -f "command_${_COMMAND}" > /dev/null)
 	then
 		lc_log ERROR "Command does not exist."
 
-		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
+		print_help
 	fi
 }
 
@@ -76,7 +81,7 @@ function command_build {
 		return
 	fi
 
-	download_hotfix ${version} ${hotfix}
+	download_hotfix "$version" "${hotfix}"
 
 	local build_id=$(unzip -p "/tmp/liferay-dxp-${version}-${hotfix}.zip" hotfix.json | jq -r '.build.id')
 
@@ -95,7 +100,7 @@ function command_checkout {
 	local hotfix=${2}
 	local version=${1}
 
-	download_hotfix ${version} ${hotfix}
+	download_hotfix "$version" "${hotfix}"
 
 	local git_sha=$(unzip -p "/tmp/liferay-dxp-${version}-${hotfix}.zip" hotfix.json | jq -r '.build["git-revision"]')
 
@@ -112,6 +117,33 @@ function command_checkout {
 	lc_log INFO "Checkout out as ${version}-${hotfix}."
 
 	git checkout -b "${version}-${hotfix}" FETCH_HEAD
+}
+
+function command_get {
+	local version=${1}
+	local hotfix=${2}
+
+	if [ -z "${version}" ]
+	then
+		lc_log ERROR "Please specify the version of DXP you would like to download."
+
+		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
+	fi
+
+	if [ -n "${hotfix}" ]
+	then
+		download_hotfix "$version" "${hotfix}"
+	else
+		lc_download "https://releases.liferay.com/dxp/${version}/release.properties" /tmp/release.properties
+
+		local bundle_url=$(lc_get_property /tmp/release.properties bundle.url)
+
+		rm -f /tmp/release.properties
+
+		lc_log INFO "Downloading ${bundle_url}."
+
+		lc_download "${bundle_url}" $(basename "${bundle_url}")
+	fi
 }
 
 
@@ -137,6 +169,14 @@ function main {
 	shift 1
 
 	command_${_COMMAND} "${@}"
+}
+
+function print_help {
+	lc_log INFO "Opening documentation page: https://liferay.atlassian.net/wiki/x/8oCLnQ"
+
+	xdg-open "https://liferay.atlassian.net/wiki/x/8oCLnQ" &>/dev/null
+
+	exit "${LIFERAY_COMMON_EXIT_CODE_HELP}"
 }
 
 main "${@}"
