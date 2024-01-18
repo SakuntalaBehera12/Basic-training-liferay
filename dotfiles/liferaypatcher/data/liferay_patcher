@@ -1,6 +1,8 @@
 #!/bin/bash
 
-source /home/me/dev/projects/liferay-basic-training/dotfiles/liferaypatcher/data/_liferay_common.sh
+_SCRIPT_DIR=$(dirname $(readlink /proc/$$/fd/255))
+
+source "${_SCRIPT_DIR}/_liferay_common.sh"
 
 function check_usage {
 	_COMMAND=${1}
