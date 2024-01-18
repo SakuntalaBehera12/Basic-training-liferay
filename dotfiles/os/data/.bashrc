@@ -71,6 +71,7 @@ function customize_aliases {
 	alias java17="switch_to_java_17"
 
 	alias la="ls -la --group-directories-first"
+	alias p="/usr/local/bin/liferay_patcher"
 	alias more="more -e"
 
 	alias osub="/opt/sublime_text/sublime_text ${@}"
