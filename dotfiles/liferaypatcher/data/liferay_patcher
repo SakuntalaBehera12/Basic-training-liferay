@@ -4,6 +4,27 @@ _SCRIPT_DIR=$(dirname $(readlink /proc/$$/fd/255))
 
 source "${_SCRIPT_DIR}/_liferay_common.sh"
 
+function check_dirty {
+	if (git status --porcelain | grep .)
+	then
+		lc_log ERROR "Repository is dirty. Commit changes before adding a fix."
+
+		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
+	fi
+}
+
+function check_liferay_portal_ee {
+	local git_url=$(git remote get-url origin) 2>/dev/null
+
+	if [[ "${git_url}" != "git@github.com:"*"liferay-portal-ee.git" ]]
+	then
+		lc_log ERROR "The origin remote must be an SSH origin to liferay-portal-ee."
+
+		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
+	fi
+}
+
+
 function check_usage {
 	_COMMAND=${1}
 
@@ -32,34 +53,25 @@ function command_add {
 }
 
 function command_add_build {
-	local version=${1}
 	local hotfix=${2}
+	local version=${1}
 
 	if [ -z "${version}" ]
 	then
 		lc_log DEBUG "Opening regular build page because no parameters are set."
 
-		xdg-open "https://patcher.liferay.com/group/guest/patching/-/osb_patcher/builds/create"
+		xdg-open "https://patcher.liferay.com/group/guest/patching/-/osb_patcher/builds/create" &>/dev/null
 
 		return
 	fi
 
-	if [ -z "${hotfix}" ]
-	then
-		lc_log ERROR "Specify the hotfix to build on top."
-
-		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
-	fi
-
-	lc_log INFO "Downloading hotfix."
-
-	lc_download "https://releases.liferay.com/dxp/hotfix/${version}/liferay-dxp-${version}-${hotfix}.zip" "/tmp/liferay-dxp-${version}-${hotfix}.zip"
+	download_hotfix ${version} ${hotfix}
 
 	local build_id=$(unzip -p "/tmp/liferay-dxp-${version}-${hotfix}.zip" hotfix.json | jq -r '.build.id')
 
 	rm -f "/tmp/liferay-dxp-${version}-${hotfix}.zip"
 
-	xdg-open "https://patcher.liferay.com/group/guest/patching/-/osb_patcher/builds/create?_1_WAR_osbpatcherportlet_templatePatcherBuildId=${build_id}"
+	xdg-open "https://patcher.liferay.com/group/guest/patching/-/osb_patcher/builds/create?_1_WAR_osbpatcherportlet_templatePatcherBuildId=${build_id}" &>/dev/null
 }
 
 function command_add_fix {
@@ -72,21 +84,9 @@ function command_add_fix {
 		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
 	fi
 
-	if (git status --porcelain | grep .)
-	then
-		lc_log ERROR "Repository is dirty. Commit changes before adding a fix."
+	check_dirty
 
-		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
-	fi
-
-	local git_url=$(git remote get-url origin) 2>/dev/null
-
-	if [[ "${git_url}" != "git@github.com:"*"liferay-portal-ee.git" ]]
-	then
-		lc_log ERROR "The origin remote must be an SSH origin."
-
-		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
-	fi
+	check_liferay_portal_ee
 
 	local local_branch=$(git rev-parse --abbrev-ref HEAD)
 
@@ -96,7 +96,55 @@ function command_add_fix {
 
 	git push origin "${local_branch}:${remote_branch}"
 
-	xdg-open "https://patcher.liferay.com/group/guest/patching/-/osb_patcher/fixes/create?_1_WAR_osbpatcherportlet_committish=${remote_branch}&_1_WAR_osbpatcherportlet_gitRemoteURL=${git_url}&_1_WAR_osbpatcherportlet_patcherFixName=${fix_name}"
+	local git_url=$(git remote get-url origin) 2>/dev/null
+
+	xdg-open "https://patcher.liferay.com/group/guest/patching/-/osb_patcher/fixes/create?_1_WAR_osbpatcherportlet_committish=${remote_branch}&_1_WAR_osbpatcherportlet_gitRemoteURL=${git_url}&_1_WAR_osbpatcherportlet_patcherFixName=${fix_name}" &>/dev/null
+}
+
+function command_checkout {
+	trap 'exit ${LIFERAY_COMMON_EXIT_CODE_BAD}' ERR
+
+	check_dirty
+
+	check_liferay_portal_ee
+
+	local hotfix=${2}
+	local version=${1}
+
+	download_hotfix ${version} ${hotfix}
+
+	local git_sha=$(unzip -p "/tmp/liferay-dxp-${version}-${hotfix}.zip" hotfix.json | jq -r '.build["git-revision"]')
+
+	rm -f "/tmp/liferay-dxp-${version}-${hotfix}.zip"
+
+	lc_log INFO "Looking up git tag name for sha ${git_sha}."
+
+	local git_tag=$(git ls-remote upstream | grep "${git_sha}" | grep refs/tags/fix-pack-fix- | head -n 1 | sed -e "s#.*/##")
+
+	lc_log INFO "Fetching ${git_tag}."
+
+	git fetch upstream "${git_tag}"
+
+	lc_log INFO "Checkout out as ${version}-${hotfix}."
+
+	git checkout -b "${version}-${hotfix}" FETCH_HEAD
+}
+
+
+function download_hotfix {
+	local version=${1}
+	local hotfix=${2}
+
+	if [ -z "${hotfix}" ]
+	then
+		lc_log ERROR "Specify the version and hotfix."
+
+		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
+	fi
+
+	lc_log INFO "Downloading hotfix."
+
+	lc_download "https://releases.liferay.com/dxp/hotfix/${version}/liferay-dxp-${version}-${hotfix}.zip" "/tmp/liferay-dxp-${version}-${hotfix}.zip"
 }
 
 function main {
