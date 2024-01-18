@@ -37,44 +37,6 @@ function check_usage {
 }
 
 function command_add {
-	local type=${1}
-
-	shift 1
-	
-	if [ "${type}" == "build" ]
-	then
-		command_add_build "${@}"
-	elif [ "${type}" == "fix" ]
-	then
-		command_add_fix "${@}"
-	else
-		lc_log ERROR "Specify build or fix after add."
-	fi
-}
-
-function command_add_build {
-	local hotfix=${2}
-	local version=${1}
-
-	if [ -z "${version}" ]
-	then
-		lc_log DEBUG "Opening regular build page because no parameters are set."
-
-		xdg-open "https://patcher.liferay.com/group/guest/patching/-/osb_patcher/builds/create" &>/dev/null
-
-		return
-	fi
-
-	download_hotfix ${version} ${hotfix}
-
-	local build_id=$(unzip -p "/tmp/liferay-dxp-${version}-${hotfix}.zip" hotfix.json | jq -r '.build.id')
-
-	rm -f "/tmp/liferay-dxp-${version}-${hotfix}.zip"
-
-	xdg-open "https://patcher.liferay.com/group/guest/patching/-/osb_patcher/builds/create?_1_WAR_osbpatcherportlet_templatePatcherBuildId=${build_id}" &>/dev/null
-}
-
-function command_add_fix {
 	local fix_name=${1}
 
 	if [ -z "${fix_name}" ]
@@ -99,6 +61,28 @@ function command_add_fix {
 	local git_url=$(git remote get-url origin) 2>/dev/null
 
 	xdg-open "https://patcher.liferay.com/group/guest/patching/-/osb_patcher/fixes/create?_1_WAR_osbpatcherportlet_committish=${remote_branch}&_1_WAR_osbpatcherportlet_gitRemoteURL=${git_url}&_1_WAR_osbpatcherportlet_patcherFixName=${fix_name}" &>/dev/null
+}
+
+function command_build {
+	local hotfix=${2}
+	local version=${1}
+
+	if [ -z "${version}" ]
+	then
+		lc_log DEBUG "Opening regular build page because no parameters are set."
+
+		xdg-open "https://patcher.liferay.com/group/guest/patching/-/osb_patcher/builds/create" &>/dev/null
+
+		return
+	fi
+
+	download_hotfix ${version} ${hotfix}
+
+	local build_id=$(unzip -p "/tmp/liferay-dxp-${version}-${hotfix}.zip" hotfix.json | jq -r '.build.id')
+
+	rm -f "/tmp/liferay-dxp-${version}-${hotfix}.zip"
+
+	xdg-open "https://patcher.liferay.com/group/guest/patching/-/osb_patcher/builds/create?_1_WAR_osbpatcherportlet_templatePatcherBuildId=${build_id}" &>/dev/null
 }
 
 function command_checkout {
