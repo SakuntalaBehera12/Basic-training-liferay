@@ -7,7 +7,7 @@ source "${_SCRIPT_DIR}/_liferay_common.sh"
 function check_dirty {
 	if (git status --porcelain | grep .)
 	then
-		lc_log ERROR "Repository is dirty. Commit changes before adding a fix."
+		lc_echo ERROR "Repository is dirty. Commit changes before adding a fix."
 
 		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
 	fi
@@ -18,7 +18,7 @@ function check_liferay_portal_ee {
 
 	if [[ "${git_url}" != "git@github.com:"*"liferay-portal-ee.git" ]]
 	then
-		lc_log ERROR "The origin remote must be an SSH origin to liferay-portal-ee."
+		lc_echo ERROR "The origin remote must be an SSH origin to liferay-portal-ee."
 
 		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
 	fi
@@ -35,7 +35,7 @@ function check_usage {
 
 	if (! declare -f "command_${_COMMAND}" > /dev/null)
 	then
-		lc_log ERROR "Command does not exist."
+		lc_echo ERROR "Command does not exist."
 
 		print_help
 	fi
@@ -46,7 +46,7 @@ function command_add {
 
 	if [ -z "${fix_name}" ]
 	then
-		lc_log ERROR "Specify a list of comma separated issues fixed in this change."
+		lc_echo ERROR "Specify a list of comma separated issues fixed in this change."
 
 		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
 	fi
@@ -59,7 +59,7 @@ function command_add {
 
 	local remote_branch="${fix_name}-$(date +%s)"
 
-	lc_log INFO "Pushing to origin as ${remote_branch}."
+	lc_echo INFO "Pushing to origin as ${remote_branch}."
 
 	git push origin "${local_branch}:${remote_branch}"
 
@@ -74,7 +74,7 @@ function command_build {
 
 	if [ -z "${version}" ]
 	then
-		lc_log DEBUG "Opening regular build page because no parameters are set."
+		lc_echo DEBUG "Opening regular build page because no parameters are set."
 
 		xdg-open "https://patcher.liferay.com/group/guest/patching/-/osb_patcher/builds/create" &>/dev/null
 
@@ -106,15 +106,15 @@ function command_checkout {
 
 	rm -f "/tmp/liferay-dxp-${version}-${hotfix}.zip"
 
-	lc_log INFO "Looking up git tag name for sha ${git_sha}."
+	lc_echo INFO "Looking up git tag name for sha ${git_sha}."
 
 	local git_tag=$(git ls-remote upstream | grep "${git_sha}" | grep refs/tags/fix-pack-fix- | head -n 1 | sed -e "s#.*/##")
 
-	lc_log INFO "Fetching ${git_tag}."
+	lc_echo INFO "Fetching ${git_tag}."
 
 	git fetch upstream "${git_tag}"
 
-	lc_log INFO "Checkout out as ${version}-${hotfix}."
+	lc_echo INFO "Checkout out as ${version}-${hotfix}."
 
 	git checkout -b "${version}-${hotfix}" FETCH_HEAD
 }
@@ -125,7 +125,7 @@ function command_get {
 
 	if [ -z "${version}" ]
 	then
-		lc_log ERROR "Please specify the version of DXP you would like to download."
+		lc_echo ERROR "Please specify the version of DXP you would like to download."
 
 		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
 	fi
@@ -140,7 +140,7 @@ function command_get {
 
 		rm -f /tmp/release.properties
 
-		lc_log INFO "Downloading ${bundle_url}."
+		lc_echo INFO "Downloading ${bundle_url}."
 
 		lc_download "${bundle_url}" $(basename "${bundle_url}")
 	fi
@@ -153,12 +153,12 @@ function download_hotfix {
 
 	if [ -z "${hotfix}" ]
 	then
-		lc_log ERROR "Specify the version and hotfix."
+		lc_echo ERROR "Specify the version and hotfix."
 
 		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
 	fi
 
-	lc_log INFO "Downloading hotfix."
+	lc_echo INFO "Downloading hotfix."
 
 	lc_download "https://releases.liferay.com/dxp/hotfix/${version}/liferay-dxp-${version}-${hotfix}.zip" "/tmp/liferay-dxp-${version}-${hotfix}.zip"
 }
@@ -172,7 +172,7 @@ function main {
 }
 
 function print_help {
-	lc_log INFO "Opening documentation page: https://liferay.atlassian.net/wiki/x/8oCLnQ"
+	lc_echo INFO "Opening documentation page: https://liferay.atlassian.net/wiki/x/8oCLnQ"
 
 	xdg-open "https://liferay.atlassian.net/wiki/x/8oCLnQ" &>/dev/null
 
