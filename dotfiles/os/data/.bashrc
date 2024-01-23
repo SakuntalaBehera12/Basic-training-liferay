@@ -192,6 +192,10 @@ function include_custom_bashrc {
 	fi
 }
 
+function jira {
+	xdg-open "https://liferay.atlassian.net/browse/${1}"
+}
+
 #
 # Usage:
 #
