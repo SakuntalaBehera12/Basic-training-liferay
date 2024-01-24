@@ -1,6 +1,6 @@
 <keybind key="A-g">
 	<action name="Execute">
-		<command>bash -c 'exec google-chrome-stable https://issues.liferay.com/browse/"$(xclip -o)"'</command>
+		<command>bash -c 'exec google-chrome-stable https://liferay.atlassian.net/browse/"$(xclip -o)"'</command>
 	</action>
 </keybind>
 <keybind key="A-Tab">
