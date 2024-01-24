@@ -54,13 +54,11 @@ function command_add {
 
 	check_liferay_portal_ee
 
-	local local_branch=$(git rev-parse --abbrev-ref HEAD)
-
 	local remote_branch="${fix_name}-$(date +%s)"
 
 	lc_echo INFO "Pushing to origin as ${remote_branch}."
 
-	git push origin "${local_branch}:${remote_branch}"
+	git push origin "$(git rev-parse --abbrev-ref HEAD):${remote_branch}"
 
 	local git_url=$(git remote get-url origin) 2>/dev/null
 
@@ -81,9 +79,9 @@ function command_build {
 
 	local hotfix=${2}
 
-	download_hotfix "$version" "${hotfix}"
+	download_hotfix "${version}" "${hotfix}"
 
-	local build_id=$(unzip -p "/tmp/liferay-dxp-${version}-${hotfix}.zip" hotfix.json | jq -r '.build.id')
+	local build_id=$(unzip -p "/tmp/liferay-dxp-${version}-${hotfix}.zip" hotfix.json | jq -r ".build.id")
 
 	rm -f "/tmp/liferay-dxp-${version}-${hotfix}.zip"
 
@@ -100,7 +98,7 @@ function command_checkout {
 	local hotfix=${2}
 	local version=${1}
 
-	download_hotfix "$version" "${hotfix}"
+	download_hotfix "${version}" "${hotfix}"
 
 	local git_sha=$(unzip -p "/tmp/liferay-dxp-${version}-${hotfix}.zip" hotfix.json | jq -r '.build["git-revision"]')
 
@@ -124,7 +122,7 @@ function command_get {
 
 	if [ -z "${version}" ]
 	then
-		lc_echo ERROR "Please specify the version of DXP you would like to download."
+		lc_echo ERROR "Specify the version of DXP to download."
 
 		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
 	fi
@@ -133,7 +131,7 @@ function command_get {
 
 	if [ -n "${hotfix}" ]
 	then
-		download_hotfix "$version" "${hotfix}"
+		download_hotfix "${version}" "${hotfix}"
 	else
 		lc_download "https://releases.liferay.com/dxp/${version}/release.properties" /tmp/release.properties
 
