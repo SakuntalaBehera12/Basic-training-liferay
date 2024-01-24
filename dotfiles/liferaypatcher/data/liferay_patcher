@@ -24,7 +24,6 @@ function check_liferay_portal_ee {
 	fi
 }
 
-
 function check_usage {
 	_COMMAND=${1}
 
@@ -69,7 +68,6 @@ function command_add {
 }
 
 function command_build {
-	local hotfix=${2}
 	local version=${1}
 
 	if [ -z "${version}" ]
@@ -80,6 +78,8 @@ function command_build {
 
 		return
 	fi
+
+	local hotfix=${2}
 
 	download_hotfix "$version" "${hotfix}"
 
@@ -106,7 +106,7 @@ function command_checkout {
 
 	rm -f "/tmp/liferay-dxp-${version}-${hotfix}.zip"
 
-	lc_echo INFO "Looking up git tag name for sha ${git_sha}."
+	lc_echo INFO "Looking up Git tag name for SHA ${git_sha}."
 
 	local git_tag=$(git ls-remote upstream | grep "${git_sha}" | grep refs/tags/fix-pack-fix- | head -n 1 | sed -e "s#.*/##")
 
@@ -114,14 +114,13 @@ function command_checkout {
 
 	git fetch upstream "${git_tag}"
 
-	lc_echo INFO "Checkout out as ${version}-${hotfix}."
+	lc_echo INFO "Check out as ${version}-${hotfix}."
 
 	git checkout -b "${version}-${hotfix}" FETCH_HEAD
 }
 
 function command_get {
 	local version=${1}
-	local hotfix=${2}
 
 	if [ -z "${version}" ]
 	then
@@ -129,6 +128,8 @@ function command_get {
 
 		exit "${LIFERAY_COMMON_EXIT_CODE_BAD}"
 	fi
+
+	local hotfix=${2}
 
 	if [ -n "${hotfix}" ]
 	then
@@ -146,9 +147,7 @@ function command_get {
 	fi
 }
 
-
 function download_hotfix {
-	local version=${1}
 	local hotfix=${2}
 
 	if [ -z "${hotfix}" ]
@@ -159,6 +158,8 @@ function download_hotfix {
 	fi
 
 	lc_echo INFO "Downloading hotfix."
+
+	local version=${1}
 
 	lc_download "https://releases.liferay.com/dxp/hotfix/${version}/liferay-dxp-${version}-${hotfix}.zip" "/tmp/liferay-dxp-${version}-${hotfix}.zip"
 }
@@ -172,8 +173,6 @@ function main {
 }
 
 function print_help {
-	lc_echo INFO "Opening documentation page: https://liferay.atlassian.net/wiki/x/8oCLnQ"
-
 	xdg-open "https://liferay.atlassian.net/wiki/x/8oCLnQ" &>/dev/null
 
 	exit "${LIFERAY_COMMON_EXIT_CODE_HELP}"
