@@ -4,6 +4,8 @@
 
 1. Follow the tutorial in https://www.w3schools.com/js/default.asp.
 
+1. Follow the tutorial in https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8. Complete all the courses but ***skip*** the certification projects.
+
 ## React
 
 1. Follow the tutorial in https://www.w3schools.com/react/default.asp.
