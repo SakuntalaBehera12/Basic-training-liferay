@@ -59,7 +59,10 @@ function connect {
 }
 
 function disconnect {
-	openvpn3 session-manage --config "${LIFERAY_VPN_CONFIG_FILE}" --disconnect
+	for path in $(openvpn3 sessions-list | grep -B3 "${LIFERAY_VPN_CONFIG_FILE}" | grep "Path:" | sed -e "s/.*Path:.//")
+	do
+		openvpn3 session-manage --path "${path}" --disconnect
+	done
 }
 
 function get_user_credentials {
