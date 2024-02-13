@@ -61,7 +61,7 @@ function connect {
 function disconnect {
 	for path in $(openvpn3 sessions-list | grep -B3 "${LIFERAY_VPN_CONFIG_FILE}" | grep "Path:" | sed -e "s/.*Path:.//")
 	do
-		openvpn3 session-manage --path "${path}" --disconnect
+		openvpn3 session-manage --disconnect --path "${path}"
 	done
 }
 
