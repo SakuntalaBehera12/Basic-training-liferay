@@ -956,8 +956,8 @@ function swap_caps_and_control {
 
 	echo "ACTION==\"add\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\", SUBSYSTEM==\"bluetooth\"" > /etc/udev/rules.d/99-swapcapsandcontrol.rules
 	echo "ACTION==\"remove\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\", SUBSYSTEM==\"bluetooth\"" >> /etc/udev/rules.d/99-swapcapsandcontrol.rules
-	echo "ACTION==\"bind\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\", SUBSYSTEM==\"usb\"" >> /etc/udev/rules.d/99-swapcapsandcontrol.rules
-	echo "ACTION==\"unbind\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\", SUBSYSTEM==\"usb\"" >> /etc/udev/rules.d/99-swapcapsandcontrol.rules
+	echo "ACTION==\"bind\", ENV{DEVTYPE}==\"usb_device\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\", SUBSYSTEM==\"usb\"" >> /etc/udev/rules.d/99-swapcapsandcontrol.rules
+	echo "ACTION==\"unbind\", ENV{DEVTYPE}==\"usb_device\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\", SUBSYSTEM==\"usb\"" >> /etc/udev/rules.d/99-swapcapsandcontrol.rules
 
 	udevadm control --reload
 
