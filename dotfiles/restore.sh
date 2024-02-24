@@ -103,6 +103,7 @@ function restore_packages {
 		mysql
 		netbeans
 		postman
+		qemu
 		skype
 		slack
 		smartgit
