@@ -19,6 +19,10 @@ function main {
 	unzip -q ${SEEDER_CACHE_DIR}/quickemu-4.9.2.zip -d /opt
 
 	ln -s /opt/quickemu-4.9.2 /opt/quickemu
+
+	#quickget macos ventura
+
+	#quickemu --vm macos-ventura.conf
 }
 
 main
