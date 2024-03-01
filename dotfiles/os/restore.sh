@@ -612,8 +612,8 @@ function customize_xrandr {
 
 	rm -fr /usr/share/applications/lxrandr.desktop
 
-	chmod g-x /bin/xrandr
-	chmod o-x /bin/xrandr
+	#chmod g-x /bin/xrandr
+	#chmod o-x /bin/xrandr
 }
 
 function disable_firewall {
