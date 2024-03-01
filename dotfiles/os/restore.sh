@@ -257,6 +257,16 @@ function customize_notifications {
 	rm -fr data/notification-daemon-3.20.0
 }
 
+function customize_nsswitch {
+	restore_from_original /etc/nsswitch.conf
+
+	echo "#" >> /etc/nsswitch.conf
+	echo "# Edit this file with the command: sudoedit /etc/nsswitch.conf" >> /etc/nsswitch.conf
+	echo "#" >> /etc/nsswitch.conf
+
+	echo "me ALL= sudoedit /etc/nsswitch.conf" > /etc/sudoers.d/edit_etc_nsswitch
+}
+
 function customize_nvidia {
 
 	#
@@ -1089,6 +1099,7 @@ customize_liferay_device
 customize_limits
 customize_lxdm
 customize_notifications
+customize_nsswitch
 customize_nvidia
 customize_openbox
 customize_pwquality
