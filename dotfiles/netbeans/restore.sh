@@ -7,7 +7,7 @@ source ../_common.sh
 function main {
 	rm -fr /opt/netbeans
 
-	local netbeans_version=20
+	local netbeans_version=21
 
 	download https://dlcdn.apache.org/netbeans/netbeans/${netbeans_version}/netbeans-${netbeans_version}-bin.zip
 
