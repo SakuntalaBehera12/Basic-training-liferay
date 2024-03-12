@@ -56,7 +56,7 @@ function connect {
 			echo ""
 			echo "Sign in via SAML."
 			echo ""
-			echo "Download your user locked profile to the Downloads directory and re-run the script."
+			echo "Download your user locked profile to the Downloads directory and rerun this script."
 
 			exit 1
 		fi
