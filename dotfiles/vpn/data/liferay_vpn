@@ -50,14 +50,13 @@ function connect {
 
 		if [ ! -e "${LIFERAY_VPN_CONFIG_FILE}" ]
 		then
-			echo "${LIFERAY_VPN_CONFIG_FILE} does not exist."
-			echo ""
-			echo "Go to https://vpn.${LIFERAY_VPN_LOCATION,,}.liferay.com."
+			xdg-open "https://vpn.${LIFERAY_VPN_LOCATION,,}.liferay.com"
+
+			echo "Go to https://vpn.${LIFERAY_VPN_LOCATION,,}.liferay.com (opened in another window)."
 			echo ""
 			echo "Sign in via SAML."
 			echo ""
-			echo "Download your user locked profile to your Downloads directory and re-run the scrippt.
-			and save it as as ${LIFERAY_VPN_CONFIG_FILE}."
+			echo "Download your user locked profile to the Downloads directory and re-run the script."
 
 			exit 1
 		fi
