@@ -45,7 +45,7 @@ function connect {
 		then
 			mkdir -p $(dirname ${LIFERAY_VPN_CONFIG_FILE})
 
-			cp $(grep -il "remote vpn.${LIFERAY_VPN_LOCATION}.liferay.com" "${HOME}/Downloads/"profile-*.ovpn | tail -n 1) "${LIFERAY_VPN_CONFIG_FILE}"
+			mv $(grep -il "remote vpn.${LIFERAY_VPN_LOCATION}.liferay.com" "${HOME}/Downloads/"profile-*.ovpn | tail -n 1) "${LIFERAY_VPN_CONFIG_FILE}"
 		fi
 
 		if [ ! -e "${LIFERAY_VPN_CONFIG_FILE}" ]
