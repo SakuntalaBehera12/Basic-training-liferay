@@ -279,7 +279,7 @@ function customize_nvidia {
 	# bootup.
 	#
 
-	lsmod | grep nvidia > /dev/null || return
+	#lsmod | grep nvidia > /dev/null || return
 
 	if [ ! -e /etc/modprobe.d/nouveau-blacklist.conf ]
 	then
@@ -291,6 +291,10 @@ function customize_nvidia {
 
 		grub2-mkconfig -o /boot/grub2/grub.cfg
 	fi
+
+	#
+	# https://community.frame.work/t/responded-kernel-wont-boot-6-7-3-200-fedora-workstation-39-intel-12th-gen/45027/8
+	#
 
 	#
 	# https://rpmfusion.org/Howto/NVIDIA
