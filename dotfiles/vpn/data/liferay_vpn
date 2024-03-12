@@ -41,6 +41,13 @@ function connect {
 			echo "${LIFERAY_VPN_PASSWORD}"
 		) | sudo openvpn3 session-start --config "${LIFERAY_VPN_CONFIG_FILE}"
 	else
+		if [ ! -e "${LIFERAY_VPN_CONFIG_FILE}" ] && (grep -iq "remote vpn.${LIFERAY_VPN_LOCATION}.liferay.com" "${HOME}/Downloads/"profile-*.ovpn &>/dev/null)
+		then
+			mkdir -p $(dirname ${LIFERAY_VPN_CONFIG_FILE})
+
+			cp $(grep -il "remote vpn.${LIFERAY_VPN_LOCATION}.liferay.com" "${HOME}/Downloads/"profile-*.ovpn | tail -n 1) "${LIFERAY_VPN_CONFIG_FILE}"
+		fi
+
 		if [ ! -e "${LIFERAY_VPN_CONFIG_FILE}" ]
 		then
 			echo "${LIFERAY_VPN_CONFIG_FILE} does not exist."
@@ -49,7 +56,8 @@ function connect {
 			echo ""
 			echo "Sign in via SAML."
 			echo ""
-			echo "Download your user locked profile and save it as as ${LIFERAY_VPN_CONFIG_FILE}."
+			echo "Download your user locked profile to your Downloads directory and re-run the scrippt.
+			and save it as as ${LIFERAY_VPN_CONFIG_FILE}."
 
 			exit 1
 		fi
@@ -73,7 +81,7 @@ function get_user_credentials {
 function main {
 	check_usage "${@}"
 
-	LIFERAY_VPN_CONFIG_FILE="/home/me/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn"
+	LIFERAY_VPN_CONFIG_FILE="${HOME}/.liferay-device/vpn/${LIFERAY_VPN_LOCATION}.ovpn"
 
 	if [[ "${LIFERAY_VPN_ON_OFF}" == "on" ]]
 	then
