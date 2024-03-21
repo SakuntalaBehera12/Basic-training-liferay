@@ -35,11 +35,13 @@ function install_k3d {
 function install_kubectl {
 	cat <<EOF > /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
-baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-\$basearch
+name=Kubernetes
+baseurl=https://pkgs.k8s.io/core:/stable:/v1.29/rpm/
 enabled=1
 gpgcheck=1
-gpgkey=https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
-name=Kubernetes
+gpgkey=https://pkgs.k8s.io/core:/stable:/v1.29/rpm/repodata/repomd.xml.key
+# exclude kubectl to get it from Google's google-cloud-cli repo instead
+exclude=kubectl
 EOF
 
 	dnf_install kubectl
