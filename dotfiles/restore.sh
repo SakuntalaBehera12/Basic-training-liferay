@@ -102,6 +102,7 @@ function restore_packages {
 		#lutris
 		mysql
 		netbeans
+		ngrok
 		postman
 		qemu
 		skype
