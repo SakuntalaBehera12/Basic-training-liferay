@@ -37,58 +37,32 @@
 #  /home/me/.liferay-device/me/.local/battery/percent
 #
 
-function delete_state {
-	# Delete last state files, if existing
-	if [ -f /home/me/.liferay-device/me/.local/battery/state ]
-	then
-		rm /home/me/.liferay-device/me/.local/battery/state
-	fi
 
-	if [ -f /home/me/.liferay-device/me/.local/battery/percent ]
-	then
-		rm /home/me/.liferay-device/me/.local/battery/percent
-	fi
+function delete_state {
+	# Delete last state files if existing, using a single rm command
+	rm -f /home/me/.liferay-device/me/.local/battery/{state,percent}
 }
 
 function main {
-  # If Openbox is not running with the `me` user, do nothing.
-  # (this cronjon is also running with `me`)
-	if [ $(ps ux | grep /usr/bin/openbox | grep -v grep | wc -l) -eq 0 ]
-	then
 
+	# If Openbox is not running with the `me` user, do nothing.
+	# (this cronjon is also running with `me`)
+	if ! pgrep -u "$USER" -x openbox >/dev/null; then
 		exit 1
 	fi
 
-	# Delete last state files older than 100 seconds.
-	# Only test age of existing files.
-	# This cronjob runs every minute, old files are leftover from shutdown or sleep.
-	if [ -f /home/me/.liferay-device/me/.local/battery/state ]
-	then
-		if [ -f /home/me/.liferay-device/me/.local/battery/percent ]
-		then
-			# state 1, percent 1
-			if [[ $(( $(date +%s) - $(stat -c %Y /home/me/.liferay-device/me/.local/battery/state) )) -gt 100 || \
-     		$(( $(date +%s) - $(stat -c %Y /home/me/.liferay-device/me/.local/battery/percent) )) -gt 100 ]]
-			then
-				delete_state
-			fi
-		else
-			# state 1, percent 0
-			if [[ $(( $(date +%s) - $(stat -c %Y /home/me/.liferay-device/me/.local/battery/state) )) -gt 100 ]]
-			then
-				delete_state
-			fi
-		fi
-	else
-		if [ -f /home/me/.liferay-device/me/.local/battery/percent ]
-		then
-			# state 0 percent 1
-			if [[ $(( $(date +%s) - $(stat -c %Y /home/me/.liferay-device/me/.local/battery/percent) )) -gt 100 ]]
-			then
-				delete_state
-			fi
-		fi
-	fi	
+	state_path="/home/me/.liferay-device/me/.local/battery/state"
+	percent_path="/home/me/.liferay-device/me/.local/battery/percent"
+	state_now=$(date +%s)
+	# Contains the file age in seconds, if the file exists,
+	# or $state_now - 120 (too old) if the file does not exist
+	state_age=$(( state_now - $(stat -c %Y "$state_path" 2>/dev/null || echo $((state_now - 120)) ) ))
+	percent_age=$(( state_now - $(stat -c %Y "$percent_path" 2>/dev/null || echo $((state_now - 120)) ) ))
+
+	# If any of {state,percent} state files is older than 100 seconds, or nonexistent
+	if [ $state_age -gt 100 ] || [ $percent_age -gt 100 ]; then
+		delete_state
+	fi
 
 	# Read battery state and level at the same time
 	readarray -t battery_state_percent < <(upower -i /org/freedesktop/UPower/devices/battery_BAT0 | grep "  percentage:\|  state:")
@@ -97,100 +71,48 @@ function main {
 	# Integer value: 0 ... 100
 	battery_percent=$(echo "${battery_state_percent[1]}" | grep -P -o '[0-9]+(?=%)')
 
+	# Validate battery percent
+	if [[ "${battery_percent}" -lt 0 || "${battery_percent}" -gt 100 ]]; then
+		delete_state
+		exit 1
+	fi
+
 	# Read previous state from files
-	if [ -f /home/me/.liferay-device/me/.local/battery/state ]
-	then
-		last_state=$(</home/me/.liferay-device/me/.local/battery/state)
-	fi
+	[[ -f $state_path ]] && last_state=$(<"$state_path")
+	[[ -f $percent_path ]] && last_percent=$(<"$percent_path")
 
-	if [ -f /home/me/.liferay-device/me/.local/battery/percent ]
-	then
-		last_percent=$(</home/me/.liferay-device/me/.local/battery/percent)
-	fi
-
-	# Just got larger than 94%
-	if [[ "${battery_percent}" -ge 95 && ( ! -n "${last_percent}" || "${last_percent}" -lt 95 ) ]]
-	then
-		notify-send --expire-time=10000 "Battery Full." "${battery_percent}%  ${battery_state}"
-		paplay /usr/share/sounds/freedesktop/stereo/dialog-information.oga
-		write_state
-
-		exit 0
-	# Already larger than 94%
-	elif [[ "${battery_percent}" -ge 95 && "${last_percent}" -ge 95 ]]
-	then
-		write_state
-
-		exit 0
-	fi
-
+	# Show battery percentage alerts, if needed
 	# Just got below 6%
-	if [[ "${battery_percent}" -le 5 && ( ! -n "${last_percent}" || "${last_percent}" -gt 5 ) ]]
-	then
-		notify-send --expire-time=10000 --urgency=CRITICAL "Battery Critical!!!" "${battery_percent}%  ${battery_state}"
-		paplay /usr/share/sounds/freedesktop/stereo/suspend-error.oga
-		write_state
-
-		exit 0
-	# Already below 6%
-	elif [[ "${battery_percent}" -le 5 && "${last_percent}" -le 5 ]]
-	then
-		write_state
-
-		exit 0
-	fi
-
+	if [[ "${battery_percent}" -le 5 ]]; then
+		if [[ ! "${last_percent}" || "${last_percent}" -gt 5 ]]; then
+			notify-send --expire-time=10000 --urgency=CRITICAL "Battery Critical!!!" "${battery_percent}%  ${battery_state}"
+			paplay /usr/share/sounds/freedesktop/stereo/suspend-error.oga
+		fi
 	# Just got below 11%
-	if [[ "${battery_percent}" -le 10 && ( ! -n "${last_percent}" || "${last_percent}" -gt 10 ) ]]
-	then
-		notify-send --expire-time=10000 --urgency=CRITICAL "Battery Very Low!!" "${battery_percent}%  ${battery_state}"
-		paplay /usr/share/sounds/freedesktop/stereo/dialog-warning.oga
-		paplay /usr/share/sounds/freedesktop/stereo/dialog-warning.oga
-		write_state
-
-		exit 0
-	# Already below 11%
-	elif [[ "${battery_percent}" -le 10 && "${last_percent}" -le 10 ]]
-	then
-		write_state
-
-		exit 0
-	fi
-
+	elif [[ "${battery_percent}" -le 10 ]]; then
+		if [[ ! "${last_percent}" || "${last_percent}" -gt 10 ]]; then
+			notify-send --expire-time=10000 --urgency=CRITICAL "Battery Very Low!!" "${battery_percent}%  ${battery_state}"
+			paplay /usr/share/sounds/freedesktop/stereo/dialog-warning.oga
+			paplay /usr/share/sounds/freedesktop/stereo/dialog-warning.oga
+		fi
 	# Just got below 21%
-	if [[ "${battery_percent}" -le 20 && ( ! -n "${last_percent}" || "${last_percent}" -gt 20 ) ]]
-	then
-		notify-send --expire-time=10000 "Battery Low!" "${battery_percent}%  ${battery_state}"
-		paplay /usr/share/sounds/freedesktop/stereo/dialog-warning.oga
-		write_state
-
-		exit 0
-	# Already below 21%
-	elif [[ "${battery_percent}" -le 20 && "${last_percent}" -le 20 ]]
-	then
-		write_state
-
-		exit 0
+	elif [[ "${battery_percent}" -le 20 ]]; then
+		if [[ ! "${last_percent}" || "${last_percent}" -gt 20 ]]; then
+			notify-send --expire-time=10000 "Battery Low!" "${battery_percent}%  ${battery_state}"
+			paplay /usr/share/sounds/freedesktop/stereo/dialog-warning.oga
+		fi
+	# Just got larger than 94%
+	elif [[ "${battery_percent}" -ge 95 ]]; then
+		if [[ ! "${last_percent}" || "${last_percent}" -lt 95 ]]; then
+			notify-send --expire-time=10000 "Battery Full." "${battery_percent}%  ${battery_state}"
+			paplay /usr/share/sounds/freedesktop/stereo/dialog-information.oga
+		fi
 	fi
 
-	# Between 21% and 94% (including 21 and 94)
-	if [[ "${battery_percent}" -gt 20 && "${battery_percent}" -lt 95 ]]
-	then
-		write_state
-
-		exit 0
-	fi
-
-	# Unexpected state, remove last state files and exit without saving
-	delete_state
-
-	exit 1
-}
-
-function write_state {
-	# Save state to files for next run
-	echo "${battery_state}" > /home/me/.liferay-device/me/.local/battery/state
-	echo "${battery_percent}" > /home/me/.liferay-device/me/.local/battery/percent	
+	# Always save state to files for next run
+	echo "${battery_state}" > "$state_path"
+	echo "${battery_percent}" > "$percent_path"
 }
 
 main
+
