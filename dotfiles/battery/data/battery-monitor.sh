@@ -82,28 +82,28 @@ function main {
 	[[ -f $percent_path ]] && last_percent=$(<"$percent_path")
 
 	# Show battery percentage alerts, if needed
-	# Just got below 6%
 	if [[ "${battery_percent}" -le 5 ]]; then
 		if [[ ! "${last_percent}" || "${last_percent}" -gt 5 ]]; then
+		# Just got below 6%
 			notify-send --expire-time=10000 --urgency=CRITICAL "Battery Critical!!!" "${battery_percent}%  ${battery_state}"
 			paplay /usr/share/sounds/freedesktop/stereo/suspend-error.oga
 		fi
-	# Just got below 11%
 	elif [[ "${battery_percent}" -le 10 ]]; then
 		if [[ ! "${last_percent}" || "${last_percent}" -gt 10 ]]; then
+		# Just got below 11%
 			notify-send --expire-time=10000 --urgency=CRITICAL "Battery Very Low!!" "${battery_percent}%  ${battery_state}"
 			paplay /usr/share/sounds/freedesktop/stereo/dialog-warning.oga
 			paplay /usr/share/sounds/freedesktop/stereo/dialog-warning.oga
 		fi
-	# Just got below 21%
 	elif [[ "${battery_percent}" -le 20 ]]; then
 		if [[ ! "${last_percent}" || "${last_percent}" -gt 20 ]]; then
+		# Just got below 21%
 			notify-send --expire-time=10000 "Battery Low!" "${battery_percent}%  ${battery_state}"
 			paplay /usr/share/sounds/freedesktop/stereo/dialog-warning.oga
 		fi
-	# Just got larger than 94%
 	elif [[ "${battery_percent}" -ge 95 ]]; then
 		if [[ ! "${last_percent}" || "${last_percent}" -lt 95 ]]; then
+		# Just got larger than 94%
 			notify-send --expire-time=10000 "Battery Full." "${battery_percent}%  ${battery_state}"
 			paplay /usr/share/sounds/freedesktop/stereo/dialog-information.oga
 		fi
