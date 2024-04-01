@@ -669,6 +669,19 @@ function install_autokey {
 	cp data/wmctrl_focus_on_app /usr/local/bin
 }
 
+function install_battery_notification {
+	chmod 775 data/battery_notification
+
+	cp data/battery_notification /usr/local/bin
+
+	echo "MAILTO=root" > /etc/cron.d/battery_notification
+	echo "PATH=/sbin:/bin:/usr/sbin:/usr/bin" >> /etc/cron.d/battery_notification
+	echo "SHELL=/bin/bash" >> /etc/cron.d/battery_notification
+	echo "  *  *  *  *  * me /usr/local/bin/battery_notification" >> /etc/cron.d/battery_notification
+
+	service crond restart
+}
+
 function install_bluetooth {
 
 	#
@@ -1121,6 +1134,7 @@ customize_xrandr
 disable_firewall
 disable_selinux
 install_autokey
+install_battery_notification
 install_bluetooth
 install_chrony
 install_conky

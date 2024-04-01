@@ -77,7 +77,6 @@ function restore_packages {
 		#
 		1password
 		anydesk
-		battery
 		brave
 		burpsuite
 		chrome

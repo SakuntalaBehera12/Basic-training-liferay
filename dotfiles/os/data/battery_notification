@@ -1,0 +1,71 @@
+#!/bin/bash
+
+function main {
+	if ! pgrep -u me -x openbox >/dev/null
+	then
+		exit 1
+	fi
+
+	{
+		local previous_battery_percent=$(< /home/me/.liferay-device/me/.local/battery_percent)
+	} 2> /dev/null
+
+	if [[ ! "${previous_battery_percent}" ]]
+	then
+		previous_battery_percent=100
+	fi
+
+	local battery_array
+
+	readarray -t battery_array < <(upower -i /org/freedesktop/UPower/devices/battery_BAT0 | grep "  percentage:\|  state:")
+
+	local battery_percent=$(echo "${battery_array[1]}" | grep -P -o "[0-9]+(?=%)")
+
+	write_percent ${battery_percent}
+
+	#
+	# Values: charging, discharging, fully-charged, or pending-charge
+	#
+	local battery_state=$(echo "${battery_array[0]}" | grep -o "[^ ]*$")
+
+	if [ ${battery_state} != "discharging" ]
+	then
+		exit 1
+	fi
+
+	if [[ "${battery_percent}" -le 5 ]] &&
+	   [[ "${previous_battery_percent}" -gt 5 ]]
+	then
+		text_warning
+
+		paplay /usr/share/sounds/freedesktop/stereo/suspend-error.oga
+	elif [[ "${battery_percent}" -le 10 ]] &&
+		 [[ "${previous_battery_percent}" -gt 10 ]]
+	then
+		text_warning
+
+		for i in {1..5}
+		do
+			paplay /usr/share/sounds/freedesktop/stereo/bell.oga
+		done
+	elif [[ "${battery_percent}" -le 20 ]] &&
+		 [[ "${previous_battery_percent}" -gt 20 ]]
+	then
+		text_warning
+
+		for i in {1..3}
+		do
+			paplay /usr/share/sounds/freedesktop/stereo/bell.oga
+		done
+	fi
+}
+
+function text_warning {
+	notify-send "Battery is at ${battery_percent}%."
+}
+
+function write_percent {
+	echo ${1} > /home/me/.liferay-device/me/.local/battery_percent
+}
+
+main
