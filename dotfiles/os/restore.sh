@@ -301,6 +301,22 @@ function customize_nvidia {
 	#
 
 	#dnf_install akmod-nvidia
+
+	#
+	# https://invariance.dev/2021-04-13-repair-windows-efi-partition-after-dual-boot-installation.html
+	#
+
+	#
+	# Repair Computer > Troubleshoot > Advanced > Command Prompt
+	#
+	# diskpart
+	# diskpart> list disk
+	# diskpart> sel disk 0
+	# diskpart> list vol
+	# diskpart> sel vol 0 // EFI volume
+	# diskpart> assign letter=F
+	# diskpart> exit
+	# bcdboot C:\Windows /s F: /f ALL
 }
 
 function customize_openbox {
