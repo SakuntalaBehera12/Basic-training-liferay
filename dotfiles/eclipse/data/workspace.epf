@@ -2,7 +2,7 @@
 \!/=
 /configuration/org.eclipse.core.net/org.eclipse.core.net.hasMigrated=true
 /configuration/org.eclipse.ui.ide/MAX_RECENT_WORKSPACES=10
-/configuration/org.eclipse.ui.ide/RECENT_WORKSPACES=/home/brian/eclipse-workspace
+/configuration/org.eclipse.ui.ide/RECENT_WORKSPACES=/home/me/eclipse-workspace
 /configuration/org.eclipse.ui.ide/RECENT_WORKSPACES_PROTOCOL=3
 /configuration/org.eclipse.ui.ide/SHOW_RECENT_WORKSPACES=true
 /configuration/org.eclipse.ui.ide/SHOW_WORKSPACE_SELECTION_DIALOG=false
@@ -10,8 +10,8 @@
 /instance/org.eclipse.core.resources/version=1
 /instance/org.eclipse.debug.ui/org.eclipse.debug.ui.PREF_LAUNCH_PERSPECTIVES=<?xml version\="1.0" encoding\="UTF-8" standalone\="no"?>\n<launchPerspectives/>\n
 /instance/org.eclipse.debug.ui/preferredTargets=default\:default|
-/instance/org.eclipse.egit.core/GitRepositoriesView.GitDirectories=/home/brian/dev/projects/github/com-liferay-osb-asah-private/.git\:/home/brian/dev/projects/github/liferay-portal/.git\:/home/brian/dev/projects/github/com-liferay-vulcan/.git\:/home/brian/dev/projects/github/liferay-portal-ee-7.0.x/.git\:
-/instance/org.eclipse.egit.core/GitRepositoriesView.GitDirectories.relative=/home/brian/dev/projects/github/com-liferay-osb-asah-private/.git\:/home/brian/dev/projects/github/liferay-portal/.git\:/home/brian/dev/projects/github/com-liferay-vulcan/.git\:/home/brian/dev/projects/github/liferay-portal-ee-7.0.x/.git\:
+/instance/org.eclipse.egit.core/GitRepositoriesView.GitDirectories=/home/me/dev/projects/com-liferay-osb-asah-private/.git\:/home/me/dev/projects/liferay-portal/.git\:/home/me/dev/projects/com-liferay-vulcan/.git\:/home/me/dev/projects/liferay-portal-ee-7.0.x/.git\:
+/instance/org.eclipse.egit.core/GitRepositoriesView.GitDirectories.relative=/home/me/dev/projects/com-liferay-osb-asah-private/.git\:/home/me/dev/projects/liferay-portal/.git\:/home/me/dev/projects/com-liferay-vulcan/.git\:/home/me/dev/projects/liferay-portal-ee-7.0.x/.git\:
 /instance/org.eclipse.epp.logging.aeri.ide/configured=true
 /instance/org.eclipse.epp.logging.aeri.ide/resetSendMode=KEEP
 /instance/org.eclipse.epp.logging.aeri.ide/resetSendModeOn=0
@@ -431,8 +431,8 @@
 /instance/org.eclipse.pde.api.tools/knownEEFragments=
 /instance/org.eclipse.recommenders.completion.rcp/completion_tips_seen=org.eclipse.recommenders.completion.rcp.tips.discovery\:org.eclipse.recommenders.completion.rcp.tips.types
 /instance/org.eclipse.rse.core/activeuserprofiles=Team;localhost;new-host-2
-/instance/org.eclipse.rse.core/org.eclipse.rse.systemtype.local.systemType.defaultUserId=brian
-/instance/org.eclipse.rse.core/useridperkey=localhost.Local\=brian;
+/instance/org.eclipse.rse.core/org.eclipse.rse.systemtype.local.systemType.defaultUserId=me
+/instance/org.eclipse.rse.core/useridperkey=localhost.Local\=me;
 /instance/org.eclipse.rse.ui/org.eclipse.rse.preferences.order.connections=localhost.Local
 /instance/org.eclipse.search/org.eclipse.search.defaultPerspective=org.eclipse.search.defaultPerspective.none
 /instance/org.eclipse.team.ui/org.eclipse.team.ui.first_time=false

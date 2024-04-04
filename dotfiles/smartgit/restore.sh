@@ -26,9 +26,3 @@ run_as_me mkdir -p /home/me/.config/smartgit
 rm -fr /home/me/.config/smartgit/*
 
 run_as_me cp -R data/smartgit/* /home/me/.config/smartgit
-
-for file_name in /home/me/.config/smartgit/20.1/*.yml
-do
-	sed -i s@/home/brian/@/home/me/@ ${file_name}
-	sed -i s@/projects/github/@/projects/@ ${file_name}
-done

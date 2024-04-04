@@ -1,5 +1,5 @@
 gitRootSettingsSet:
-    root-/home/brian/dev/projects/github/com-liferay-osb-asah-private:
+    root-/home/me/dev/projects/com-liferay-osb-asah-private:
         commitNotes:
             commitNotesHistory: []
         databaseCleanup: {}
@@ -15,7 +15,7 @@ gitRootSettingsSet:
         merge:
             logRootSettings: {}
         push: {pushCurrentBranch: true}
-    root-/home/brian/dev/projects/github/liferay-portal:
+    root-/home/me/dev/projects/liferay-portal:
         commitNotes:
             commitNotesHistory: [LPS-87741 Regen, LPS-87741 Rename entities]
         databaseCleanup: {lastKnownTimeWhereRepositoryWasOK: 1494451785727}
@@ -31,7 +31,7 @@ gitRootSettingsSet:
         merge:
             logRootSettings: {}
         push: {pushCurrentBranch: true}
-    root-/home/brian/dev/projects/github/liferay-portal-7.0.x:
+    root-/home/me/dev/projects/liferay-portal-7.0.x:
         commitNotes:
             commitNotesHistory: [LPS-87961 Sync with 7.1.x]
         databaseCleanup: {}
@@ -45,7 +45,7 @@ gitRootSettingsSet:
         merge:
             logRootSettings: {}
         push: {pushCurrentBranch: true}
-    root-/home/brian/dev/projects/github/liferay-portal-7.0.x-private:
+    root-/home/me/dev/projects/liferay-portal-7.0.x-private:
         commitNotes:
             commitNotesHistory: []
         databaseCleanup: {}
@@ -59,7 +59,7 @@ gitRootSettingsSet:
         merge:
             logRootSettings: {}
         push: {pushCurrentBranch: true}
-    root-/home/brian/dev/projects/github/liferay-portal-7.1.x:
+    root-/home/me/dev/projects/liferay-portal-7.1.x:
         commitNotes:
             commitNotesHistory: [APIO-302 Sync with latest portal master]
         databaseCleanup: {}
@@ -73,7 +73,7 @@ gitRootSettingsSet:
         merge:
             logRootSettings: {}
         push: {pushCurrentBranch: true}
-    root-/home/brian/dev/projects/github/liferay-portal-7.1.x-private:
+    root-/home/me/dev/projects/liferay-portal-7.1.x-private:
         commitNotes:
             commitNotesHistory: []
         databaseCleanup: {}
@@ -87,7 +87,7 @@ gitRootSettingsSet:
         merge:
             logRootSettings: {}
         push: {pushCurrentBranch: true}
-    root-/home/brian/dev/projects/github/liferay-portal-master-private:
+    root-/home/me/dev/projects/liferay-portal-master-private:
         commitNotes:
             commitNotesHistory: []
         databaseCleanup: {}
@@ -111,7 +111,7 @@ gitRootSettingsSet:
         merge:
             logRootSettings: {}
         push: {}
-    root/home/brian/dev/projects/github/com-liferay-osb-faro-private:
+    root/home/me/dev/projects/com-liferay-osb-faro-private:
         commitNotes: {}
         databaseCleanup: {}
         journal: {}
@@ -122,7 +122,7 @@ gitRootSettingsSet:
         merge:
             logRootSettings: {}
         push: {}
-    root/home/brian/dev/projects/github/liferay-learn:
+    root/home/me/dev/projects/liferay-learn:
         commitNotes: {}
         databaseCleanup: {}
         journal: {}
@@ -133,7 +133,7 @@ gitRootSettingsSet:
         merge:
             logRootSettings: {}
         push: {}
-    root/home/brian/dev/projects/github/liferay-portal-7.2.x:
+    root/home/me/dev/projects/liferay-portal-7.2.x:
         commitNotes: {}
         databaseCleanup: {}
         journal: {}
@@ -144,7 +144,7 @@ gitRootSettingsSet:
         merge:
             logRootSettings: {}
         push: {}
-    root/home/brian/dev/projects/github/liferay-portal-7.2.x-private:
+    root/home/me/dev/projects/liferay-portal-7.2.x-private:
         commitNotes: {}
         databaseCleanup: {}
         journal: {}
@@ -154,7 +154,7 @@ gitRootSettingsSet:
         merge:
             logRootSettings: {}
         push: {}
-    root/home/brian/dev/projects/github/liferay-portal-7.3.x:
+    root/home/me/dev/projects/liferay-portal-7.3.x:
         commitNotes: {}
         databaseCleanup: {}
         journal: {}
@@ -164,7 +164,7 @@ gitRootSettingsSet:
         merge:
             logRootSettings: {}
         push: {}
-    root/home/brian/dev/projects/github/liferay-portal-7.3.x-private:
+    root/home/me/dev/projects/liferay-portal-7.3.x-private:
         commitNotes: {}
         databaseCleanup: {}
         journal: {}
@@ -174,10 +174,10 @@ gitRootSettingsSet:
         merge:
             logRootSettings: {}
         push: {}
-    roots: [~/dev/projects/github/liferay-portal-7.0.x-private, ~/dev/projects/github/liferay-portal,
-        ~/dev/projects/github/liferay-portal-master-private, ~/dev/projects/github/liferay-portal-7.1.x-private,
-        ~/dev/projects/github/liferay-portal-7.0.x, ~/dev/projects/github/liferay-portal-7.1.x,
-        ~/dev/projects/github/com-liferay-osb-asah-private, ~/dev/projects/github/com-liferay-osb-faro-private]
+    roots: [~/dev/projects/liferay-portal-7.0.x-private, ~/dev/projects/liferay-portal,
+        ~/dev/projects/liferay-portal-master-private, ~/dev/projects/liferay-portal-7.1.x-private,
+        ~/dev/projects/liferay-portal-7.0.x, ~/dev/projects/liferay-portal-7.1.x,
+        ~/dev/projects/com-liferay-osb-asah-private, ~/dev/projects/com-liferay-osb-faro-private]
 hgRootSettingsSet:
     roots: []
 pushMultiRoot: {}

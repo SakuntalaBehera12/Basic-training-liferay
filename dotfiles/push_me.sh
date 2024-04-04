@@ -54,27 +54,6 @@ function authorize_ssh {
 	fi
 }
 
-function fix_git_configs {
-
-	#
-	# TODO Remove this method when is_brian is removed because all seeders are
-	# "me" and do not have a work directory for liferay-portal
-	#
-
-	ssh ${PUSH_ME_SSH_FLAGS} me@${1} "sed -i '/work-dir = \/home\/brian\/dev\/work\/github\/liferay-portal/d' /home/me/dev/projects/liferay-portal/.git/config"
-	ssh ${PUSH_ME_SSH_FLAGS} me@${1} "sed -i '/work-dir = \/home\/me\/dev\/work\/github\/liferay-portal/d' /home/me/dev/projects/liferay-portal/.git/config"
-
-	ssh ${PUSH_ME_SSH_FLAGS} me@${1} sed -i s@/github/@/@g /home/me/dev/projects/liferay-portal-ee/.git/config
-	ssh ${PUSH_ME_SSH_FLAGS} me@${1} sed -i s@/home/brian@/home/me@g /home/me/dev/projects/liferay-portal-ee/.git/config
-}
-
-function is_brian {
-	if [[ ! $(whoami) == "brian" ]]
-	then
-		return 1
-	fi
-}
-
 function main {
 	local flags="--seeder-ip=$(hostname -I | awk '{print $1}')--"
 	local ips=()
@@ -109,16 +88,13 @@ function main {
 
 	if [[ ${flags} == **--update-repos--** ]]
 	then
-		if ! is_brian
-		then
-			cp /home/me/dev/projects/liferay-basic-training/dotfiles/os/data/update_repositories /home/me/dev/projects
+		cp /home/me/dev/projects/liferay-basic-training/dotfiles/os/data/update_repositories /home/me/dev/projects
 
-			/home/me/dev/projects/update_repositories
+		/home/me/dev/projects/update_repositories
 
-			cp /home/me/dev/projects/liferay-basic-training/dotfiles/os/data/gc_repositories /home/me/dev/projects
+		cp /home/me/dev/projects/liferay-basic-training/dotfiles/os/data/gc_repositories /home/me/dev/projects
 
-			/home/me/dev/projects/gc_repositories
-		fi
+		/home/me/dev/projects/gc_repositories
 	fi
 
 	for ip in ${ips[@]}
@@ -151,8 +127,6 @@ function main {
 
 		if [[ ${flags} != **--skip-liferay-repos--** ]]
 		then
-			fix_git_configs ${ip}
-
 			ssh ${PUSH_ME_SSH_FLAGS} me@${ip} /home/me/dev/projects/prepare_repositories
 		fi
 	done
@@ -248,11 +222,6 @@ function sync_repository {
 
 	local projects_dir="/home/me/dev/projects"
 
-	if is_brian
-	then
-		projects_dir="/home/brian/dev/projects/github"
-	fi
-
 	if [ ! -e ${projects_dir}/${2} ]
 	then
 		echo ""
@@ -261,7 +230,7 @@ function sync_repository {
 		exit
 	fi
 
-	rsync --archive --delete --exclude *.brian.* --exclude *.me.* --info=progress2 --rsh="ssh ${PUSH_ME_SSH_FLAGS}" ${projects_dir}/${2} me@${1}:/home/me/dev/projects
+	rsync --archive --delete --exclude *.me.* --info=progress2 --rsh="ssh ${PUSH_ME_SSH_FLAGS}" ${projects_dir}/${2} me@${1}:/home/me/dev/projects
 
 	write_git_config ${2}
 

@@ -145,5 +145,5 @@ hgLogLayout.mainIsDefault: true
 hgProjectLayout.mainIsDefault: true
 hgViewFileFilter: {}
 indexEditorFrame: {}
-lastRepositoryPath: /home/brian/dev/projects/github/com-liferay-osb-faro-private
+lastRepositoryPath: /home/me/dev/projects/com-liferay-osb-faro-private
 log.files.git.separateWtIndex: true
