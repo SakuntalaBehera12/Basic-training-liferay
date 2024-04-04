@@ -142,7 +142,10 @@ function main {
 			sync_repository ${ip} liferay-qa-websites-ee
 		fi
 
-		scp ${PUSH_ME_SSH_FLAGS} /tmp/seeder.crt me@${ip}:/tmp
+		if [ -e /tmp/seeder.crt ]
+		then
+			scp ${PUSH_ME_SSH_FLAGS} /tmp/seeder.crt me@${ip}:/tmp
+		fi
 
 		ssh ${PUSH_ME_SSH_FLAGS} root@${ip} /home/me/dev/projects/liferay-basic-training/dotfiles/restore.sh ${flags}
 
