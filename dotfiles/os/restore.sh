@@ -72,6 +72,10 @@ function customize_git {
 	run_as_me cp data/gc_repositories /home/me/dev/projects
 	run_as_me cp data/prepare_repositories /home/me/dev/projects
 	run_as_me cp data/update_repositories /home/me/dev/projects
+
+	dnf_add_repo https://cli.github.com/packages/rpm/gh-cli.repo
+
+	dnf_install gh
 }
 
 function customize_hostname {
