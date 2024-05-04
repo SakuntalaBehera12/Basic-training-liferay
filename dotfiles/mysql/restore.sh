@@ -8,8 +8,13 @@ source ../_common.sh
 # See os/restore.sh#customize_dnf where mysql-community-server is excluded.
 #
 
-rpm_install mysql80-community-release https://repo.mysql.com/mysql80-community-release-fc$(rpm -E %fedora)-4.noarch.rpm
+#
+# https://dev.mysql.com/downloads/repo/yum
+#
 
-dnf_install mysql-community-client mysql-workbench-community
+rpm_install mysql84-community-release https://repo.mysql.com/mysql84-community-release-fc$(rpm -E %fedora)-1.noarch.rpm
+
+dnf_install mysql-community-client
+#dnf_install mysql-workbench-community
 
 cp data/client.cnf /etc/my.cnf.d

@@ -7,7 +7,7 @@ source ../_common.sh
 SCREEN_LOCK_TIMEOUT=15
 
 function check_fedora_version {
-	local supported_fedora_version="38"
+	local supported_fedora_version="40"
 
 	if [ $(rpm -E %fedora) != ${supported_fedora_version} ]
 	then
