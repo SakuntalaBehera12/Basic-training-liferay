@@ -25,7 +25,13 @@ function install_liferay_vpn {
 }
 
 function install_openvpn {
-	dnf -qy copr enable dsommers/openvpn3
+
+	#
+	# https://download.copr.fedorainfracloud.org/results/dsommers
+	#
+
+	#dnf -qy copr enable dsommers/openvpn3
+	dnf -qy copr enable dsommers/openvpn3-devsnapshots
 
 	dnf_install openvpn openvpn3-client
 

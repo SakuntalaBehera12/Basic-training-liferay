@@ -21,7 +21,7 @@ source ../_common.sh
 # https://www.reddit.com/r/Fedora/comments/vnfpil/comment/ig1c5zn
 #
 
-dnf_install gtkglext-libs minizip-compat
+dnf_install gtkglext-libs minizip-ng-compat
 
 #
 # https://ask.fedoraproject.org/t/solved-libpangox-1-0-is-missing-in-fedora-34/16018
