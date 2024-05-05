@@ -8,7 +8,6 @@
 		"triggerInside": false,
 		"wordChars": "[\\w]"
 	},
-	"description": "Selection Test",
 	"filter": {
 		"isRecursive": false,
 		"regex": null
@@ -20,11 +19,8 @@
 	},
 	"modes": [
 	],
-	"omitTrigger": false,
-	"prompt": false,
 	"showInTrayMenu": false,
-	"store": {
-	},
-	"type": "script",
+	"title": "Scripts",
+	"type": "folder",
 	"usageCount": 0
 }
