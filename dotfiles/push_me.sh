@@ -175,7 +175,7 @@ function start_squid {
 			--env TZ=UTC \
 			--publish 3128:3128 \
 			--publish 3129:3129 \
-			liferay/squid:5.0.54-20231121042952 > /dev/null 2>&1
+			liferay/squid:5.0.59-20240502143939 > /dev/null 2>&1
 
 		#
 		# Wait for /tmp/seeder.crt to generate.
