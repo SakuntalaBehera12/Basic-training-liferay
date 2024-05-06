@@ -14,6 +14,12 @@ function install_cisco_anyconnect {
 
 	rm -f data/*.rpm
 	rm -f data/CiscoSystemsInc.pgp
+
+	#
+	# There seems to be an RPM lock after installing Cisco AnyConnect.
+	#
+
+	sleep 60
 }
 
 function install_liferay_vpn {
