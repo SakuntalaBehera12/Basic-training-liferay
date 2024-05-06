@@ -3,7 +3,7 @@
 set -e
 
 PUSH_ME_SSH_FLAGS="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -q"
-SQUID_CONTAINER_NAME="liferay-dotfiles-seeder-squid-2023-11-21"
+SQUID_CONTAINER_NAME="liferay-dotfiles-seeder-squid-$(date +%Y-%m-%d)"
 
 function authorize_ssh {
 
