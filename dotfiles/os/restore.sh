@@ -982,12 +982,7 @@ function swap_caps_and_control {
 	# https://unix.stackexchange.com/questions/98849/how-can-i-write-a-idempotent-xmodmap
 	#
 
-	echo "#!/bin/bash" > /usr/local/bin/swap_caps_and_control
-	echo "" >> /usr/local/bin/swap_caps_and_control
-	echo "export DISPLAY=:0" >> /usr/local/bin/swap_caps_and_control
-	echo "export XAUTHORITY=/home/me/.Xauthority" >> /usr/local/bin/swap_caps_and_control
-	echo "" >> /usr/local/bin/swap_caps_and_control
-	echo "/usr/bin/setxkbmap && /usr/bin/xmodmap /home/me/.Xmodmap" >> /usr/local/bin/swap_caps_and_control
+	cp data/swap_caps_and_control /usr/local/bin
 
 	chmod u+x /usr/local/bin/swap_caps_and_control
 

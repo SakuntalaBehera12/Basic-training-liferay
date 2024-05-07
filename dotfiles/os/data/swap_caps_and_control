@@ -1,0 +1,6 @@
+#!/bin/bash
+
+export DISPLAY=:0
+export XAUTHORITY=/home/me/.Xauthority
+
+/usr/bin/setxkbmap && /usr/bin/xmodmap /home/me/.Xmodmap
