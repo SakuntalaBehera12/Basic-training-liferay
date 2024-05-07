@@ -14,11 +14,20 @@ function main {
 
 	rm -fr /opt/quickemu*
 
-	download https://github.com/quickemu-project/quickemu/archive/refs/tags/4.9.2.zip quickemu-4.9.2.zip
+	#
+	# https://github.com/quickemu-project/quickemu/issues/973
+	# https://www.reddit.com/r/Fedora/comments/1cf5jpu/switching_from_wget_to_wget2_suddenly_in_fedora
+	#
 
-	unzip -q ${SEEDER_CACHE_DIR}/quickemu-4.9.2.zip -d /opt
+	#download https://github.com/quickemu-project/quickemu/archive/refs/tags/4.9.2.zip quickemu-4.9.2.zip
 
-	ln -s /opt/quickemu-4.9.2 /opt/quickemu
+	local version=bad6ad7cd74574736532129f497f7329b8124281
+
+	download https://codeload.github.com/quickemu-project/quickemu/zip/${version} quickemu-${version}.zip
+
+	unzip -q ${SEEDER_CACHE_DIR}/quickemu-${version}.zip -d /opt
+
+	ln -s /opt/quickemu-${version} /opt/quickemu
 
 	#quickget macos ventura
 
