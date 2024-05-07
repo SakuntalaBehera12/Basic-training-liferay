@@ -12,7 +12,7 @@ At minimum, a developer must type faster than 70 words per minute. An average de
 
    ![](images/02.png)
 
-1. Practice 10 minutes a day until you break out of the bad habit of using the wrong fingers.
+1. Practice 60 minutes a day until you break out of the bad habit of using the wrong fingers.
 
    You must learn to type letters, numbers, and symbols while using all fingers correctly without looking at your keyboard.
 
