@@ -10,7 +10,7 @@ function main {
 	# https://github.com/quickemu-project/quickemu
 	#
 
-	dnf_install edk2-tools lsb procps qemu spice-gtk-tools
+	dnf_install edk2-tools lsb procps qemu socat spice-gtk-tools
 
 	rm -fr /opt/quickemu*
 
