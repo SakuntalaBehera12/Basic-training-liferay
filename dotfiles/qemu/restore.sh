@@ -29,9 +29,21 @@ function main {
 
 	ln -s /opt/quickemu-${version} /opt/quickemu
 
+	#
+	# Download and start macOS Ventura.
+	#
+
 	#quickget macos ventura
 
 	#quickemu --vm macos-ventura.conf
+
+	#
+	# Download and start Windows 11.
+	#
+
+	#quickget windows 11
+
+	#quickemu --vm windows-11.conf
 }
 
 main
