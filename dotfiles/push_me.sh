@@ -78,13 +78,13 @@ function main {
 		authorize_ssh root ${ip}
 	done
 
-	#--do-not-use-squid
 	#--only-os
 	#--os-hostname=ryzen-6900hx-rec-1
 	#--skip-check-liferay-device
 	#--skip-liferay-repos
 	#--skip-sentinelone
 	#--update-repos
+	#--use-squid
 
 	if [[ ${flags} == **--update-repos--** ]]
 	then
@@ -145,7 +145,7 @@ function prepare_seeder_cache {
 }
 
 function start_squid {
-	if [[ ${@} == **--do-not-use-squid--** ]]
+	if [[ ${@} != **--use-squid--** ]]
 	then
 		return
 	fi
@@ -204,7 +204,7 @@ function start_squid {
 }
 
 function stop_squid {
-	if [[ ${@} == **--do-not-use-squid--** ]]
+	if [[ ${@} != **--use-squid--** ]]
 	then
 		return
 	fi

@@ -3,7 +3,7 @@
 source /home/me/dev/projects/liferay-basic-training/dotfiles/_common.sh
 
 function disable_proxy {
-	if [[ ${@} == **--do-not-use-squid--** ]]
+	if [[ ${@} != **--use-squid--** ]]
 	then
 		return
 	fi
@@ -17,7 +17,7 @@ function disable_proxy {
 }
 
 function enable_proxy {
-	if [[ ${@} == **--do-not-use-squid--** ]]
+	if [[ ${@} != **--use-squid--** ]]
 	then
 		return
 	fi
