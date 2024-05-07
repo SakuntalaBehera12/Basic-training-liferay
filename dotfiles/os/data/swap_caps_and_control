@@ -4,3 +4,13 @@ export DISPLAY=:0
 export XAUTHORITY=/home/me/.Xauthority
 
 /usr/bin/setxkbmap && /usr/bin/xmodmap /home/me/.Xmodmap
+
+#
+# https://www.math.cmu.edu/~gautam/sj/blog/20171207-keyboard-settings.html
+#
+
+if [ -e /sys/module/hid_apple/parameters ]
+then
+	echo 2 > /sys/module/hid_apple/parameters/fnmode
+	echo 1 > /sys/module/hid_apple/parameters/swap_opt_cmd
+fi
