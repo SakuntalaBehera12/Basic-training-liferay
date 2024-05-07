@@ -41,9 +41,9 @@ function main {
 	# Download and start Windows 11.
 	#
 
-	#quickget windows 11
+	#quickget windows 11 "English (United States)"
 
-	#quickemu --vm windows-11.conf
+	#quickemu --vm windows-11-English-United-States.conf
 }
 
 main
