@@ -26,7 +26,7 @@ At minimum, a developer must type faster than 70 words per minute. An average de
 
 Go to https://www.typing.com/student/tests. Take the one minute test.
 
-Slack ***Brian Chan*** your score.
+Slack ***Brian Chan*** your score. If you do not do this, then he will think that you are either not reading this or that you do not follow instructions.
 
 ## Do You Want to Be a Code Ninja?
 
