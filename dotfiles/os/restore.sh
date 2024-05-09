@@ -55,7 +55,7 @@ function customize_dnf {
 
 	echo "#/bin/bash" > /usr/local/bin/dnf_upgrade
 	echo "" >> /usr/local/bin/dnf_upgrade
-	echo "/bin/dnf -y upgrade --nogpgcheck --refresh" >> /usr/local/bin/dnf_upgrade
+	echo "/bin/dnf --assumeyes --nogpgcheck --refresh upgrade" >> /usr/local/bin/dnf_upgrade
 
 	chmod u+x /usr/local/bin/dnf_upgrade
 
