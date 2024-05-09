@@ -56,10 +56,14 @@ function customize_dnf {
 	echo "#/bin/bash" > /usr/local/bin/dnf_upgrade
 	echo "" >> /usr/local/bin/dnf_upgrade
 	echo "/bin/dnf --assumeyes --nogpgcheck --refresh upgrade" >> /usr/local/bin/dnf_upgrade
+	echo "" >> /usr/local/bin/dnf_upgrade
+	echo "#" >> /usr/local/bin/dnf_upgrade
+	echo "# To run this script, type: sudo dnf_upgrade" >> /usr/local/bin/dnf_upgrade
+	echo "#" >> /usr/local/bin/dnf_upgrade
 
 	chmod u+x /usr/local/bin/dnf_upgrade
 
-	echo "ALL ALL=NOPASSWD: /usr/local/bin/dnf_upgrade" > /etc/sudoers.d/dnf_upgrade
+	echo "me ALL= /usr/local/bin/dnf_upgrade" > /etc/sudoers.d/dnf_upgrade
 }
 
 function customize_git {
