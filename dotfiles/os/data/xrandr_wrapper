@@ -1,0 +1,34 @@
+#!/bin/bash
+
+function main {
+	local usage_count_file="/usr/local/bin/xrandr_wrapper.usage_count"
+
+	if [ ! -e "${usage_count_file}" ]
+	then
+		echo -n 0 > "${usage_count_file}"
+	fi
+
+	local usage_count=$(< "${usage_count_file}")
+	local usage_max=100
+
+	echo ""
+
+	if [[ ${usage_count} -gt ${usage_max} ]]
+	then
+		echo "You have exceeded your usage of xrandr_wrapper."
+		echo ""
+
+		exit
+	fi
+
+	echo "You are allowed to use xrandr_wrapper $((usage_max - usage_count)) more times."
+	echo ""
+
+	echo -n $((usage_count + 1)) > "${usage_count_file}"
+
+	sleep 3
+
+	xrandr "${@}"
+}
+
+main "${@}"

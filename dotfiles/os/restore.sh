@@ -650,6 +650,12 @@ function customize_xrandr {
 
 	chmod g-x /bin/xrandr
 	chmod o-x /bin/xrandr
+
+	chmod 744 data/xrandr_wrapper
+
+	cp data/xrandr_wrapper /usr/local/bin
+
+	echo "ALL ALL=NOPASSWD: /usr/local/bin/xrandr_wrapper" > /etc/sudoers.d/xrandr_monitor
 }
 
 function disable_firewall {
