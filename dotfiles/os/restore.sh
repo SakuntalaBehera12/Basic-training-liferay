@@ -1070,6 +1070,7 @@ function update_packages {
 		htop \
 		jq \
 		kdialog \
+		kmag \
 		livecd-tools \
 		lshw \
 		maim \
