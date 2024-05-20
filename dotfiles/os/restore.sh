@@ -655,6 +655,11 @@ function customize_xrandr {
 
 	cp data/xrandr_wrapper /usr/local/bin
 
+	if [[ ${@} == **--unlimited-xrandr--** ]]
+	then
+		sed -i "s/local usage_max=100/local usage_max=999999/" /usr/local/bin/xrandr_wrapper
+	fi
+
 	echo "ALL ALL=NOPASSWD: /usr/local/bin/xrandr_wrapper" > /etc/sudoers.d/xrandr_wrapper
 }
 
@@ -1164,7 +1169,7 @@ customize_vi
 customize_wifi
 customize_xdg_settings
 customize_xinput
-customize_xrandr
+customize_xrandr ${@}
 disable_firewall
 disable_selinux
 install_autokey

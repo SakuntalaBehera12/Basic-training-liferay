@@ -83,6 +83,7 @@ function main {
 	#--skip-check-liferay-device
 	#--skip-liferay-repos
 	#--skip-sentinelone
+	#--unlimited-xrandr--
 	#--update-repos
 	#--use-squid
 
