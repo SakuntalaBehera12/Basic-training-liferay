@@ -865,6 +865,16 @@ function install_pdftk {
 	dnf_install pdftk
 }
 
+function install_printer {
+	dnf_install system-config-printer
+
+	restore_from_original /usr/share/applications/system-config-printer.desktop
+
+	sed -i "s@Exec=system-config-printer@Exec=sudo system-config-printer@" /usr/share/applications/system-config-printer.desktop
+
+	echo "ALL ALL=NOPASSWD: /usr/bin/system-config-printer" > /etc/sudoers.d/system-config-printer
+}
+
 function install_rpm_fusion {
 	rpm_install rpmfusion-free-release http://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
 	rpm_install rpmfusion-nonfree-release http://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
@@ -1184,6 +1194,7 @@ install_fonts
 install_heif
 install_pavucontrol
 install_pdftk
+install_printer
 install_terminator
 install_thunar
 install_ulauncher
