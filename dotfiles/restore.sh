@@ -108,6 +108,7 @@ function restore_packages {
 		skype
 		slack
 		smartgit
+		smplayer
 		sublime
 		virtualbox
 		vlc
