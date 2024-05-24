@@ -756,6 +756,15 @@ function install_conky {
 	# https://unix.stackexchange.com/questions/89571/how-to-get-volume-level-from-the-command-line
 	#
 
+	if [ -e /home/me/.conky.lua ]
+	then
+		chattr -i /home/me/.conky.lua
+	fi
+
+	cp data/.conky.lua /home/me
+
+	chattr +i /home/me/.conky.lua
+
 	if [ -e /home/me/.conkyrc ]
 	then
 		chattr -i /home/me/.conkyrc
