@@ -68,7 +68,7 @@ function main {
 	install_liferay_vpn
 	install_openconnect
 	install_openvpn
-	install_perimeter_81
+	#install_perimeter_81
 	install_vpnc
 }
 
