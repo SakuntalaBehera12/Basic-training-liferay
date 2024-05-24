@@ -1039,8 +1039,8 @@ function swap_caps_and_control {
 	rm -f /etc/udev/rules.d/*swapcapsandcontrol*.rules
 
 	echo "ACTION==\"add\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\"" > /etc/udev/rules.d/99-swapcapsandcontrol.rules
-	echo "ACTION==\"remove\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\"\"" >> /etc/udev/rules.d/99-swapcapsandcontrol.rules
 	echo "ACTION==\"bind\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\"" >> /etc/udev/rules.d/99-swapcapsandcontrol.rules
+	echo "ACTION==\"remove\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\"\"" >> /etc/udev/rules.d/99-swapcapsandcontrol.rules
 	echo "ACTION==\"unbind\", RUN+=\"/bin/sudo /usr/local/bin/swap_caps_and_control\"" >> /etc/udev/rules.d/99-swapcapsandcontrol.rules
 
 	udevadm control --reload
