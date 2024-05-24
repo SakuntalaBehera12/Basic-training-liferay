@@ -43,5 +43,5 @@ ${color2}Dalian${color}      ${tztime Asia/Shanghai %H:%M}
 ${color2}Tokyo${color}       ${tztime Asia/Tokyo %H:%M}
 ${color2}Sydney${color}      ${tztime Australia/Sydney %H:%M}
 ${if_match ${battery_percent} > 0}
-${color2}Battery${color}     ${battery_percent}% ${if_match "${battery}" == "charged"}P${else}U${endif}${endif}
+${color2}Battery${color}     ${battery_short}${endif}
 ${color2}Volume${color}      ${exec amixer get Master -M | grep -q "\[off\]" && echo Muted || amixer get Master -M | grep -oE -m1 "[[:digit:]]*%"}
