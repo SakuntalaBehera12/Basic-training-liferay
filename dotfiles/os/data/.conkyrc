@@ -12,7 +12,7 @@ draw_graph_borders false
 draw_outline false
 draw_shades false
 font Source Code Pro:size=30
-lua_load /home/me/.conky.lua
+#lua_load /home/me/.conky.lua
 gap_x 0
 gap_y 0
 net_avg_samples 1
@@ -44,5 +44,5 @@ ${color2}Dalian${color}      ${tztime Asia/Shanghai %H:%M}
 ${color2}Tokyo${color}       ${tztime Asia/Tokyo %H:%M}
 ${color2}Sydney${color}      ${tztime Australia/Sydney %H:%M}
 ${if_match ${battery_percent} > 0}
-${color2}Battery${color}     ${battery_percent}% ${lua conky_show_charging_status ${battery_short}}${endif}
+${color2}Battery${color}     ${battery_percent}% ${if_match "${acpiacadapter}" == "on-line"}P${else}U${endif}${endif}
 ${color2}Volume${color}      ${exec amixer get Master -M | grep -q "\[off\]" && echo Muted || amixer get Master -M | grep -oE -m1 "[[:digit:]]*%"}
