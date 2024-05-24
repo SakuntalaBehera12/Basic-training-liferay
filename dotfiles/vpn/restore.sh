@@ -30,6 +30,10 @@ function install_liferay_vpn {
 	rm -f /home/me/.liferay-device/vpn/LAX.conf
 }
 
+function install_openconnect {
+	dnf_install openconnect
+}
+
 function install_openvpn {
 
 	#
@@ -62,6 +66,7 @@ function install_vpnc {
 function main {
 	install_cisco_anyconnect
 	install_liferay_vpn
+	install_openconnect
 	install_openvpn
 	install_perimeter_81
 	install_vpnc
