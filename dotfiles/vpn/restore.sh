@@ -32,6 +32,8 @@ function install_liferay_vpn {
 
 function install_openconnect {
 	dnf_install openconnect
+
+	echo "ALL ALL=NOPASSWD: /usr/sbin/openconnect" > /etc/sudoers.d/openconnect
 }
 
 function install_openvpn {
