@@ -1,0 +1,38 @@
+#!/bin/bash
+
+function main {
+	if [ "${1}" == "start" ]
+	then
+		start &
+	elif [ "${1}" == "stop" ]
+	then
+		stop
+	fi
+}
+
+function start {
+	while true
+	do
+		local pid=$(pidof conky)
+
+		if [ "${pid}" == "" ]
+		then
+			conky
+		fi
+
+		sleep 300
+	done
+}
+
+function stop {
+	local pid
+
+	for pid in $(pgrep -f "conky_nanny start")
+	do
+		echo "Killing ${pid}."
+
+		kill -9 ${pid}
+	done
+}
+
+main "${@}"

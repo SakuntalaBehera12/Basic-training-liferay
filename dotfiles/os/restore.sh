@@ -353,7 +353,7 @@ function customize_openbox {
 	echo "#!/bin/bash" > /home/me/.config/openbox/autostart.sh
 	echo "" >> /home/me/.config/openbox/autostart.sh
 	echo "/usr/libexec/polkit-gnome-authentication-agent-1 &" >> /home/me/.config/openbox/autostart.sh
-	echo "conky" >> /home/me/.config/openbox/autostart.sh
+	echo "/usr/local/bin/conky_nanny start" >> /home/me/.config/openbox/autostart.sh
 	echo "xautolock -time ${SCREEN_LOCK_TIMEOUT} -locker xsecurelock &" >> /home/me/.config/openbox/autostart.sh
 	echo "xsetroot -solid black" >> /home/me/.config/openbox/autostart.sh
 
@@ -748,6 +748,10 @@ function install_chrony {
 
 function install_conky {
 	dnf_install conky
+
+	cp data/conky_nanny /usr/local/bin
+
+	chmod u+x /usr/local/bin/conky_nanny
 
 	#
 	# https://askubuntu.com/questions/181663/how-to-get-conky-to-stay-on-the-desktop
