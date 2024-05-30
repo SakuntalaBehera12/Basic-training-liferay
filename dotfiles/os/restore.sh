@@ -610,6 +610,8 @@ function customize_xdg_settings {
 }
 
 function customize_xinput {
+	dnf_install solaar
+
 	chmod 775 data/xinput_logitech_mouse
 
 	cp data/xinput_logitech_mouse /usr/local/bin
