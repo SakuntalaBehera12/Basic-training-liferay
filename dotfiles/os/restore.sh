@@ -1088,6 +1088,7 @@ function update_packages {
 		colordiff \
 		exa \
 		fd-find \
+		filezilla \
 		ftp \
 		fzf \
 		genisoimage \
@@ -1121,6 +1122,7 @@ function update_packages {
 		python2.7 \
 		python3-pip \
 		ranger \
+		remmina \
 		ripgrep \
 		s3cmd \
 		screen \
