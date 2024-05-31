@@ -109,6 +109,7 @@ function restore_packages {
 		slack
 		smartgit
 		smplayer
+		soapui
 		sublime
 		virtualbox
 		vlc
