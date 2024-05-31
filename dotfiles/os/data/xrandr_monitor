@@ -9,13 +9,13 @@ function execute_xrandr {
 }
 
 function main {
+	/usr/local/bin/swap_caps_and_control
+
 	local readable_16_by_9_resolution=2150x1210
 	local readable_16_by_10_resolution=2150x1344
 	local readable_21_by_9_resolution=3440x1440
 
-	chattr -i /home/me/.conkyrc
-
-	cp /home/me/.conkyrc.original /home/me/.conkyrc
+	cp /home/me/.conkyrc.original /home/me/.conkyrc.temp
 
 	local monitorTextSizeValue=$(jq -r .monitorTextSize /home/me/.liferay-device/config.json)
 
@@ -25,21 +25,34 @@ function main {
 		readable_16_by_10_resolution=1280x800
 		readable_21_by_9_resolution=1365x585
 
-		sed -i "s/Source Code Pro:size=30/Source Code Pro:size=18/" /home/me/.conkyrc
-		sed -i "s/Source Code Pro:size=60/Source Code Pro:size=36/" /home/me/.conkyrc
-		sed -i "s/Source Code Pro:size=120/Source Code Pro:size=71/" /home/me/.conkyrc
+		sed -i "s/Source Code Pro:size=30/Source Code Pro:size=18/" /home/me/.conkyrc.temp
+		sed -i "s/Source Code Pro:size=60/Source Code Pro:size=36/" /home/me/.conkyrc.temp
+		sed -i "s/Source Code Pro:size=120/Source Code Pro:size=71/" /home/me/.conkyrc.temp
 	elif [ ${monitorTextSizeValue} == "medium" ]
 	then
 		readable_16_by_9_resolution=1920x1080
 		readable_16_by_10_resolution=1920x1200
 		readable_21_by_9_resolution=1995x855
 
-		sed -i "s/Source Code Pro:size=30/Source Code Pro:size=27/" /home/me/.conkyrc
-		sed -i "s/Source Code Pro:size=60/Source Code Pro:size=54/" /home/me/.conkyrc
-		sed -i "s/Source Code Pro:size=120/Source Code Pro:size=107/" /home/me/.conkyrc
+		sed -i "s/Source Code Pro:size=30/Source Code Pro:size=27/" /home/me/.conkyrc.temp
+		sed -i "s/Source Code Pro:size=60/Source Code Pro:size=54/" /home/me/.conkyrc.temp
+		sed -i "s/Source Code Pro:size=120/Source Code Pro:size=107/" /home/me/.conkyrc.temp
 	fi
 
-	chattr +i /home/me/.conkyrc
+	if ! cmp -s /home/me/.conkyrc /home/me/.conkyrc.temp
+	then
+		chattr -i /home/me/.conkyrc
+
+		mv /home/me/.conkyrc.temp /home/me/.conkyrc
+
+		chattr +i /home/me/.conkyrc
+	fi
+
+	rm -f /home/me/.conkyrc.temp
+
+	touch /home/me/.conky.restart
+
+	chown me:me /home/me/.conky.restart
 
 	#
 	# Resolutions that are exactly the same ratio as 3840x2160 sometimes gives
@@ -184,5 +197,3 @@ function main {
 }
 
 main
-
-/usr/local/bin/swap_caps_and_control

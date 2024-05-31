@@ -13,15 +13,26 @@ function main {
 function start {
 	while true
 	do
-		local pid=$(pidof conky)
+		local pid=$(pidof /usr/bin/conky)
 
 		if [ "${pid}" == "" ]
 		then
-			conky
+			start_conky
+		elif [ -e /home/me/.conky.restart ]
+		then
+			kill -9 ${pid}
+
+			start_conky
 		fi
 
-		sleep 300
+		sleep 60
 	done
+}
+
+function start_conky {
+	/usr/bin/conky
+
+	rm -f /home/me/.conky.restart
 }
 
 function stop {

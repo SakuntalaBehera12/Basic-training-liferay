@@ -150,7 +150,6 @@ function customize_login {
 
 	echo "/bin/bash -c \"/usr/libexec/notification-daemon &\"" >> /etc/lxdm/PostLogin
 	echo "" >> /etc/lxdm/PostLogin
-	echo "/bin/bash -c \"/usr/bin/sudo /usr/local/bin/swap_caps_and_control\"" >> /etc/lxdm/PostLogin
 	echo "/bin/bash -c \"/usr/bin/sudo /usr/local/bin/xrandr_monitor\"" >> /etc/lxdm/PostLogin
 
 	if [[ ${@} != **--skip-check-liferay-device--** ]]
@@ -750,6 +749,8 @@ function install_chrony {
 
 function install_conky {
 	dnf_install conky
+
+	rm -f /usr/share/applications/conky.desktop
 
 	cp data/conky_nanny /usr/local/bin
 
