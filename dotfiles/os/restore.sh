@@ -634,22 +634,6 @@ function customize_xinput {
 function customize_xrandr {
 
 	#
-	# xrandr_monitor
-	#
-
-	chmod 775 data/xrandr_monitor
-
-	cp data/xrandr_monitor /usr/local/bin
-
-	echo "ALL ALL=NOPASSWD: /usr/local/bin/xrandr_monitor" > /etc/sudoers.d/xrandr_monitor
-
-	rm -f /etc/udev/rules.d/*xrandrmonitor*.rules
-
-	echo "ACTION==\"change\", RUN+=\"/bin/sudo /usr/local/bin/xrandr_monitor\", SUBSYSTEM==\"drm\"" > /etc/udev/rules.d/99-xrandrmonitor.rules
-
-	udevadm control --reload
-
-	#
 	# lxrandr
 	#
 
@@ -686,6 +670,22 @@ function customize_xrandr {
 	fi
 
 	echo "ALL ALL=NOPASSWD: /usr/local/bin/xrandr_wrapper" > /etc/sudoers.d/xrandr_wrapper
+
+	#
+	# xrandr_monitor
+	#
+
+	chmod 775 data/xrandr_monitor
+
+	cp data/xrandr_monitor /usr/local/bin
+
+	echo "ALL ALL=NOPASSWD: /usr/local/bin/xrandr_monitor" > /etc/sudoers.d/xrandr_monitor
+
+	rm -f /etc/udev/rules.d/*xrandrmonitor*.rules
+
+	echo "ACTION==\"change\", RUN+=\"/bin/sudo /usr/local/bin/xrandr_monitor\", SUBSYSTEM==\"drm\"" > /etc/udev/rules.d/99-xrandrmonitor.rules
+
+	udevadm control --reload
 }
 
 function disable_firewall {
