@@ -26,8 +26,9 @@ function main {
 
 	echo -n $((usage_count + 1)) > "${usage_count_file}"
 
-	sleep 3
+	sleep 1
 
+	echo xrandr "${@}"
 	xrandr "${@}"
 }
 

@@ -632,6 +632,11 @@ function customize_xinput {
 }
 
 function customize_xrandr {
+
+	#
+	# xrandr_monitor
+	#
+
 	chmod 775 data/xrandr_monitor
 
 	cp data/xrandr_monitor /usr/local/bin
@@ -644,10 +649,29 @@ function customize_xrandr {
 
 	udevadm control --reload
 
+	#
+	# lxrandr
+	#
+
 	chmod g-x /bin/lxrandr
 	chmod o-x /bin/lxrandr
 
+	chmod 744 data/lxrandr_wrapper
+
+	cp data/lxrandr_wrapper /usr/local/bin
+
+	if [[ ${@} == **--unlimited-xrandr--** ]]
+	then
+		sed -i "s/local usage_max=100/local usage_max=999999/" /usr/local/bin/lxrandr_wrapper
+	fi
+
+	echo "ALL ALL=NOPASSWD: /usr/local/bin/lxrandr_wrapper" > /etc/sudoers.d/lxrandr_wrapper
+
 	rm -fr /usr/share/applications/lxrandr.desktop
+
+	#
+	# xrandr
+	#
 
 	chmod g-x /bin/xrandr
 	chmod o-x /bin/xrandr
