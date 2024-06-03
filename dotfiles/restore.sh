@@ -105,7 +105,6 @@ function restore_packages {
 		ngrok
 		postman
 		qemu
-		skype
 		slack
 		smartgit
 		smplayer

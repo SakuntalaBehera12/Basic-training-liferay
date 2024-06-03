@@ -1060,6 +1060,8 @@ function swap_caps_and_control {
 }
 
 function update_packages {
+	rm -f /etc/yum.repos.d/skype-stable.repo
+
 	dnf_erase \
 		abiword \
 		asunder \
