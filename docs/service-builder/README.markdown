@@ -34,13 +34,13 @@
 		--link ephesians-mysql \
 		--name ephesians-liferay \
 		--rm \
-		-e LIFERAY_JDBC_PERIOD_DEFAULT_PERIOD_DRIVER_UPPERCASEC_LASS_UPPERCASEN_AME="com.mysql.jdbc.Driver" \
+		-e LIFERAY_JDBC_PERIOD_DEFAULT_PERIOD_DRIVER_UPPERCASEC_LASS_UPPERCASEN_AME="com.mysql.cj.jdbc.Driver" \
 		-e LIFERAY_JDBC_PERIOD_DEFAULT_PERIOD_PASSWORD="test" \
 		-e LIFERAY_JDBC_PERIOD_DEFAULT_PERIOD_URL="jdbc:mysql://ephesians-mysql/lportal?characterEncoding=UTF-8&useFastDateParsing=false&useUnicode=true" \
 		-e LIFERAY_JDBC_PERIOD_DEFAULT_PERIOD_USERNAME="test" \
 		-it \
 		-p 8080:8080 \
-		liferay/portal:7.4.3.90-ga90
+		liferay/portal:7.4.3.120-ga120
 	```
 
 	Notice the name given to the Liferay container and how it is linked to the MySQL container.
