@@ -144,7 +144,7 @@
 
 1. Your newly created module ***com.liferay.basic.training.able.impl.jar*** is not yet read by Liferay.
 
-1. Type ***d run --name ephesians-liferay --rm -it -p 8080:8080 liferay/portal:7.4.3.90-ga90*** to start Liferay.
+1. Type ***d run --name ephesians-liferay --rm -it -p 8080:8080 liferay/portal:7.4.3.120-ga120*** to start Liferay.
 
 	The ***--name*** flag means the Liferay container can be referenced as ***ephesians-liferay***.
 
@@ -166,7 +166,7 @@
 
 		```
 		CONTAINER ID   IMAGE                          COMMAND                  CREATED        STATUS                           PORTS                                     NAMES
-		20550060a23b   liferay/portal:7.4.3.90-ga90   "tini -- /usr/local/…"   1 second ago   Up 1 second (health: starting)   8000/tcp, 8009/tcp, 8080/tcp, 11311/tcp   ephesians-liferay
+		20550060a23b   liferay/portal:7.4.3.120-ga120 "tini -- /usr/local/…"   1 second ago   Up 1 second (health: starting)   8000/tcp, 8009/tcp, 8080/tcp, 11311/tcp   ephesians-liferay
 		```
 
 		Notice that the Docker process command shows that the container ***30f7e46500b9*** is mapped to the name ***ephesians-liferay***.
