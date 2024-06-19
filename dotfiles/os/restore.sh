@@ -55,6 +55,8 @@ function customize_dnf {
 
 	echo "#/bin/bash" > /usr/local/bin/dnf_upgrade
 	echo "" >> /usr/local/bin/dnf_upgrade
+	echo "rm -f /etc/yum.repos.d/skype-stable.repo" >> /usr/local/bin/dnf_upgrade
+	echo "" >> /usr/local/bin/dnf_upgrade
 	echo "/bin/dnf --assumeyes --nogpgcheck --refresh upgrade" >> /usr/local/bin/dnf_upgrade
 	echo "" >> /usr/local/bin/dnf_upgrade
 	echo "#" >> /usr/local/bin/dnf_upgrade
