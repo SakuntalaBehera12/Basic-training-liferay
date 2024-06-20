@@ -11,7 +11,7 @@ draw_borders false
 draw_graph_borders false
 draw_outline false
 draw_shades false
-font Source Code Pro:size=30
+font Source Code Pro:size=36
 lua_load /home/me/.conky.lua
 gap_x 0
 gap_y 0
@@ -28,9 +28,9 @@ use_spacer left
 use_xft true
 
 TEXT
-${font Source Code Pro:size=120}${time %H:%M}${font}
-${font Source Code Pro:size=60}${time %A}${font}
-${font Source Code Pro:size=60}${time %B %e}${font}
+${font Source Code Pro:size=144}${time %H:%M}${font}
+${font Source Code Pro:size=72}${time %A}${font}
+${font Source Code Pro:size=72}${time %B %e}${font}
 
 ${color2}Los Angeles${color} ${tztime America/Los_Angeles %H:%M}
 ${color2}Chicago${color}     ${tztime America/Chicago %H:%M}
