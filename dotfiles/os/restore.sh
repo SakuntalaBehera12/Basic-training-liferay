@@ -356,6 +356,7 @@ function customize_openbox {
 	echo "/usr/libexec/polkit-gnome-authentication-agent-1 &" >> /home/me/.config/openbox/autostart.sh
 	echo "/usr/local/bin/conky_nanny start" >> /home/me/.config/openbox/autostart.sh
 	echo "xautolock -time ${SCREEN_LOCK_TIMEOUT} -locker xsecurelock &" >> /home/me/.config/openbox/autostart.sh
+	echo "xfce4-volumed-pulse" >> /home/me/.config/openbox/autostart.sh
 	echo "xsetroot -solid black" >> /home/me/.config/openbox/autostart.sh
 
 	chmod a+x /home/me/.config/openbox/autostart.sh
@@ -1173,6 +1174,7 @@ function update_packages {
 		xautolock \
 		xbacklight \
 		xclip \
+		xfce4-volumed \
 		xinput \
 		xmodmap \
 		xprop \
