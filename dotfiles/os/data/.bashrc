@@ -4,10 +4,17 @@ function cd_module() {
 	local module_dir="$(
 		git -C "${git_dir}" ls-files -- \
 			':!:**/src/**' \
+			':!:**/samples/**' \
+			':!:portal-web/test/**' \
 			\
 			'*.bnd' \
+			'*build.gradle' \
 			'*build.xml' \
-			'*pom.xml' |
+			'*client-extension.yaml' \
+			'*package.json' \
+			'*pom.xml' \
+			'*settings.gradle' \
+			'*test.properties' |
 
 			#
 			# Get the directory name with sed instead of dirname because it is much faster
