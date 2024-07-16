@@ -22,6 +22,17 @@ function install_cisco_anyconnect {
 	sleep 60
 }
 
+function install_fortinet {
+
+	#
+	# https://docs.fortinet.com/document/forticlient/7.4.0/linux-release-notes/213138/install-forticlient-linux-from-repo-fortinet-com
+	#
+
+	dnf_add_repo https://repo.fortinet.com/repo/forticlient/7.4/centos/8/os/x86_64/fortinet.repo
+
+	dnf_install forticlient
+}
+
 function install_liferay_vpn {
 	cp data/liferay_vpn /usr/local/bin
 
@@ -67,6 +78,7 @@ function install_vpnc {
 
 function main {
 	install_cisco_anyconnect
+	install_fortinet
 	install_liferay_vpn
 	install_openconnect
 	install_openvpn
