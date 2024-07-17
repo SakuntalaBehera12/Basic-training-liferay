@@ -12,7 +12,9 @@ source ../_common.sh
 # https://dev.mysql.com/downloads/repo/yum
 #
 
-rpm_install mysql-workbench https://cdn.mysql.com//Downloads/MySQLGUITools/mysql-workbench-community-8.0.38-1.fc$(rpm -E %fedora).x86_64.rpm
+dnf_install proj unixODBC
+
+rpm_install mysql-workbench-community https://cdn.mysql.com//Downloads/MySQLGUITools/mysql-workbench-community-8.0.38-1.fc$(rpm -E %fedora).x86_64.rpm
 
 dnf_install mysql-community-client
 
