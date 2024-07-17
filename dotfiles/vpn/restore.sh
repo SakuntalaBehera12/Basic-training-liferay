@@ -22,6 +22,12 @@ function install_cisco_anyconnect {
 	sleep 60
 }
 
+function install_ctirix_workspace {
+	dnf_install webkit2gtk3
+
+	rpm_install ctirix_workspace https://storage.googleapis.com/lfr-citrix-workspace/ICAClient-rhel-24.5.0.76-0.x86_64.rpm
+}
+
 function install_fortinet {
 
 	#
@@ -78,6 +84,7 @@ function install_vpnc {
 
 function main {
 	install_cisco_anyconnect
+	install_ctirix_workspace
 	install_fortinet
 	install_liferay_vpn
 	install_openconnect

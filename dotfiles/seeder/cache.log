@@ -1,6 +1,7 @@
 AdbeRdr9.5.5-1_i486linux_enu.rpm=http://ftp.adobe.com/pub/adobe/reader/unix/9.x/9.5.5/enu/AdbeRdr9.5.5-1_i486linux_enu.rpm
 BulkImportPlugin_1.0.0.jar=https://github.com/srasul/Eclipse-Bulk-Import/raw/master/BulkImportPlugin_1.0.0.jar
 ClipGrab-3.9.7-x86_64.AppImage=https://download.clipgrab.org/ClipGrab-3.9.7-x86_64.AppImage
+ICAClient-rhel-24.5.0.76-0.x86_64.rpm=https://storage.googleapis.com/lfr-citrix-workspace/ICAClient-rhel-24.5.0.76-0.x86_64.rpm
 LiferayWorkspacewithDevStudio-202207131011-linux-x64-installer.run=https://releases-cdn.liferay.com/tools/ide/3.9.7/LiferayWorkspacewithDevStudio-202207131011-linux-x64-installer.run
 Perimeter81_8.0.4.735-fedora.rpm=https://static.perimeter81.com/agents/linux/Perimeter81_8.0.4.735-fedora.rpm
 SentinelAgent_linux_x86_64_v23_2_2_4.rpm=https://storage.googleapis.com/lfr-sentinelone-installer/SentinelAgent_linux_x86_64_v23_2_2_4.rpm
