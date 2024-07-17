@@ -12,9 +12,8 @@ source ../_common.sh
 # https://dev.mysql.com/downloads/repo/yum
 #
 
-rpm_install mysql84-community-release https://repo.mysql.com/mysql84-community-release-fc$(rpm -E %fedora)-1.noarch.rpm
+rpm_install mysql-workbench https://cdn.mysql.com//Downloads/MySQLGUITools/mysql-workbench-community-8.0.38-1.fc$(rpm -E %fedora).x86_64.rpm
 
 dnf_install mysql-community-client
-#dnf_install mysql-workbench-community
 
 cp data/client.cnf /etc/my.cnf.d
