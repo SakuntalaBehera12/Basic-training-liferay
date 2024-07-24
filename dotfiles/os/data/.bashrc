@@ -3,8 +3,8 @@ function cd_module() {
 
 	local module_dir="$(
 		git -C "${git_dir}" ls-files -- \
-			':!:**/src/**' \
 			':!:**/samples/**' \
+			':!:**/src/**' \
 			':!:portal-web/test/**' \
 			\
 			'*.bnd' \
