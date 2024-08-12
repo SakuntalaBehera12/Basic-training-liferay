@@ -37,6 +37,16 @@ function install_fortinet {
 	dnf_add_repo https://repo.fortinet.com/repo/forticlient/7.4/centos/8/os/x86_64/fortinet.repo
 
 	dnf_install forticlient
+
+	#
+	# https://askubuntu.com/questions/1305895/cant-stop-forticlient-vpn-from-starting-on-startup
+	#
+
+	systemctl stop forticlient
+
+	systemctl disable forticlient
+
+	rm -f /etc/xdg/autostart/Fortitray.desktop
 }
 
 function install_liferay_vpn {
