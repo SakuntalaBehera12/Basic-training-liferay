@@ -102,7 +102,7 @@ EOF
 
 	rpm --import https://raw.githubusercontent.com/pritunl/pgp/master/pritunl_repo_pub.asc
 
-	dnf install pritunl-client-electron
+	dnf_install pritunl-client-electron
 }
 
 function install_vpnc {
