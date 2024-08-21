@@ -87,6 +87,25 @@ function install_perimeter_81 {
 	rpm_install perimeter81 https://static.perimeter81.com/agents/linux/Perimeter81_8.0.4.735-fedora.rpm
 }
 
+function install_pritunl_client_electron {
+
+	cat <<EOF > /etc/yum.repos.d/pritunl.repo 
+[pritunl]
+baseurl=https://repo.pritunl.com/stable/yum/fedora/39/
+gpgcheck=1
+enabled=1
+name=Pritunl Stable Repository
+EOF
+
+	gpg --keyserver hkp://keyserver.ubuntu.com --recv-keys 7568D9BB55FF9E5287D586017AE645C0CF8E292A
+
+	gpg --armor --export 7568D9BB55FF9E5287D586017AE645C0CF8E292A > key.tmp; rpm --import key.tmp; rm -f key.tmp
+
+	dnf install pritunl-client-electron
+
+
+}
+
 function install_vpnc {
 	echo "ALL ALL=NOPASSWD: /usr/sbin/vpnc" > /etc/sudoers.d/vpnc
 	echo "ALL ALL=NOPASSWD: /usr/sbin/vpnc-disconnect" > /etc/sudoers.d/vpnc-disconnect
@@ -100,6 +119,7 @@ function main {
 	install_openconnect
 	install_openvpn
 	#install_perimeter_81
+	install_pritunl_client_electron
 	install_vpnc
 }
 
